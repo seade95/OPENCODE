@@ -66,7 +66,7 @@ function renderWebsiteGeneral(container) {
   container.innerHTML = '<div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">'
     + '<div class="form-group"><label>School Name (on website)</label><input type="text" id="wbSchoolName" value="' + esc(cfg.schoolName || sp.schoolName || '') + '" class="form-input"></div>'
     + '<div class="form-group"><label>Motto / Tagline</label><input type="text" id="wbMotto" value="' + esc(cfg.motto || sp.schoolMotto || '') + '" class="form-input"></div>'
-    + '<div class="form-group"><label>Primary Color</label><input type="color" id="wbPrimaryColor" value="' + esc(cfg.primaryColor || '#1e40af') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:6px;cursor:pointer;"></div>'
+    + '<div class="form-group"><label>Primary Color</label><input type="color" id="wbPrimaryColor" value="' + esc(cfg.primaryColor || '#0f2440') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:6px;cursor:pointer;"></div>'
     + '<div class="form-group"><label>Secondary Color</label><input type="color" id="wbSecondaryColor" value="' + esc(cfg.secondaryColor || '#059669') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:6px;cursor:pointer;"></div>'
     + '<div class="form-group" style="grid-column:1/3;"><label>Font Family</label><select id="wbFont" class="form-input"><option value="Inter, sans-serif"' + (cfg.fontFamily === 'Inter, sans-serif' ? ' selected' : '') + '>Inter</option><option value="Arial, sans-serif"' + (cfg.fontFamily === 'Arial, sans-serif' ? ' selected' : '') + '>Arial</option><option value="Georgia, serif"' + (cfg.fontFamily === 'Georgia, serif' ? ' selected' : '') + '>Georgia</option><option value="Tahoma, sans-serif"' + (cfg.fontFamily === 'Tahoma, sans-serif' ? ' selected' : '') + '>Tahoma</option><option value="Trebuchet MS, sans-serif"' + (cfg.fontFamily === 'Trebuchet MS, sans-serif' ? ' selected' : '') + '>Trebuchet MS</option></select></div>'
     + '<div class="form-group" style="grid-column:1/3;"><label>School Logo <span style="font-size:11px;color:var(--text-light);">(recommended: 200x200px PNG)</span></label>'
@@ -341,7 +341,7 @@ function previewWebsite() {
 
 function buildPublicWebsiteHTML(cfg) {
   var sections = (cfg.sections || []).slice().sort(function(a, b) { return (a.order || 0) - (b.order || 0); });
-  var prim = cfg.primaryColor || '#1e40af';
+  var prim = cfg.primaryColor || '#0f2440';
   var sec = cfg.secondaryColor || '#059669';
   var font = cfg.fontFamily || 'Inter, sans-serif';
   var name = cfg.schoolName || (data.schoolProfile ? data.schoolProfile.schoolName : 'My School');
@@ -587,7 +587,7 @@ function renderWebsiteAI() {
     + '  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">'
     + '    <div>'
     + '      <h3 style="margin:0;font-size:18px;font-weight:800;color:#0f2440;display:flex;align-items:center;gap:8px;">'
-    + '        <i class="fas fa-magic" style="color:#2563eb;"></i> AI School Website & Profile Generator'
+    + '        <i class="fas fa-magic" style="color:#1a3a5c;"></i> AI School Website & Profile Generator'
     + '      </h3>'
     + '      <p style="margin:4px 0 0;font-size:13px;color:#64748b;">Generate a complete public website profile for your school in one click or customize elements manually.</p>'
     + '    </div>'
@@ -601,7 +601,7 @@ function renderWebsiteAI() {
     + '  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="ev-pros-cons-grid">'
     + '    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">'
     + '      <h4 style="margin:0 0 12px;font-size:14px;font-weight:700;color:#1e293b;display:flex;align-items:center;gap:6px;">'
-    + '        <i class="fas fa-sliders-h" style="color:#2563eb;"></i> Website Content Controls'
+    + '        <i class="fas fa-sliders-h" style="color:#1a3a5c;"></i> Website Content Controls'
     + '      </h4>'
     + '      <div style="display:flex;flex-direction:column;gap:10px;">'
     + '        <div>'

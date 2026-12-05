@@ -305,7 +305,7 @@ function renderGateScanner() {
         '<td style="font-family:monospace;">' + htmlEscape(e.code) + '</td>' +
         '<td>' + htmlEscape(e.name) + '</td>' +
         '<td>' + htmlEscape(e.role) + '</td>' +
-        '<td><span class="badge" style="background:' + (e.direction === 'in' ? '#dbeafe' : '#fef3c7') + ';color:#2d3748;">' + (e.direction === 'in' ? 'IN' : 'OUT') + '</span></td>' +
+        '<td><span class="badge" style="background:' + (e.direction === 'in' ? '#e8eef5' : '#fef3c7') + ';color:#2d3748;">' + (e.direction === 'in' ? 'IN' : 'OUT') + '</span></td>' +
         '<td><span class="badge" style="background:' + (ok ? '#c6f6d5' : '#fed7d7') + ';color:#2d3748;">' + (ok ? 'Allowed' : 'Denied') + '</span>' + (e.reason ? ' <span style="font-size:11px;color:var(--text-light);">' + htmlEscape(e.reason) + '</span>' : '') + '</td></tr>';
     });
     html += '</tbody></table></div>';

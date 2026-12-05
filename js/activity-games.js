@@ -5,7 +5,7 @@
 var ACTIVITY_GAMES = {
   spelling_bee: { name: 'Spelling Bee', icon: 'fa-spell-check', color: '#8b5cf6', desc: 'Read the definition, type the correct spelling', duration: 120, questions: 10 },
   math_sprint: { name: 'Math Sprint', icon: 'fa-calculator', color: '#ef4444', desc: 'Solve as many math problems as you can', duration: 90, questions: 20 },
-  quiz_bowl: { name: 'Quiz Bowl', icon: 'fa-question-circle', color: '#3b82f6', desc: 'Multiple choice general knowledge quiz', duration: 180, questions: 15 },
+  quiz_bowl: { name: 'Quiz Bowl', icon: 'fa-question-circle', color: '#2a5a8c', desc: 'Multiple choice general knowledge quiz', duration: 180, questions: 15 },
   word_scramble: { name: 'Word Scramble', icon: 'fa-font', color: '#10b981', desc: 'Unscramble the letters to form the correct word', duration: 120, questions: 10 },
   typing_test: { name: 'Typing Test', icon: 'fa-keyboard', color: '#f59e0b', desc: 'Type the displayed passage as fast and accurately as possible', duration: 60, questions: 1 }
 };
@@ -319,7 +319,7 @@ function _agFinishGame(gameType, score, total, details) {
 }
 
 function _agShowResult(record) {
-  var g = ACTIVITY_GAMES[record.gameType] || { name: record.gameType, icon: 'fa-gamepad', color: '#3b82f6' };
+  var g = ACTIVITY_GAMES[record.gameType] || { name: record.gameType, icon: 'fa-gamepad', color: '#2a5a8c' };
   var grade = record.pct >= 90 ? 'A+' : record.pct >= 80 ? 'A' : record.pct >= 70 ? 'B' : record.pct >= 60 ? 'C' : record.pct >= 50 ? 'D' : 'F';
   var gradeColor = record.pct >= 70 ? '#10b981' : record.pct >= 50 ? '#f59e0b' : '#ef4444';
   var html =
@@ -570,7 +570,7 @@ function _agRenderQuizBowl() {
   var idx = _agState.currentIdx;
   var letters = ['A', 'B', 'C', 'D'];
   var html =
-    '<div class="exam-topbar" style="background:#3b82f6;"><h3><i class="fas fa-question-circle"></i> Quiz Bowl</h3><div><span style="margin-right:16px;">' + (idx + 1) + '/' + total + '</span><span id="agTimer" class="exam-timer"></span></div></div>' +
+    '<div class="exam-topbar" style="background:#2a5a8c;"><h3><i class="fas fa-question-circle"></i> Quiz Bowl</h3><div><span style="margin-right:16px;">' + (idx + 1) + '/' + total + '</span><span id="agTimer" class="exam-timer"></span></div></div>' +
     '<div class="exam-body"><div class="exam-main">' +
       '<div style="max-width:700px;margin:0 auto;width:100%;">' +
         '<div class="exam-question"><div class="q-text">' + htmlEscape(q.q) + '</div>' +
@@ -663,7 +663,7 @@ function _agRenderScramble() {
     '<div class="exam-topbar" style="background:#10b981;"><h3><i class="fas fa-font"></i> Word Scramble</h3><div><span style="margin-right:16px;">' + (idx + 1) + '/' + total + '</span><span id="agTimer" class="exam-timer"></span></div></div>' +
     '<div class="exam-body"><div class="exam-main" style="align-items:center;justify-content:center;text-align:center;">' +
       '<div style="max-width:500px;width:100%;">' +
-        '<div style="font-size:42px;font-weight:800;letter-spacing:12px;margin-bottom:16px;color:var(--primary);text-transform:uppercase;">' + q.scrambled.split('').map(function(l) { return '<span style="display:inline-block;background:#eff6ff;padding:4px 8px;border-radius:8px;margin:2px;border:2px solid #bfdbfe;">' + l + '</span>'; }).join('') + '</div>' +
+        '<div style="font-size:42px;font-weight:800;letter-spacing:12px;margin-bottom:16px;color:var(--primary);text-transform:uppercase;">' + q.scrambled.split('').map(function(l) { return '<span style="display:inline-block;background:#eef3f8;padding:4px 8px;border-radius:8px;margin:2px;border:2px solid #d3dfeb;">' + l + '</span>'; }).join('') + '</div>' +
         '<div style="font-size:15px;color:var(--text-light);margin-bottom:24px;">Hint: ' + htmlEscape(q.hint) + '</div>' +
         '<input type="text" id="agScrambleInput" value="' + htmlEscape(q.userAnswer || '') + '" placeholder="Type the unscrambled word..." autofocus ' +
           'style="width:100%;padding:16px 20px;border:3px solid #e2e8f0;border-radius:12px;font-size:22px;font-family:inherit;text-align:center;text-transform:lowercase;outline:none;" ' +

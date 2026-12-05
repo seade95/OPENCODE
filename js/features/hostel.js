@@ -68,7 +68,7 @@ function renderHostelOverview() {
   var rooms = data.hostelRooms || [];
   var allocs = data.hostelAllocations || [];
   var typeLabels = { boys: 'Boys', girls: 'Girls', mixed: 'Mixed' };
-  var typeColors = { boys: '#dbeafe', girls: '#fce4ec', mixed: '#e9d8fd' };
+  var typeColors = { boys: '#e8eef5', girls: '#fce4ec', mixed: '#e9d8fd' };
 
   var html = '<div style="margin-bottom:12px;"><button class="btn btn-primary btn-sm" onclick="showAddHostelModal()"><i class="fas fa-plus"></i> Add Hostel</button></div>';
   if (!hostels.length) {

@@ -76,8 +76,8 @@ function renderPersonalizedLearning(studentId) {
   } else {
     html += '<div style="display:grid;gap:12px;">';
     recommendations.forEach(function(r) {
-      var color = r.priority === 'critical' ? '#fee2e2' : r.priority === 'important' ? '#fef3c7' : r.priority === 'moderate' ? '#dbeafe' : '#d1fae5';
-      var borderColor = r.priority === 'critical' ? '#ef4444' : r.priority === 'important' ? '#f59e0b' : r.priority === 'moderate' ? '#3b82f6' : '#059669';
+      var color = r.priority === 'critical' ? '#fee2e2' : r.priority === 'important' ? '#fef3c7' : r.priority === 'moderate' ? '#e8eef5' : '#d1fae5';
+      var borderColor = r.priority === 'critical' ? '#ef4444' : r.priority === 'important' ? '#f59e0b' : r.priority === 'moderate' ? '#2a5a8c' : '#059669';
       var icon = r.priority === 'critical' ? 'fa-exclamation-triangle' : r.priority === 'important' ? 'fa-exclamation-circle' : r.priority === 'moderate' ? 'fa-book' : 'fa-star';
       html += '<div style="background:' + color + ';border-left:4px solid ' + borderColor + ';border-radius:8px;padding:14px 16px;">';
       html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">';
@@ -164,7 +164,7 @@ function ensureBadgesData() {
     data.badgeDefinitions = [
       { id: 'perfect_attendance', name: 'Perfect Attendance', icon: 'fa-calendar-check', desc: 'Attend all school days in a term', color: '#059669' },
       { id: 'top_performer', name: 'Top Performer', icon: 'fa-trophy', desc: 'Score 90%+ average in a term', color: '#d97706' },
-      { id: 'consistent', name: 'Consistent Achiever', icon: 'fa-chart-line', desc: 'Score 80%+ average across all terms', color: '#2563eb' },
+      { id: 'consistent', name: 'Consistent Achiever', icon: 'fa-chart-line', desc: 'Score 80%+ average across all terms', color: '#1a3a5c' },
       { id: 'homework_hero', name: 'Homework Hero', icon: 'fa-book', desc: 'Submit all assignments on time for a term', color: '#7c3aed' },
       { id: 'improvement', name: 'Most Improved', icon: 'fa-arrow-up', desc: 'Improve by 15%+ compared to previous term', color: '#0891b2' },
       { id: 'perfect_score', name: 'Perfect Score', icon: 'fa-star', desc: 'Score 100% in any subject assessment', color: '#dc2626' },
@@ -369,7 +369,7 @@ function renderPredictiveAnalytics() {
   html += '<div class="sa-stat-card"><div class="sa-stat-icon" style="background:#fee2e2;color:#dc2626;"><i class="fas fa-exclamation-triangle"></i></div><div><div class="sa-stat-value">' + atRisk.length + '</div><div class="sa-stat-label">At Risk</div></div></div>';
   html += '<div class="sa-stat-card"><div class="sa-stat-icon" style="background:#fef3c7;color:#d97706;"><i class="fas fa-exclamation-circle"></i></div><div><div class="sa-stat-value">' + warning.length + '</div><div class="sa-stat-label">Warning</div></div></div>';
   html += '<div class="sa-stat-card"><div class="sa-stat-icon" style="background:#d1fae5;color:#059669;"><i class="fas fa-check-circle"></i></div><div><div class="sa-stat-value">' + onTrack.length + '</div><div class="sa-stat-label">On Track</div></div></div>';
-  html += '<div class="sa-stat-card"><div class="sa-stat-icon" style="background:#dbeafe;color:#2563eb;"><i class="fas fa-users"></i></div><div><div class="sa-stat-value">' + analysis.length + '</div><div class="sa-stat-label">Total Students</div></div></div>';
+  html += '<div class="sa-stat-card"><div class="sa-stat-icon" style="background:#e8eef5;color:#1a3a5c;"><i class="fas fa-users"></i></div><div><div class="sa-stat-value">' + analysis.length + '</div><div class="sa-stat-label">Total Students</div></div></div>';
   html += '</div>';
 
   // At-risk students table
@@ -495,7 +495,7 @@ function renderPortalChat() {
   html += '<div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-light);">Rooms</div>';
   rooms.forEach(function(r) {
     var isActive = currentChatRoom && currentChatRoom.id === r.id;
-    html += '<div style="padding:8px 12px;background:' + (isActive ? '#dbeafe' : '#f8fafc') + ';border-radius:6px;margin-bottom:4px;cursor:pointer;font-size:13px;" onclick="switchChatRoom(\'' + r.id + '\')">';
+    html += '<div style="padding:8px 12px;background:' + (isActive ? '#e8eef5' : '#f8fafc') + ';border-radius:6px;margin-bottom:4px;cursor:pointer;font-size:13px;" onclick="switchChatRoom(\'' + r.id + '\')">';
     html += '<i class="fas fa-hashtag" style="color:var(--text-light);margin-right:6px;"></i>' + htmlEscape(r.name);
     html += '</div>';
   });
@@ -514,7 +514,7 @@ function renderPortalChat() {
       msgs.forEach(function(m) {
         var isMe = m.userId === user.id || m.sender === user.name;
         html += '<div style="display:flex;gap:8px;margin-bottom:8px;' + (isMe ? 'flex-direction:row-reverse;' : '') + '">';
-        html += '<div style="max-width:70%;background:' + (isMe ? '#2563eb' : '#fff') + ';color:' + (isMe ? '#fff' : '#1a202c') + ';padding:8px 12px;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,0.05);">';
+        html += '<div style="max-width:70%;background:' + (isMe ? '#1a3a5c' : '#fff') + ';color:' + (isMe ? '#fff' : '#1a202c') + ';padding:8px 12px;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,0.05);">';
         html += '<div style="font-size:11px;font-weight:600;margin-bottom:2px;">' + htmlEscape(m.sender || m.userId) + '</div>';
         html += '<div style="font-size:13px;">' + htmlEscape(m.content || m.text || '') + '</div>';
         html += '<div style="font-size:10px;opacity:0.6;margin-top:2px;">' + new Date(m.timestamp || m.createdAt || Date.now()).toLocaleTimeString() + '</div>';

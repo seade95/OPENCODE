@@ -204,7 +204,7 @@ function showSchoolSelector() {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
         <div>
           <h3 style="font-size:18px;font-weight:800;color:#0f2440;margin:0;display:flex;align-items:center;gap:8px;">
-            <i class="fas fa-university" style="color:#2563eb;"></i> Access School Portal & Directory
+            <i class="fas fa-university" style="color:#1a3a5c;"></i> Access School Portal & Directory
           </h3>
           <p style="color:#64748b;font-size:13px;margin:4px 0 0;">Choose a partner institution to view its public portal, apply for admission, or sign in.</p>
         </div>
@@ -216,20 +216,20 @@ function showSchoolSelector() {
           const isCurrent = activeTenant === t.id || activeTenant === t.slug;
           const slug = t.slug || t.id;
           return `
-            <div style="background:#ffffff;border:${isCurrent ? '2px solid #2563eb' : '1px solid #cbd5e1'};border-radius:12px;padding:16px;box-shadow:${isCurrent ? '0 4px 12px rgba(37,99,235,0.15)' : '0 2px 6px rgba(0,0,0,0.03)'};display:flex;flex-direction:column;justify-content:space-between;position:relative;">
+            <div style="background:#ffffff;border:${isCurrent ? '2px solid #1a3a5c' : '1px solid #cbd5e1'};border-radius:12px;padding:16px;box-shadow:${isCurrent ? '0 4px 12px rgba(26,58,92,0.15)' : '0 2px 6px rgba(0,0,0,0.03)'};display:flex;flex-direction:column;justify-content:space-between;position:relative;">
               <div>
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
                   <div style="width:48px;height:48px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                    ${t.logo ? `<img src="${htmlEscape(t.logo)}" style="width:38px;height:38px;object-fit:contain;" onerror="this.onerror=null;this.src='icons/icon.svg';">` : `<div style="font-weight:700;color:#2563eb;font-size:20px;">${(t.name ? t.name.charAt(0) : 'S')}</div>`}
+                    ${t.logo ? `<img src="${htmlEscape(t.logo)}" style="width:38px;height:38px;object-fit:contain;" onerror="this.onerror=null;this.src='icons/icon.svg';">` : `<div style="font-weight:700;color:#1a3a5c;font-size:20px;">${(t.name ? t.name.charAt(0) : 'S')}</div>`}
                   </div>
                   <div style="overflow:hidden;">
-                    <div style="font-size:11px;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:0.5px;">${htmlEscape(t.tier || 'VERIFIED SCHOOL')}</div>
+                    <div style="font-size:11px;font-weight:700;color:#1a3a5c;text-transform:uppercase;letter-spacing:0.5px;">${htmlEscape(t.tier || 'VERIFIED SCHOOL')}</div>
                     <h4 style="margin:2px 0;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${htmlEscape(t.name || 'School')}</h4>
                     <div style="font-size:11px;color:#64748b;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">"${htmlEscape(t.motto || 'Excellence in Education')}"</div>
                   </div>
                 </div>
 
-                ${isCurrent ? '<div style="background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;"><i class="fas fa-check-circle"></i> Active Selected Institution</div>' : ''}
+                ${isCurrent ? '<div style="background:#eef3f8;color:#0f2440;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;"><i class="fas fa-check-circle"></i> Active Selected Institution</div>' : ''}
               </div>
 
               <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;">
@@ -251,7 +251,7 @@ function showSchoolSelector() {
       </div>
 
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-        <span style="font-size:12px;color:#64748b;"><i class="fas fa-info-circle"></i> Looking for admin onboarding? <a href="apply.html?type=school" style="color:#2563eb;font-weight:600;text-decoration:none;">Register a New School &rarr;</a></span>
+        <span style="font-size:12px;color:#64748b;"><i class="fas fa-info-circle"></i> Looking for admin onboarding? <a href="apply.html?type=school" style="color:#1a3a5c;font-weight:600;text-decoration:none;">Register a New School &rarr;</a></span>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
           ${activeTenant ? '<button class="btn btn-sm" onclick="if(confirm(\'Reset active tenant focus?\')){localStorage.removeItem(\'activeTenant\');localStorage.removeItem(\'activeTenantKey\');window.location.href=\'index.html\';}" style="background:#fee2e2;color:#991b1b;border:none;"><i class="fas fa-undo"></i> Reset Default View</button>' : ''}
@@ -952,7 +952,7 @@ function toggleDarkMode() {
 }
 function updateThemeColorMeta(dark) {
   var meta = document.querySelector('meta[name=theme-color]');
-  if (meta) meta.content = dark ? '#1a202c' : '#2563eb';
+  if (meta) meta.content = dark ? '#1a202c' : '#1a3a5c';
 }
 function initDarkMode() {
   var pref = localStorage.getItem('darkMode');
