@@ -452,7 +452,7 @@ function renderThemeEditor() {
   var prof = getSchoolProfile();
   var t = prof.theme || {};
   var colors = [
-    { key: 'primaryColor', label: 'Primary Color', def: '#2563eb' },
+    { key: 'primaryColor', label: 'Primary Color', def: '#1a3a5c' },
     { key: 'accentColor', label: 'Accent Color', def: '#fbbf24' },
     { key: 'successColor', label: 'Success Color', def: '#38a169' },
     { key: 'infoColor', label: 'Info Color', def: '#3182ce' }
@@ -735,7 +735,7 @@ function renderLandingPageSections() {
   var tGrid = document.getElementById('testimonialsGrid');
   if (tGrid && prof.testimonials) {
     if (prof.testimonials.length) {
-      var tColors = ['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#0891b2'];
+      var tColors = ['#1a3a5c','#7c3aed','#059669','#d97706','#dc2626','#0891b2'];
       tGrid.innerHTML = prof.testimonials.map(function(t, ti) {
         var initial = (t.name || '?')[0].toUpperCase();
         var ci = ti % tColors.length;
@@ -1269,7 +1269,7 @@ function buildSetupWizardHTML() {
   return '<div id="setupWizardModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10000;display:flex;align-items:center;justify-content:center;overflow-y:auto;">' +
     '<div style="background:var(--card-bg,#fff);border-radius:16px;max-width:640px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:modalSlideUp 0.3s ease;">' +
     '<div style="padding:24px 28px 0;display:flex;align-items:center;justify-content:space-between;">' +
-    '<h3 style="font-size:20px;font-weight:700;"><i class="fas fa-magic" style="color:var(--primary,#2563eb);"></i> Welcome! Let\'s Set Up Your School</h3>' +
+    '<h3 style="font-size:20px;font-weight:700;"><i class="fas fa-magic" style="color:var(--primary,#1a3a5c);"></i> Welcome! Let\'s Set Up Your School</h3>' +
     '<button onclick="dismissSetupWizard()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-light);" title="Skip for now">&times;</button>' +
     '</div>' +
     // Progress bar
@@ -1296,7 +1296,7 @@ function updateWizardProgress() {
   for (var i = 1; i <= _setupTotalSteps; i++) {
     var done = i < _setupStep;
     var active = i === _setupStep;
-    html += '<div style="flex:1;height:6px;border-radius:3px;background:' + (done ? 'var(--success,#38a169)' : active ? 'var(--primary,#2563eb)' : '#e2e8f0') + ';transition:0.3s;"></div>';
+    html += '<div style="flex:1;height:6px;border-radius:3px;background:' + (done ? 'var(--success,#38a169)' : active ? 'var(--primary,#1a3a5c)' : '#e2e8f0') + ';transition:0.3s;"></div>';
   }
   bar.innerHTML = html;
 }
@@ -1327,7 +1327,7 @@ function showSetupStep(step) {
     { title: 'Congratulations!', icon: 'fa-check-circle', html: setupStep5HTML(prof) },
   ];
   var s = steps[step - 1];
-  content.innerHTML = '<h4 style="font-size:16px;font-weight:600;margin-bottom:16px;"><i class="fas ' + s.icon + '" style="color:var(--primary,#2563eb);margin-right:8px;"></i>Step ' + step + ': ' + s.title + '</h4>' + s.html;
+  content.innerHTML = '<h4 style="font-size:16px;font-weight:600;margin-bottom:16px;"><i class="fas ' + s.icon + '" style="color:var(--primary,#1a3a5c);margin-right:8px;"></i>Step ' + step + ': ' + s.title + '</h4>' + s.html;
 }
 
 function setupStep1HTML(prof) {
@@ -1364,11 +1364,11 @@ function setupStep2HTML() {
     '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;">';
   tiers.forEach(function(t) {
     var active = t.value === tier;
-    html += '<div class="card wiz-tier-card" style="padding:16px;cursor:pointer;text-align:center;border:2px solid ' + (active ? 'var(--primary,#2563eb)' : '#e2e8f0') + ';background:' + (active ? 'var(--primary-light, #ebf4ff)' : 'var(--card-bg,#fff)') + ';" onclick="document.querySelectorAll(\'.wiz-tier-card\').forEach(function(c){c.style.borderColor=\'#e2e8f0\';c.style.background=\'var(--card-bg,#fff)\'});this.style.borderColor=\'var(--primary,#2563eb)\';this.style.background=\'var(--primary-light,#ebf4ff)\';document.getElementById(\'wizTier\').value=\'' + t.value + '\';">' +
-    '<div style="font-size:28px;color:' + (active ? 'var(--primary,#2563eb)' : 'var(--text-light)') + ';margin-bottom:8px;"><i class="fas ' + t.icon + '"></i></div>' +
-    '<h4 style="font-weight:600;font-size:13px;color:' + (active ? 'var(--primary,#2563eb)' : 'var(--text)') + ';">' + t.label + '</h4>' +
+    html += '<div class="card wiz-tier-card" style="padding:16px;cursor:pointer;text-align:center;border:2px solid ' + (active ? 'var(--primary,#1a3a5c)' : '#e2e8f0') + ';background:' + (active ? 'var(--primary-light, #ebf4ff)' : 'var(--card-bg,#fff)') + ';" onclick="document.querySelectorAll(\'.wiz-tier-card\').forEach(function(c){c.style.borderColor=\'#e2e8f0\';c.style.background=\'var(--card-bg,#fff)\'});this.style.borderColor=\'var(--primary,#1a3a5c)\';this.style.background=\'var(--primary-light,#ebf4ff)\';document.getElementById(\'wizTier\').value=\'' + t.value + '\';">' +
+    '<div style="font-size:28px;color:' + (active ? 'var(--primary,#1a3a5c)' : 'var(--text-light)') + ';margin-bottom:8px;"><i class="fas ' + t.icon + '"></i></div>' +
+    '<h4 style="font-weight:600;font-size:13px;color:' + (active ? 'var(--primary,#1a3a5c)' : 'var(--text)') + ';">' + t.label + '</h4>' +
     '<p style="font-size:11px;color:var(--text-light);margin-top:4px;">' + t.desc + '</p>' +
-    (active ? '<div style="margin-top:6px;"><span class="badge" style="background:var(--primary,#2563eb);color:#fff;font-size:10px;">Selected</span></div>' : '') +
+    (active ? '<div style="margin-top:6px;"><span class="badge" style="background:var(--primary,#1a3a5c);color:#fff;font-size:10px;">Selected</span></div>' : '') +
     '</div>';
   });
   html += '</div><input type="hidden" id="wizTier" value="' + tier + '">';
@@ -1381,7 +1381,7 @@ function setupStep3HTML(prof) {
     '<label style="font-weight:500;font-size:13px;">School Logo URL</label>' +
     '<input id="wizLogo" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;" placeholder="Paste image URL or upload" value="' + esc(prof.logoUrl || '') + '">' +
     '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">' +
-    '<div><label style="font-weight:500;font-size:13px;">Primary Color</label><input type="color" id="wizPrimaryColor" value="' + (prof.theme && prof.theme.primaryColor || '#2563eb') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;"></div>' +
+    '<div><label style="font-weight:500;font-size:13px;">Primary Color</label><input type="color" id="wizPrimaryColor" value="' + (prof.theme && prof.theme.primaryColor || '#1a3a5c') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;"></div>' +
     '<div><label style="font-weight:500;font-size:13px;">Accent Color</label><input type="color" id="wizAccentColor" value="' + (prof.theme && prof.theme.accentColor || '#fbbf24') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;"></div>' +
     '<div><label style="font-weight:500;font-size:13px;">Secondary Color</label><input type="color" id="wizSecondaryColor" value="' + (prof.schoolSecondaryColor || '#7c3aed') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;"></div>' +
     '</div></div>';

@@ -783,7 +783,7 @@ function stepHeroTheme() {
     + '<div class="form-group"><label>Hero Title</label><input type="text" id="wizHeroTitle" value="' + esc(prof.heroTitle || 'Shape Your Future With Us') + '"></div>'
     + '<div class="form-group"><label>Hero Subtitle</label><textarea rows="2" id="wizHeroSubtitle">' + esc(prof.heroSubtitle || 'Empowering students with world-class education.') + '</textarea></div>'
     + '<div style="display:flex;gap:12px;flex-wrap:wrap;">'
-    + colorPicker('wizPrimary', 'Primary', t.primaryColor || '#2563eb')
+    + colorPicker('wizPrimary', 'Primary', t.primaryColor || '#1a3a5c')
     + colorPicker('wizAccent', 'Accent', t.accentColor || '#fbbf24')
     + '</div>';
 }

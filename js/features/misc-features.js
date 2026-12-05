@@ -524,7 +524,7 @@ function renderESchoolAdmin() {
     return;
   }
   var platformLabels = { zoom: 'Zoom', meet: 'Google Meet' };
-  var platformColors = { zoom: '#dbeafe', meet: '#c6f6d5' };
+  var platformColors = { zoom: '#e8eef5', meet: '#c6f6d5' };
   html += '<div class="table-responsive"><table id="eschoolTable"><thead><tr><th>Date</th><th>Time</th><th>Title</th><th>Topic</th><th>Platform</th><th>Instructor</th><th>Link</th><th>Actions</th></tr></thead><tbody>';
   classes.forEach(function(c) {
     var plat = platformLabels[c.platform] || c.platform;
@@ -599,7 +599,7 @@ function renderESchoolView(containerId) {
   var upcoming = classes.filter(function(c) { return c.date >= today; });
   var past = classes.filter(function(c) { return c.date < today; });
   var platformLabels = { zoom: 'Zoom', meet: 'Google Meet' };
-  var platformColors = { zoom: '#dbeafe', meet: '#c6f6d5' };
+  var platformColors = { zoom: '#e8eef5', meet: '#c6f6d5' };
   if (!classes.length) {
     container.innerHTML = '<div class="empty-state"><i class="fas fa-video"></i><p>No virtual classes scheduled</p></div>';
     return;
@@ -665,7 +665,7 @@ function renderStudentAssignments() {
         statusBadge = '<span class="badge" style="background:#c6f6d5;color:#22543d;">Graded: ' + sub.grade + '%</span>';
         actionBtn = '<button class="btn btn-sm btn-outline" style="color:var(--text);border-color:#e2e8f0;" onclick="viewSubmission(\'' + sub.id + '\')"><i class="fas fa-eye"></i> View</button>';
       } else {
-        statusBadge = '<span class="badge" style="background:#dbeafe;color:#1e40af;">Submitted</span>';
+        statusBadge = '<span class="badge" style="background:#e8eef5;color:#0f2440;">Submitted</span>';
         actionBtn = '<button class="btn btn-sm btn-outline" style="color:var(--text);border-color:#e2e8f0;" onclick="viewSubmission(\'' + sub.id + '\')"><i class="fas fa-eye"></i> View</button>';
       }
     } else {
@@ -686,7 +686,7 @@ function showSubmitAssignmentModal(assignmentId) {
   var title = isResubmit ? 'Re-submit Assignment' : 'Submit Assignment';
   var btnLabel = isResubmit ? 'Re-submit' : 'Submit';
   var existingContent = existing ? existing.content : '';
-  openModal('<h3><i class="fas fa-upload"></i> ' + title + '</h3><p style="color:var(--text-light);font-size:14px;margin-bottom:16px;"><strong>' + htmlEscape(a.title) + '</strong> — Due: ' + htmlEscape(a.dueDate) + (isResubmit ? ' <span class="badge" style="background:#dbeafe;color:#1e40af;">Previously submitted on ' + htmlEscape(existing.submittedAt) + '</span>' : '') + '</p><div class="form-grid"><div class="form-group" style="grid-column:1/-1;"><label>Your Response</label><textarea id="fSubContent" rows="8" style="padding:12px 16px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:14px;resize:vertical;width:100%;box-sizing:border-box;" placeholder="Type your answer here... You can also upload documents below.">' + htmlEscape(existingContent) + '</textarea></div><div class="form-group" style="grid-column:1/-1;"><label>Upload Documents (PDF, Word, Images, etc.)' + (isResubmit ? ' <span style="color:var(--text-light);font-weight:400;">(new files replace old ones)</span>' : '') + '</label><input type="file" id="fSubFiles" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.png,.jpg,.jpeg,.gif,.zip" onchange="previewSubmissionFiles(this)" style="font-size:13px;padding:8px 0;"><div id="subFileList" style="margin-top:8px;font-size:13px;color:var(--text-light);"></div></div></div><input type="hidden" id="fSubAssignmentId" value="' + assignmentId + '"><div class="modal-actions"><button class="btn btn-outline" style="color:var(--text);border-color:#e2e8f0;" onclick="closeModal()">Cancel</button><button class="btn btn-success" onclick="saveAssignmentSubmission()"><i class="fas fa-paper-plane"></i> ' + btnLabel + '</button></div>');
+  openModal('<h3><i class="fas fa-upload"></i> ' + title + '</h3><p style="color:var(--text-light);font-size:14px;margin-bottom:16px;"><strong>' + htmlEscape(a.title) + '</strong> — Due: ' + htmlEscape(a.dueDate) + (isResubmit ? ' <span class="badge" style="background:#e8eef5;color:#0f2440;">Previously submitted on ' + htmlEscape(existing.submittedAt) + '</span>' : '') + '</p><div class="form-grid"><div class="form-group" style="grid-column:1/-1;"><label>Your Response</label><textarea id="fSubContent" rows="8" style="padding:12px 16px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:14px;resize:vertical;width:100%;box-sizing:border-box;" placeholder="Type your answer here... You can also upload documents below.">' + htmlEscape(existingContent) + '</textarea></div><div class="form-group" style="grid-column:1/-1;"><label>Upload Documents (PDF, Word, Images, etc.)' + (isResubmit ? ' <span style="color:var(--text-light);font-weight:400;">(new files replace old ones)</span>' : '') + '</label><input type="file" id="fSubFiles" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.png,.jpg,.jpeg,.gif,.zip" onchange="previewSubmissionFiles(this)" style="font-size:13px;padding:8px 0;"><div id="subFileList" style="margin-top:8px;font-size:13px;color:var(--text-light);"></div></div></div><input type="hidden" id="fSubAssignmentId" value="' + assignmentId + '"><div class="modal-actions"><button class="btn btn-outline" style="color:var(--text);border-color:#e2e8f0;" onclick="closeModal()">Cancel</button><button class="btn btn-success" onclick="saveAssignmentSubmission()"><i class="fas fa-paper-plane"></i> ' + btnLabel + '</button></div>');
 }
 
 function previewSubmissionFiles(input) {
@@ -807,9 +807,9 @@ function renderTeacherSubmissions(assignmentId) {
   html += '<div class="table-responsive"><table><thead><tr><th>Student</th><th>Submitted</th><th>Content</th><th>Files</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
   subs.forEach(function(sub) {
     var stu = students.find(function(s) { return s.id === sub.studentId; });
-    var statusColor = sub.status === 'graded' ? '#c6f6d5' : '#dbeafe';
+    var statusColor = sub.status === 'graded' ? '#c6f6d5' : '#e8eef5';
     var statusText = sub.status === 'graded' ? 'Graded (' + sub.grade + '%)' : 'Submitted';
-    var statusTextColor = sub.status === 'graded' ? '#22543d' : '#1e40af';
+    var statusTextColor = sub.status === 'graded' ? '#22543d' : '#0f2440';
     var contentPreview = sub.content ? sub.content.substring(0, 60) + (sub.content.length > 60 ? '...' : '') : '--';
     html += '<tr><td><strong>' + htmlEscape(stu ? stu.name : sub.studentId) + '</strong></td><td>' + htmlEscape(sub.submittedAt) + '</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + htmlEscape(sub.content) + '">' + htmlEscape(contentPreview) + '</td><td>' + (sub.files ? sub.files.length : 0) + ' file(s)</td><td><span class="badge" style="background:' + statusColor + ';color:' + statusTextColor + ';">' + htmlEscape(statusText) + '</span></td><td><button class="btn btn-sm btn-primary" onclick="gradeSubmission(\'' + sub.id + '\')"><i class="fas fa-check"></i> Grade</button></td></tr>';
   });
@@ -856,7 +856,7 @@ function patchTeacherAssignments() {
       var cell = rows[idx].querySelector('td:last-child');
       if (cell) {
         cell.style.whiteSpace = 'nowrap';
-        cell.innerHTML = '<button class="btn btn-sm" onclick="renderTeacherSubmissions(\'' + a.id + '\')" style="background:#dbeafe;color:#1e40af;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;margin-right:6px;"><i class="fas fa-file-alt"></i> (' + count + ')</button> ' + cell.innerHTML;
+        cell.innerHTML = '<button class="btn btn-sm" onclick="renderTeacherSubmissions(\'' + a.id + '\')" style="background:#e8eef5;color:#0f2440;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;margin-right:6px;"><i class="fas fa-file-alt"></i> (' + count + ')</button> ' + cell.innerHTML;
       }
     });
   };
@@ -1002,7 +1002,7 @@ function renderGalleryAdmin() {
   if (!container) return;
   var items = (data.gallery || []).sort(function(a, b) { return b.uploadedAt.localeCompare(a.uploadedAt); });
   var catLabels = { sports: 'Sports', games: 'Games', exhibition: 'Exhibition', extracurricular: 'Extra-Curricular', other: 'Other' };
-  var catColors = { sports: '#dbeafe', games: '#fefcbf', exhibition: '#c6f6d5', extracurricular: '#e9d8fd', other: '#e2e8f0' };
+  var catColors = { sports: '#e8eef5', games: '#fefcbf', exhibition: '#c6f6d5', extracurricular: '#e9d8fd', other: '#e2e8f0' };
   var html = '<div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button class="btn btn-primary btn-sm" onclick="showUploadGalleryModal()"><i class="fas fa-plus"></i> Upload Photo</button></div>';
   if (!items.length) {
     container.innerHTML = html + '<div class="empty-state"><i class="fas fa-images"></i><p>No gallery photos yet. Upload your first school event photo!</p></div>';
@@ -1081,7 +1081,7 @@ function renderGalleryView(containerId) {
   if (!container) return;
   var items = (data.gallery || []).sort(function(a, b) { return b.uploadedAt.localeCompare(a.uploadedAt); });
   var catLabels = { sports: 'Sports', games: 'Games', exhibition: 'Exhibition', extracurricular: 'Extra-Curricular', other: 'Other' };
-  var catColors = { sports: '#dbeafe', games: '#fefcbf', exhibition: '#c6f6d5', extracurricular: '#e9d8fd', other: '#e2e8f0' };
+  var catColors = { sports: '#e8eef5', games: '#fefcbf', exhibition: '#c6f6d5', extracurricular: '#e9d8fd', other: '#e2e8f0' };
   if (!items.length) {
     container.innerHTML = '<div class="empty-state"><i class="fas fa-images"></i><p>No gallery photos yet</p></div>';
     return;
@@ -1130,7 +1130,7 @@ function viewGalleryPhoto(id) {
   var item = (data.gallery || []).find(function(g) { return g.id === id; });
   if (!item) return;
   var catLabels = { sports: 'Sports', games: 'Games', exhibition: 'Exhibition', extracurricular: 'Extra-Curricular', other: 'Other' };
-  var catColors = { sports: '#dbeafe', games: '#fefcbf', exhibition: '#c6f6d5', extracurricular: '#e9d8fd', other: '#e2e8f0' };
+  var catColors = { sports: '#e8eef5', games: '#fefcbf', exhibition: '#c6f6d5', extracurricular: '#e9d8fd', other: '#e2e8f0' };
   var cat = catLabels[item.category] || item.category;
   var catColor = catColors[item.category] || '#e2e8f0';
   var html = '<div style="max-width:600px;margin:0 auto;">';

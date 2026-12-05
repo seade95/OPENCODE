@@ -88,8 +88,8 @@ function renderSubscriptionSettings() {
     plans.filter(function(p) { return p.active; }).map(function(p) {
       var isCurrent = sub.plan === p.id;
       var selected = sub.plan === p.id || (sub.plan === 'free' && p.id === 'sp_monthly');
-      return '<div class="card" style="padding:20px;border:2px solid ' + (isCurrent ? '#48bb78' : selected ? '#2563eb' : '#e2e8f0') + ';cursor:pointer;" onclick="subSelectPlan(\'' + p.id + '\')" id="subCard_' + p.id + '">' +
-        '<div style="font-size:24px;color:' + (isCurrent ? '#48bb78' : '#2563eb') + ';margin-bottom:8px;"><i class="fas ' + (p.interval === 'yearly' ? 'fa-calendar-alt' : 'fa-calendar') + '"></i></div>' +
+      return '<div class="card" style="padding:20px;border:2px solid ' + (isCurrent ? '#48bb78' : selected ? '#1a3a5c' : '#e2e8f0') + ';cursor:pointer;" onclick="subSelectPlan(\'' + p.id + '\')" id="subCard_' + p.id + '">' +
+        '<div style="font-size:24px;color:' + (isCurrent ? '#48bb78' : '#1a3a5c') + ';margin-bottom:8px;"><i class="fas ' + (p.interval === 'yearly' ? 'fa-calendar-alt' : 'fa-calendar') + '"></i></div>' +
         '<h3 style="font-weight:700;font-size:18px;margin-bottom:4px;">' + p.name + '</h3>' +
         '<p style="font-size:24px;font-weight:800;color:var(--primary);margin-bottom:4px;">' + (p.currency || 'NGN') + ' ' + Number(p.amount).toLocaleString() + '</p>' +
         '<p style="font-size:13px;color:var(--text-light);margin-bottom:8px;">' + (p.interval === 'yearly' ? 'per year' : 'per month') + '</p>' +
@@ -131,7 +131,7 @@ function subSelectPlan(id) {
   _selectedPlanId = id;
   document.querySelectorAll('#subPlanCards .card').forEach(function(el) { el.style.borderColor = '#e2e8f0'; });
   var card = document.getElementById('subCard_' + id);
-  if (card) card.style.borderColor = '#2563eb';
+  if (card) card.style.borderColor = '#1a3a5c';
 }
 
 // ===== PROCESS PAYMENT =====
@@ -510,7 +510,7 @@ renderSubscriptionBanner = function() {
   var els = document.querySelectorAll('.sub-banner');
   var sub = data.subscription || {};
   if (sub.plan === 'free') {
-    var cta = '<button class="btn btn-sm" style="background:#2563eb;color:white;border:none;padding:6px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:12px;" onclick="showUpgradeModal()"><i class="fas fa-crown"></i> Upgrade</button>';
+    var cta = '<button class="btn btn-sm" style="background:#1a3a5c;color:white;border:none;padding:6px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:12px;" onclick="showUpgradeModal()"><i class="fas fa-crown"></i> Upgrade</button>';
     for (var i = 0; i < els.length; i++) {
       var inner = els[i].querySelector('.sub-banner-inner');
       if (inner) inner.innerHTML += '<span>' + cta + '</span>';

@@ -288,7 +288,7 @@ function getDefaultData() {
       motto: '',
       logo: '',
       banner: '',
-      primaryColor: '#1e40af',
+      primaryColor: '#0f2440',
       secondaryColor: '#059669',
       fontFamily: 'Inter, sans-serif',
       sections: [
@@ -365,7 +365,7 @@ function getDefaultData() {
         { platform: 'youtube', url: '' }
       ],
       heroImages: ['images/hero/slide1.jpg', 'images/hero/slide2.jpg', 'images/hero/slide3.jpg'],
-      theme: { primaryColor: '#2563eb', accentColor: '#fbbf24', successColor: '#38a169', infoColor: '#3182ce' },
+      theme: { primaryColor: '#1a3a5c', accentColor: '#fbbf24', successColor: '#38a169', infoColor: '#3182ce' },
       // Branding
       schoolMotto: 'Excellence, Character, Service — Shaping Future Leaders',
       schoolSecondaryColor: '#7c3aed',
@@ -528,7 +528,7 @@ function getDefaultData() {
     badgeDefinitions: [
       { id: 'perfect_attendance', name: 'Perfect Attendance', icon: 'fa-calendar-check', desc: 'Attend all school days in a term', color: '#059669' },
       { id: 'top_performer', name: 'Top Performer', icon: 'fa-trophy', desc: 'Score 90%+ average in a term', color: '#d97706' },
-      { id: 'consistent', name: 'Consistent Achiever', icon: 'fa-chart-line', desc: 'Score 80%+ average across all terms', color: '#2563eb' },
+      { id: 'consistent', name: 'Consistent Achiever', icon: 'fa-chart-line', desc: 'Score 80%+ average across all terms', color: '#1a3a5c' },
       { id: 'homework_hero', name: 'Homework Hero', icon: 'fa-book', desc: 'Submit all assignments on time for a term', color: '#7c3aed' },
       { id: 'improvement', name: 'Most Improved', icon: 'fa-arrow-up', desc: 'Improve by 15%+ compared to previous term', color: '#0891b2' },
       { id: 'perfect_score', name: 'Perfect Score', icon: 'fa-star', desc: 'Score 100% in any subject assessment', color: '#dc2626' },

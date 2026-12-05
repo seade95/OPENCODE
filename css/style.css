@@ -227,8 +227,8 @@ body {
   text-decoration: none;
   transition: background 0.15s;
 }
-.nav-dropdown-menu a:hover { background: #f1f5f9 !important; color: #2563eb !important; }
-.nav-dropdown-menu a i { width: 18px; text-align: center; color: #2563eb; }
+.nav-dropdown-menu a:hover { background: #f1f5f9 !important; color: var(--primary) !important; }
+.nav-dropdown-menu a i { width: 18px; text-align: center; color: var(--primary); }
 
 @keyframes fadeDown {
   from { opacity: 0; transform: translateY(-6px); }
@@ -1733,7 +1733,7 @@ tr:hover td { background: #f7fafc; }
 .news-card .img-box img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
 .news-card:hover .img-box img { transform: scale(1.06); }
 .news-cat-award { background: linear-gradient(135deg,#667eea,#764ba2); }
-.news-cat-tech { background: linear-gradient(135deg,#3b82f6,#06b6d4); }
+.news-cat-tech { background: linear-gradient(135deg,#2a5a8c,#06b6d4); }
 .news-cat-arts { background: linear-gradient(135deg,#f59e0b,#ef4444); }
 .news-cat-icon { font-size: 48px; color: rgba(255,255,255,0.3); }
 .news-cat-label { position:absolute; bottom:12px; left:12px; background:rgba(0,0,0,0.4); color:#fff; padding:4px 10px; border-radius:4px; font-size:12px; font-weight:500; }
@@ -2132,10 +2132,10 @@ html { transition: background-color 0.3s ease, color 0.3s ease; }
 [data-theme="dark"] .cbt-question-card { background: var(--card-bg); border-color: #4a5568; color: var(--text); }
 [data-theme="dark"] .cbt-option { background: var(--card-bg); border-color: #4a5568; color: var(--text); }
 [data-theme="dark"] .cbt-option:hover { background: #334155; }
-[data-theme="dark"] .cbt-option.selected { background: #1e40af; border-color: #3b82f6; }
+[data-theme="dark"] .cbt-option.selected { background: #1a3a5c; border-color: #2a5a8c; }
 [data-theme="dark"] .cbt-nav-btn { background: #334155; color: var(--text); }
 [data-theme="dark"] .cbt-nav-btn.answered { background: #166534; }
-[data-theme="dark"] .cbt-nav-btn.current { background: #1e40af; }
+[data-theme="dark"] .cbt-nav-btn.current { background: #1a3a5c; }
 [data-theme="dark"] .cbt-hero { background: linear-gradient(135deg,#1a2332,#0f172a); color: var(--text); }
 [data-theme="dark"] .cbt-hero h2 { color: var(--text); }
 [data-theme="dark"] .cbt-exam-card-v2 { background: var(--card-bg); border-color: #4a5568; }
@@ -3155,12 +3155,12 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--primary,#1a3a5c)
 }
 
 /* ─── Landing page CTA strip ─── */
-.cta-strip { background:linear-gradient(135deg,#2563eb,#1e40af);padding:48px 20px;text-align:center;color:white; }
+.cta-strip { background:linear-gradient(135deg,var(--primary),var(--primary-dark));padding:48px 20px;text-align:center;color:white; }
 .cta-strip-inner { max-width:800px;margin:0 auto; }
 .cta-strip h2 { color:white;font-size:28px;margin:0 0 8px; }
 .cta-strip p { opacity:0.85;font-size:15px;margin:0 0 24px; }
 .cta-strip-actions { display:flex;gap:10px;justify-content:center;flex-wrap:wrap; }
-.cta-strip .btn-white { background:white;color:#2563eb;font-weight:700; }
+.cta-strip .btn-white { background:white;color:var(--primary);font-weight:700; }
 .cta-strip .btn-ghost { border:2px solid rgba(255,255,255,0.5);color:white; }
 
 /* ─── Why EduVerse section ─── */
@@ -3177,7 +3177,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--primary,#1a3a5c)
 .why-table tbody tr:last-child td { border-bottom:none; }
 .why-table tbody tr:hover { background:#f8fafc; }
 .why-table td:first-child { color:#1e293b; }
-.why-table td:first-child i { color:#2563eb;margin-right:8px;width:18px;text-align:center; }
+.why-table td:first-child i { color:var(--primary);margin-right:8px;width:18px;text-align:center; }
 .why-yes { color:#065f46; }
 .why-yes::before { content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;margin-right:8px;color:#059669; }
 .why-no { color:#991b1b; }
@@ -3201,7 +3201,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--primary,#1a3a5c)
 .gap-card-purple i { color:#805ad5; }
 .gap-card-green { background:#c6f6d5;border-left:4px solid #38a169; }
 .gap-card-green i { color:#38a169; }
-.gap-card-blue { background:#dbeafe;border-left:4px solid #3182ce; }
+.gap-card-blue { background:#e8eef5;border-left:4px solid #2a5a8c; }
 .gap-card-blue i { color:#3182ce; }
 .gap-card-red { background:#fed7d7;border-left:4px solid #e53e3e; }
 .gap-card-red i { color:#e53e3e; }
@@ -3215,7 +3215,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--primary,#1a3a5c)
 .gap-card-lime i { color:#2f855a; }
 
 /* ===== CBT Exam Manager Redesign ===== */
-.cbt-hero{background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 50%,#3b82f6 100%);border-radius:16px;padding:32px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden}
+.cbt-hero{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 50%,var(--primary-light) 100%);border-radius:16px;padding:32px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden}
 .cbt-hero::before{content:'';position:absolute;top:-40%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%);border-radius:50%}
 .cbt-hero::after{content:'';position:absolute;bottom:-30%;left:20%;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%);border-radius:50%}
 .cbt-hero h2{font-size:24px;font-weight:700;margin:0 0 8px;position:relative;z-index:1}
@@ -3226,7 +3226,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--primary,#1a3a5c)
 .cbt-stat-item{background:var(--card-bg);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--border);transition:all .25s;position:relative;overflow:hidden}
 .cbt-stat-item:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
 .cbt-stat-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
-.cbt-stat-item--exams::before{background:linear-gradient(90deg,#3b82f6,#2563eb)}
+.cbt-stat-item--exams::before{background:linear-gradient(90deg,var(--primary-light),var(--primary))}
 .cbt-stat-item--questions::before{background:linear-gradient(90deg,#8b5cf6,#7c3aed)}
 .cbt-stat-item--attempts::before{background:linear-gradient(90deg,#f59e0b,#d97706)}
 .cbt-stat-item--passrate::before{background:linear-gradient(90deg,#10b981,#059669)}
@@ -3284,7 +3284,7 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--primary,#1a3a5c)
 .fee-status-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600}
 .fee-status-badge--paid{background:#d1fae5;color:#065f46}
 .fee-status-badge--pending{background:#fef3c7;color:#92400e}
-.fee-status-badge--partial{background:#dbeafe;color:#1e40af}
+.fee-status-badge--partial{background:#e8eef5;color:#0f2440}
 
 /* Payments panel */
 .payments-hero{background:linear-gradient(135deg,#1e3a5f 0%,#0f2440 50%,#1a3a5c 100%);border-radius:16px;padding:32px;color:#fff;margin-bottom:24px;position:relative;overflow:hidden}

@@ -301,14 +301,14 @@ function showCreateReportModal(reportToEdit) {
           // Columns drop zone
           '<div id="rptColumnsZone" ondragover="event.preventDefault()" ondrop="onColumnDrop(event)" ' +
             'style="min-height:80px;background:#f8fafc;border:2px dashed #cbd5e0;border-radius:12px;padding:12px;transition:border-color 0.2s,background 0.2s;" ' +
-            'ondragenter="this.style.borderColor=\'var(--accent)\';this.style.background=\'#eff6ff\'" ' +
+            'ondragenter="this.style.borderColor=\'var(--accent)\';this.style.background=\'#eef3f8\'" ' +
             'ondragleave="this.style.borderColor=\'#cbd5e0\';this.style.background=\'#f8fafc\'">' +
             '<h4 style="font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text);">Report Columns <span style="font-weight:400;font-size:12px;color:var(--text-light);">(drag fields here)</span></h4>' +
             '<div id="rptColumnList" style="display:flex;flex-wrap:wrap;gap:8px;min-height:36px;">' +
               (columns.length === 0 ? '<span id="rptColumnEmpty" style="color:#94a3b8;font-size:13px;padding:8px;">Drag fields from the left to add columns...</span>' : '') +
               columns.map(function(c, i) {
                 return '<div draggable="true" ondragstart="onColReorderStart(event,' + i + ')" ondrop="onColReorderDrop(event,' + i + ')" ondragover="event.preventDefault()" ' +
-                  'style="display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:20px;padding:4px 10px 4px 6px;font-size:13px;cursor:grab;">' +
+                  'style="display:inline-flex;align-items:center;gap:6px;background:#eef3f8;border:1px solid #d3dfeb;border-radius:20px;padding:4px 10px 4px 6px;font-size:13px;cursor:grab;">' +
                   '<i class="fas fa-grip-vertical" style="color:#93c5fd;font-size:10px;"></i>' +
                   '<span>' + htmlEscape(c) + '</span>' +
                   '<button onclick="removeReportColumn(' + i + ')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:0 2px;line-height:1;" title="Remove">&times;</button>' +
@@ -550,7 +550,7 @@ function setBuilderColumns(cols) {
   if (empty) empty.remove();
   list.innerHTML = cols.map(function(c, i) {
     return '<div draggable="true" ondragstart="onColReorderStart(event,' + i + ')" ondrop="onColReorderDrop(event,' + i + ')" ondragover="event.preventDefault()" ' +
-      'style="display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:20px;padding:4px 10px 4px 6px;font-size:13px;cursor:grab;">' +
+      'style="display:inline-flex;align-items:center;gap:6px;background:#eef3f8;border:1px solid #d3dfeb;border-radius:20px;padding:4px 10px 4px 6px;font-size:13px;cursor:grab;">' +
       '<i class="fas fa-grip-vertical" style="color:#93c5fd;font-size:10px;"></i>' +
       '<span>' + htmlEscape(c) + '</span>' +
       '<button onclick="removeReportColumn(' + i + ')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:14px;padding:0 2px;line-height:1;" title="Remove">&times;</button>' +
@@ -677,7 +677,7 @@ function runCustomReport(id) {
     '<div style="display:flex;gap:8px;margin-bottom:16px;font-size:13px;color:var(--text-light);flex-wrap:wrap;">' +
       '<span class="badge badge-info">' + htmlEscape(report.type) + '</span>' +
       '<span class="badge" style="background:#e2e8f0;color:#475569;">' + htmlEscape(report.dataSource) + '</span>' +
-      (report.groupBy ? '<span class="badge" style="background:#dbeafe;color:#1e40af;">Group: ' + htmlEscape(report.groupBy) + '</span>' : '') +
+      (report.groupBy ? '<span class="badge" style="background:#e8eef5;color:#0f2440;">Group: ' + htmlEscape(report.groupBy) + '</span>' : '') +
       (report.valueField ? '<span class="badge" style="background:#fef3c7;color:#92400e;">' + htmlEscape(report.aggregate) + '(' + htmlEscape(report.valueField) + ')</span>' : '') +
     '</div>' +
     '<div id="rptResultContent">' + renderReportOutput(result, report) + '</div>' +
@@ -789,7 +789,7 @@ function renderReportBarChart(rows, config) {
   rows.forEach(function(row) {
     var val = parseFloat(row[valueKey]) || 0;
     var pct = (val / maxVal) * 100;
-    var color = val / maxVal > 0.7 ? '#3b82f6' : val / maxVal > 0.4 ? '#f59e0b' : '#ef4444';
+    var color = val / maxVal > 0.7 ? '#2a5a8c' : val / maxVal > 0.4 ? '#f59e0b' : '#ef4444';
     html +=
       '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">' +
         '<div style="width:120px;font-size:13px;font-weight:500;text-align:right;color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + htmlEscape(String(row[labelKey] || '')) + '</div>' +
@@ -808,7 +808,7 @@ function renderReportPieChart(rows, config) {
   var groupBy = config.groupBy || Object.keys(rows[0] || {}).find(function(k) { return k.indexOf('_') !== 0; }) || 'category';
   var valueKey = config.valueField ? '_' + (config.aggregate || 'count') : '_count';
   var total = rows.reduce(function(sum, r) { return sum + (parseFloat(r[valueKey]) || 0); }, 0) || 1;
-  var colors = ['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1',
+  var colors = ['#2a5a8c', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1',
     '#14b8a6', '#e11d48', '#7c3aed', '#d946ef', '#0ea5e9', '#22c55e', '#eab308', '#a855f7', '#fb923c', '#38bdf8'];
   var conicParts = [];
   var legendHtml = '';

@@ -56,7 +56,7 @@
       // Header Bar
       + '  <div style="background:#1e293b;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155;">'
       + '    <div style="display:flex;align-items:center;gap:10px;">'
-      + '      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#2563eb,#3b82f6);display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:16px;">'
+      + '      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#1a3a5c,#2a5a8c);display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:16px;">'
       + '        <i class="fas fa-calculator"></i>'
       + '      </div>'
       + '      <div>'
@@ -131,7 +131,7 @@
       bg = '#1e293b';
       fg = '#ffffff';
     } else if (btnClass === 'btn-op') {
-      bg = '#2563eb';
+      bg = '#1a3a5c';
       fg = '#ffffff';
       border = 'none';
     } else if (btnClass === 'btn-func') {
