@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -40,7 +40,7 @@
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="alternate icon" href="images/favicon.svg">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#1a3a5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
@@ -442,7 +442,7 @@ function renderPortal(slug, tenant, data) {
   var logo = tenant.logo || prof.logoUrl || '/icons/icon.svg';
   var motto = tenant.motto || prof.schoolMotto || 'Excellence in Education';
   var city = tenant.city || prof.contactAddress || '';
-  var primary = prof.theme && prof.theme.primaryColor ? prof.theme.primaryColor : '#2563eb';
+  var primary = prof.theme && prof.theme.primaryColor ? prof.theme.primaryColor : '#1a3a5c';
   var foundingYear = prof.foundingYear || '';
   var schoolType = prof.schoolType || 'day';
   var curriculum = prof.curriculumLabel || 'Nigerian Curriculum';
@@ -578,7 +578,7 @@ function renderPortal(slug, tenant, data) {
     {name:'Coach Peter Obi',role:'Physical Education Teacher',bio:'NIS-certified coach, former state-level athlete.'},
     {name:'Ms. Chioma Uche',role:'School Nurse',bio:'RN with 12 years experience in school health services.'}
   ];
-  var tcolors=['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#0891b2','#f59e0b','#0ea5e9','#be185d','#6366f1'];
+  var tcolors=['#1a3a5c','#7c3aed','#059669','#d97706','#dc2626','#0891b2','#f59e0b','#0ea5e9','#be185d','#6366f1'];
   for(var si=0;si<staff.length;si++){
     var s=staff[si];
     var initial=(s.name||'?')[0].toUpperCase();
@@ -665,7 +665,7 @@ function renderPortal(slug, tenant, data) {
     for (var ti = 0; ti < testimonials.length; ti++) {
       var t = testimonials[ti];
       var initial = (t.name || '?')[0].toUpperCase();
-      var colors = ['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#0891b2'];
+      var colors = ['#1a3a5c','#7c3aed','#059669','#d97706','#dc2626','#0891b2'];
       var ci = ti % colors.length;
       html += '<div class="testimonial-card" style="--avatar-bg:' + colors[ci] + '">'
         + '<div class="stars" style="display:flex;gap:2px;font-size:14px;color:#f59e0b;">'
@@ -786,7 +786,7 @@ function init() {
         foundingYear: '',
         schoolType: 'day',
         curriculumLabel: 'Nigerian Curriculum',
-        theme: { primaryColor: '#2563eb' },
+        theme: { primaryColor: '#1a3a5c' },
         courses: [
           { title: 'Mathematics' }, { title: 'English' }, { title: 'Sciences' },
           { title: 'Social Studies' }, { title: 'Computer Studies' }, { title: 'Languages' }
