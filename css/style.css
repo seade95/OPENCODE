@@ -291,26 +291,27 @@ body {
     visibility: visible;
   }
 
-  /* Dropdown menu: compact panel below the navbar, does not cover the whole screen */
+  /* Right-sided compact dropdown menu: minimised, does not cover the whole screen */
   .nav-menu {
     position: fixed;
     top: 60px;
-    left: 50%;
-    transform: translate(-50%, -10px);
-    width: min(92vw, 400px);
-    max-height: 60vh;
+    right: 0;
+    width: min(88vw, 290px);
+    max-height: 70vh;
     overflow-y: auto;
     background: var(--primary-dark);
     flex-direction: column;
     align-items: stretch;
     padding: 0;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
-    transition: transform 0.32s ease, opacity 0.32s ease;
+    box-shadow: -6px 0 32px rgba(0,0,0,0.45);
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.32s ease;
     z-index: 1001;
     opacity: 0;
     visibility: hidden;
-    border-radius: 0 0 var(--radius) var(--radius);
+    transform: translateX(100%);
+    border-radius: var(--radius) 0 0 var(--radius);
     border: 1px solid rgba(255,255,255,0.06);
+    border-right: none;
     border-top: none;
     display: flex;
     flex-direction: column;
@@ -318,7 +319,7 @@ body {
   .nav-menu.open {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, 0);
+    transform: translateX(0);
   }
 
   /* Drawer header: logo + close X on its own row so it never collides */
