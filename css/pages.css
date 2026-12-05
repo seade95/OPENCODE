@@ -233,8 +233,8 @@
 }
 .auth-badge.is-admin { background: rgba(26,58,92,0.08); border-color: rgba(26,58,92,0.18); color: var(--primary); }
 .auth-badge.is-teacher { background: rgba(5,150,105,0.1); border-color: rgba(5,150,105,0.22); color: #047857; }
-.auth-badge.is-student { background: rgba(37,99,235,0.09); border-color: rgba(37,99,235,0.2); color: #1d4ed8; }
-.auth-badge.is-parent { background: rgba(124,58,237,0.09); border-color: rgba(124,58,237,0.2); color: #6d28d9; }
+.auth-badge.is-student { background: rgba(26,58,92,0.08); border-color: rgba(26,58,92,0.18); color: var(--primary); }
+.auth-badge.is-parent { background: rgba(245,166,35,0.12); border-color: rgba(245,166,35,0.35); color: var(--accent-dark); }
 .auth-badge.is-admission { background: rgba(217,119,6,0.1); border-color: rgba(217,119,6,0.22); color: #b45309; }
 
 .auth-field { margin-bottom: 16px; }
