@@ -109,6 +109,8 @@
     document.addEventListener('click', function (e) {
       var toggle = e.target.closest('.nav-toggle');
       if (toggle) { e.preventDefault(); toggleNav(); return; }
+      var closeBtn = e.target.closest('.nav-close');
+      if (closeBtn) { e.preventDefault(); closeNav(); return; }
       var backdrop = e.target.closest('.nav-backdrop');
       if (backdrop) { closeNav(); return; }
       var themeBtn = e.target.closest('[data-chrome="theme"]');

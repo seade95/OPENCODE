@@ -280,7 +280,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0,0,0,0.45);
+    background: rgba(0,0,0,0.55);
     z-index: 998;
     opacity: 0;
     visibility: hidden;
@@ -291,28 +291,35 @@ body {
     visibility: visible;
   }
 
-  /* Drawer: right-side panel that does NOT swallow the whole page */
+  /* Dropdown menu: compact panel below the navbar, does not cover the whole screen */
   .nav-menu {
     position: fixed;
-    top: 0;
-    right: -100%;
-    width: 300px;
-    max-width: 80vw;
-    height: 92vh;
-    max-height: 92vh;
+    top: 60px;
+    left: 50%;
+    transform: translate(-50%, -10px);
+    width: min(92vw, 400px);
+    max-height: 60vh;
+    overflow-y: auto;
     background: var(--primary-dark);
     flex-direction: column;
     align-items: stretch;
     padding: 0;
-    box-shadow: -6px 0 32px rgba(0,0,0,0.35);
-    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    transition: transform 0.32s ease, opacity 0.32s ease;
     z-index: 1001;
-    overflow: hidden;
-    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    border-radius: 0 0 var(--radius) var(--radius);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-top: none;
     display: flex;
     flex-direction: column;
   }
-  .nav-menu.open { right: 0; }
+  .nav-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
 
   /* Drawer header: logo + close X on its own row so it never collides */
   .nav-menu-header {
@@ -339,14 +346,16 @@ body {
     gap: 2px;
     width: 100%;
     overflow-y: auto;
-    max-height: calc(92vh - 96px);
+    max-height: calc(60vh - 76px);
     padding: 16px 0;
   }
 
   .nav-link, .nav-btn {
     width: 100%;
-    padding: 13px 22px !important;
-    font-size: 15px;
+    padding: 12px 20px !important;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #fff;
     justify-content: flex-start;
     border-radius: 0;
     text-align: left;
