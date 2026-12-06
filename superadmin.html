@@ -993,6 +993,8 @@ function handleLogin() {
 // --- Init: show loading, then react to auth state ---
 document.getElementById('root').innerHTML = '<div class="login-page"><div class="login-card"><p style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Loading...</p></div></div>';
 
+var SUPER_ADMIN_KEY = 'eduverse_super_admin';
+
 var _authCheckTimer = setTimeout(function() {
   if (document.getElementById('root').querySelector('.fa-spinner')) {
     firebase.auth().signOut();
@@ -1005,10 +1007,9 @@ firebase.auth().onAuthStateChanged(function(user) {
     document.getElementById('root').innerHTML = '<div class="login-page"><div class="login-card"><p style="text-align:center;"><i class="fas fa-spinner fa-spin"></i> Verifying credentials...</p></div></div>';
     firebase.firestore().doc('superAdmin/config').get()
       .then(function() {
-        localStorage.setItem(SUPER_ADMIN_KEY, JSON.stringify({
-          id: 'SUP001', name: user.email, email: user.email,
-          super_admin_level: 'super', createdAt: new Date().toISOString()
-        }));
+        var admin = { id: 'SUP001', name: user.email, email: user.email, super_admin_level: 'super', createdAt: new Date().toISOString() };
+        saveSuperAdmin(admin);
+        localStorage.setItem(SUPER_ADMIN_KEY, JSON.stringify(admin));
         showSuperAdminDashboard();
       })
       .catch(function() {
@@ -1107,8 +1108,8 @@ firebase.auth().onAuthStateChanged(function(user) {
           try {
             localStorage.setItem('eduverse_platform_config', JSON.stringify(data));
             _platformConfigCache = null; // invalidate cache
-            // Re-render active panel to reflect changes
-            if (typeof renderActivePanel === 'function') renderActivePanel();
+            // Re-render active superadmin tab to reflect changes
+            if (typeof renderSaTab === 'function' && typeof _saCurrentTab !== 'undefined') renderSaTab(_saCurrentTab);
           } catch(e) {}
         }
       }, function(err) { console.warn('SA platform config sync error', err); })
@@ -1123,7 +1124,7 @@ firebase.auth().onAuthStateChanged(function(user) {
             try {
               localStorage.setItem('eduverse_tenants', JSON.stringify(data.tenants));
               if (typeof invalidateTenantCache === 'function') invalidateTenantCache();
-              if (typeof renderActivePanel === 'function') renderActivePanel();
+              if (typeof renderSaTab === 'function' && typeof _saCurrentTab !== 'undefined') renderSaTab(_saCurrentTab);
             } catch(e) {}
           }
         }
@@ -1158,7 +1159,7 @@ firebase.auth().onAuthStateChanged(function(user) {
           if (data && Array.isArray(data.applications)) {
             try {
               localStorage.setItem('eduverse_school_applications', JSON.stringify(data.applications));
-              if (typeof renderActivePanel === 'function') renderActivePanel();
+              if (typeof renderSaTab === 'function' && typeof _saCurrentTab !== 'undefined') renderSaTab(_saCurrentTab);
             } catch(e) {}
           }
         }
