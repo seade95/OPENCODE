@@ -44,7 +44,7 @@
   .sec-head h2{font-size:32px;margin:0 0 10px;font-weight:800;letter-spacing:-0.02em;}
   .sec-head h2 span{color:var(--demo-primary);}
   .sec-head p{color:var(--demo-muted);font-size:15.5px;margin:0;}
-  .sec-head.dark{color:#fff;background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));padding:46px 20px;border-radius:var(--radius);margin:64px 0 26px;text-align:left;}
+  .sec-head.dark{color:#fff;background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));padding:46px 20px;border-radius:var(--radius);margin:64px 0 26px;text-align:center;}
   .sec-head.dark .eyebrow{color:#ffc14d;}
   .sec-head.dark h2{color:#fff;}
   .sec-head.dark p{color:#cbd5e1;}
@@ -83,7 +83,7 @@
   .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
   .portal-card{background:#fff;border-radius:var(--radius);border:1px solid #eef2f7;overflow:hidden;transition:transform .15s,box-shadow .15s;}
   .portal-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.08);}
-  .portal-card-header{padding:24px;display:flex;align-items:center;gap:14px;}
+  .portal-card-header{padding:24px 20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
   .portal-card-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
   .portal-card-icon.admin{background:#dbeafe;color:#1a3a5c;}
   .portal-card-icon.teacher{background:#d1fae5;color:#059669;}
@@ -289,7 +289,7 @@
 <!-- ---------- All Portals ---------- -->
 <section class="sec-head" id="portals">
   <span class="eyebrow">Four Portals</span>
-  <h2>One Platform, <span>Four Experiences</span></h2>
+  <h2>One Platform Four <span>Experiences</span></h2>
   <p>Every role in your school gets a dedicated portal with exactly the tools they need</p>
 </section>
 <div class="portal-grid">
@@ -297,19 +297,18 @@
     <div class="portal-card-header">
       <div class="portal-card-icon admin"><i class="fas fa-user-shield"></i></div>
       <div>
-        <div class="role">School Administrator</div>
         <h4>Admin Portal</h4>
       </div>
     </div>
     <div class="portal-card-body">
       <p>Complete control over your school — students, teachers, classes, fees, results, timetable, and more.</p>
       <ul class="portal-features">
-        <li><i class="fas fa-check"></i> Student &amp; teacher management</li>
-        <li><i class="fas fa-check"></i> Fee collection &amp; invoicing</li>
-        <li><i class="fas fa-check"></i> Exam results &amp; report cards</li>
-        <li><i class="fas fa-check"></i> Timetable &amp; attendance</li>
-        <li><i class="fas fa-check"></i> Library, hostel, transport</li>
-        <li><i class="fas fa-check"></i> School profile &amp; website</li>
+        <li><i class="fas fa-check"></i> Student teacher management</li>
+        <li><i class="fas fa-check"></i> Fee collection invoicing</li>
+        <li><i class="fas fa-check"></i> Exam results report cards</li>
+        <li><i class="fas fa-check"></i> Timetable attendance</li>
+        <li><i class="fas fa-check"></i> Library hostel transport</li>
+        <li><i class="fas fa-check"></i> School profile website</li>
       </ul>
       <button class="portal-btn admin" onclick="location.href='admin.html?school=eduverse-demo'"><i class="fas fa-user-shield"></i> Open Admin Demo</button>
     </div>
@@ -319,15 +318,14 @@
     <div class="portal-card-header">
       <div class="portal-card-icon teacher"><i class="fas fa-chalkboard-teacher"></i></div>
       <div>
-        <div class="role">Faculty &amp; Staff</div>
         <h4>Teacher Portal</h4>
       </div>
     </div>
     <div class="portal-card-body">
-      <p>Everything a teacher needs to run their classroom — attendance, assignments, grades, and parent communication.</p>
+      <p>Everything a teacher needs to run their classroom — attendance assignments grades and parent communication.</p>
       <ul class="portal-features">
         <li><i class="fas fa-check"></i> Take class attendance</li>
-        <li><i class="fas fa-check"></i> Post assignments &amp; results</li>
+        <li><i class="fas fa-check"></i> Post assignments results</li>
         <li><i class="fas fa-check"></i> Manage lesson plans</li>
         <li><i class="fas fa-check"></i> View class roster</li>
         <li><i class="fas fa-check"></i> Message parents</li>
@@ -341,18 +339,17 @@
     <div class="portal-card-header">
       <div class="portal-card-icon student"><i class="fas fa-user-graduate"></i></div>
       <div>
-        <div class="role">Learners</div>
         <h4>Student Portal</h4>
       </div>
     </div>
     <div class="portal-card-body">
-      <p>A student's personal dashboard — view results, assignments, timetable, fees, and school announcements.</p>
+      <p>A students personal dashboard — view results assignments timetable fees and school announcements.</p>
       <ul class="portal-features">
-        <li><i class="fas fa-check"></i> View grades &amp; report cards</li>
+        <li><i class="fas fa-check"></i> View grades report cards</li>
         <li><i class="fas fa-check"></i> Download assignments</li>
         <li><i class="fas fa-check"></i> Check timetable</li>
         <li><i class="fas fa-check"></i> Track fee balance</li>
-        <li><i class="fas fa-check"></i> Activity games &amp; CBT</li>
+        <li><i class="fas fa-check"></i> Activity games CBT</li>
         <li><i class="fas fa-check"></i> Digital ID card</li>
       </ul>
       <button class="portal-btn student" onclick="location.href='index.html?school=eduverse-demo&portal=student'"><i class="fas fa-user-graduate"></i> Open Student Demo</button>
@@ -363,17 +360,16 @@
     <div class="portal-card-header">
       <div class="portal-card-icon parent"><i class="fas fa-users"></i></div>
       <div>
-        <div class="role">Parents &amp; Guardians</div>
         <h4>Parent Portal</h4>
       </div>
     </div>
     <div class="portal-card-body">
-      <p>Stay connected to your child's education — monitor progress, fees, attendance, and school events.</p>
+      <p>Stay connected to your childs education — monitor progress fees attendance and school events.</p>
       <ul class="portal-features">
-        <li><i class="fas fa-check"></i> Monitor child's results</li>
+        <li><i class="fas fa-check"></i> Monitor childs results</li>
         <li><i class="fas fa-check"></i> View fee statements</li>
         <li><i class="fas fa-check"></i> Track attendance</li>
-        <li><i class="fas fa-check"></i> School calendar &amp; events</li>
+        <li><i class="fas fa-check"></i> School calendar events</li>
         <li><i class="fas fa-check"></i> Communicate with teachers</li>
         <li><i class="fas fa-check"></i> Download report cards</li>
       </ul>
