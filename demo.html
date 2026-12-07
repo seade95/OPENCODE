@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo School — EduVerse</title>
-<meta name="description" content="Preview of a school created on EduVerse. Explore services, facilities, subjects, team, events, news, and gallery — everything a school gets on the platform.">
+<title>EduVerse Platform Demo — See the Whole System</title>
+<meta name="description" content="A complete walkthrough of the EduVerse school management system. Explore all portals, features, and pricing so you know exactly what your school is purchasing.">
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -20,31 +20,36 @@
   *{box-sizing:border-box;}
   body{font-family:Inter,system-ui,sans-serif;background:var(--demo-bg);color:var(--demo-text);margin:0;padding:0;}
   .container{max-width:1200px;margin:0 auto;padding:0 20px;}
-  /* Demo hero */
-  .demo-hero{background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));color:#fff;padding:70px 20px 50px;text-align:center;position:relative;overflow:hidden;}
-  .demo-hero::after{content:"";position:absolute;inset:0;background:url('images/hero/slide1.jpg') center/cover no-repeat;opacity:0.25;pointer-events:none;}
+
+  /* ---------- Hero ---------- */
+  .demo-hero{background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));color:#fff;padding:74px 20px 54px;text-align:center;position:relative;overflow:hidden;}
+  .demo-hero::after{content:"";position:absolute;inset:0;background:url('images/hero/slide1.jpg') center/cover no-repeat;opacity:0.22;pointer-events:none;}
   .demo-hero > *{position:relative;z-index:1;}
-  .demo-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);display:inline-block;}
-  .demo-hero h1{font-size:40px;margin:0 0 14px;font-weight:800;line-height:1.2;}
-  .demo-hero p{font-size:17px;opacity:.9;max-width:640px;margin:0 auto 26px;line-height:1.6;}
+  .demo-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.3);display:inline-block;}
+  .demo-hero h1{font-size:42px;margin:0 0 14px;font-weight:800;line-height:1.15;}
+  .demo-hero h1 span{color:var(--demo-accent);}
+  .demo-hero p{font-size:17px;opacity:.92;max-width:680px;margin:0 auto 28px;line-height:1.65;}
   .demo-hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-  .btn-demo{padding:12px 26px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;border:none;cursor:pointer;font-family:inherit;}
+  .btn-demo{padding:13px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;border:none;cursor:pointer;font-family:inherit;}
   .btn-demo-primary{background:#fff;color:var(--demo-dark);}
-  .btn-demo-primary:hover{background:#f1f5f9;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,0.12);}
+  .btn-demo-primary:hover{background:#f1f5f9;transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,0.14);}
   .btn-demo-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.45);}
   .btn-demo-ghost:hover{background:rgba(255,255,255,0.12);border-color:#fff;}
-  .back-to-platform{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:24px;}
+  .back-to-platform{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:26px;}
   .back-to-platform:hover{color:#fff;}
-  /* Section headers */
-  .sec-head{margin:60px 0 24px;text-align:center;}
-  .sec-head .eyebrow{color:var(--demo-primary);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:8px;}
-  .sec-head h2{font-size:30px;margin:0 0 8px;font-weight:800;letter-spacing:-0.02em;}
+
+  /* ---------- Section headers ---------- */
+  .sec-head{margin:64px 0 26px;text-align:center;}
+  .sec-head .eyebrow{color:var(--demo-primary);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:10px;}
+  .sec-head h2{font-size:32px;margin:0 0 10px;font-weight:800;letter-spacing:-0.02em;}
   .sec-head h2 span{color:var(--demo-primary);}
   .sec-head p{color:var(--demo-muted);font-size:15.5px;margin:0;}
-  .sec-head.dark{color:#fff;}
+  .sec-head.dark{color:#fff;background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));padding:46px 20px;border-radius:var(--radius);margin:64px 0 26px;text-align:left;}
   .sec-head.dark .eyebrow{color:#ffc14d;}
+  .sec-head.dark h2{color:#fff;}
   .sec-head.dark p{color:#cbd5e1;}
-  /* Grid helpers */
+
+  /* ---------- Grid helpers ---------- */
   .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
   .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;}
   .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
@@ -52,101 +57,147 @@
   .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.08);}
   .card-img{height:170px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:var(--demo-muted);font-size:13px;font-weight:600;overflow:hidden;}
   .card-img img{width:100%;height:100%;object-fit:cover;display:block;}
-  .card-body{padding:18px 20px;}
+  .card-body{padding:20px;}
   .card-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:#eff6ff;color:var(--demo-primary);margin-bottom:10px;}
-  .card h4{font-size:16px;margin:0 0 6px;font-weight:700;}
+  .card h4{font-size:17px;margin:0 0 8px;font-weight:700;}
   .card p{font-size:13.5px;color:var(--demo-muted);margin:0;line-height:1.55;}
-  .icon-box{width:44px;height:44px;border-radius:10px;background:#f1f5f9;color:var(--demo-primary);display:inline-flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;}
-  /* Stats */
-  .stats-wrap{background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));color:#fff;padding:50px 20px;text-align:center;}
-  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;max-width:900px;margin:0 auto;}
+  .icon-box{width:46px;height:46px;border-radius:12px;background:#f1f5f9;color:var(--demo-primary);display:inline-flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;}
+
+  /* ---------- Stats ---------- */
+  .stats-wrap{background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));color:#fff;padding:54px 20px;text-align:center;}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;max-width:960px;margin:0 auto;}
   .stat{padding:0 10px;}
-  .stat .num{font-size:34px;font-weight:800;line-height:1;display:block;}
+  .stat .num{font-size:36px;font-weight:800;line-height:1;display:block;}
   .stat .lab{font-size:13px;opacity:.85;margin-top:6px;display:block;}
-  /* Facilities tags */
-  .fac-wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
-  .fac-tag{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;background:#f1f5f9;color:var(--demo-muted);font-size:13px;font-weight:600;border:1px solid #eef2f7;}
-  .fac-tag i{color:var(--demo-primary);font-size:12px;}
-  /* Team */
-  .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;}
-  .team-card{text-align:center;}
-  .team-avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--demo-primary),var(--demo-dark));margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:700;box-shadow:0 6px 16px rgba(26,58,92,0.35);}
-  .team-card h4{font-size:15px;margin:0 0 3px;}
-  .team-card .role{font-size:12.5px;color:var(--demo-primary);font-weight:700;margin-bottom:6px;display:block;}
-  .team-card p{font-size:12.5px;color:var(--demo-muted);margin:0;line-height:1.5;}
-  /* Subjects */
-  .subject-card{border-left:4px solid var(--demo-accent);}
-  .subject-card .sub-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fef3c7;cursor:pointer;}
-  .subject-card .sub-head h5{margin:0;font-size:15px;font-weight:700;}
-  .subject-card .term{font-size:12px;background:#f59e0b;color:#fff;padding:2px 10px;border-radius:12px;font-weight:700;}
-  .subject-card .sub-body{padding:0 20px 18px;font-size:13.5px;color:var(--demo-muted);line-height:1.6;}
-  .subject-card .sub-body{display:none;}
-  .subject-card.open .sub-body{display:block;}
-  /* Events */
-  .event{display:flex;gap:16px;align-items:flex-start;padding:20px;border-bottom:1px solid #f1f5f9;}
-  .event:last-child{border-bottom:none;}
-  .ev-date{min-width:64px;text-align:center;}
-  .ev-day{display:block;font-size:26px;font-weight:800;color:var(--demo-primary);line-height:1;}
-  .ev-month{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--demo-muted);margin-top:2px;}
-  .ev-info h4{font-size:15px;margin:0 0 4px;font-weight:700;}
-  .ev-meta{font-size:12px;color:var(--demo-muted);margin:0 0 6px;display:flex;gap:14px;align-items:center;}
-  .ev-meta i{color:var(--demo-primary);width:14px;}
-  .ev-desc{font-size:13.5px;color:var(--demo-muted);margin:0;line-height:1.5;}
-  /* News */
-  .news-card{display:flex;gap:16px;align-items:flex-start;}
-  .news-img{width:92px;height:68px;border-radius:8px;background:#f1f5f9;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--demo-muted);font-weight:700;overflow:hidden;}
-  .news-img img{width:100%;height:100%;object-fit:cover;display:block;}
-  .news-body{flex:1;}
-  .news-meta{display:flex;gap:12px;font-size:11.5px;color:var(--demo-muted);margin-bottom:6px;}
-  .news-meta i{color:var(--demo-primary);}
-  .news-body h5{font-size:14px;margin:0 0 5px;font-weight:700;}
-  .news-body p{font-size:13px;color:var(--demo-muted);margin:0;line-height:1.5;}
-  /* Gallery filters */
-  .gallery-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;}
-  .gallery-filters button{padding:8px 16px;border-radius:22px;border:1px solid #e2e8f0;background:#fff;color:var(--demo-muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
-  .gallery-filters button.active{background:var(--demo-primary);color:#fff;border-color:var(--demo-primary);}
-  .gallery-filters button:hover{border-color:var(--demo-primary);color:var(--demo-primary);}
-  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
-  .gallery-item{height:150px;border-radius:10px;background:#e2e8f0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;font-weight:700;}
-  .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;}
-  .gallery-item.loaded img{opacity:1;transition:opacity .4s;}
-  /* CTA */
-  .demo-cta{background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));color:#fff;padding:56px 20px;border-radius:var(--radius);margin:44px 0;text-align:center;position:relative;overflow:hidden;}
+
+  /* ---------- Feature table ---------- */
+  .feature-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:26px;}
+  .feature-table th{text-align:left;padding:14px 18px;background:#f8fafc;color:var(--demo-muted);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.5px;border-bottom:2px solid #eef2f7;}
+  .feature-table td{padding:14px 18px;border-bottom:1px solid #eef2f7;color:var(--demo-text);vertical-align:middle;}
+  .feature-table tr:hover td{background:#f8fafc;}
+  .feature-table tr:last-child td{border-bottom:none;}
+  .feat-yes{color:#059669;font-weight:600;}
+  .feat-no{color:#9ca3af;}
+
+  /* ---------- Portal cards ---------- */
+  .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .portal-card{background:#fff;border-radius:var(--radius);border:1px solid #eef2f7;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+  .portal-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.08);}
+  .portal-card-header{padding:24px;display:flex;align-items:center;gap:14px;}
+  .portal-card-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+  .portal-card-icon.admin{background:#dbeafe;color:#1a3a5c;}
+  .portal-card-icon.teacher{background:#d1fae5;color:#059669;}
+  .portal-card-icon.student{background:#fef3c7;color:#d97706;}
+  .portal-card-icon.parent{background:#fce7f3;color:#db2777;}
+  .portal-card-body{padding:0 24px 22px;}
+  .portal-card h4{font-size:18px;margin:0 0 6px;font-weight:700;}
+  .portal-card .role{font-size:13px;font-weight:600;color:var(--demo-primary);display:block;margin-bottom:10px;}
+  .portal-card p{font-size:13.5px;color:var(--demo-muted);margin:0 0 14px;line-height:1.55;}
+  .portal-features{list-style:none;padding:0;margin:0 0 16px;font-size:12.5px;color:var(--demo-muted);}
+  .portal-features li{margin-bottom:6px;display:flex;align-items:flex-start;gap:8px;}
+  .portal-features li i{color:var(--accent);font-size:11px;margin-top:2px;flex-shrink:0;}
+  .portal-btn{display:inline-flex;align-items:center;gap:8px;width:100%;padding:12px 20px;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:background .15s;}
+  .portal-btn.admin{background:var(--demo-primary);color:#fff;}
+  .portal-btn.admin:hover{background:#0f2440;}
+  .portal-btn.teacher{background:#059669;color:#fff;}
+  .portal-btn.teacher:hover{background:#047857;}
+  .portal-btn.student{background:#d97706;color:#fff;}
+  .portal-btn.student:hover{background:#b45309;}
+  .portal-btn.parent{background:#db2777;color:#fff;}
+  .portal-btn.parent:hover{background:#be185d;}
+  .portal-btn i{font-size:13px;}
+
+  /* ---------- Tier cards ---------- */
+  .tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .tier-card{background:#fff;border-radius:var(--radius);border:1px solid #eef2f7;overflow:hidden;transition:transform .15s,box-shadow .15s;position:relative;}
+  .tier-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,0.08);}
+  .tier-card.popular{border-color:var(--demo-accent);box-shadow:0 12px 32px rgba(245,166,35,0.18);}
+  .tier-badge{position:absolute;top:16px;right:16px;background:var(--demo-accent);color:#fff;font-size:10px;font-weight:800;text-transform:uppercase;padding:4px 10px;border-radius:20px;letter-spacing:.06em;}
+  .tier-header{padding:24px 24px 14px;}
+  .tier-card h4{font-size:20px;margin:0 0 4px;font-weight:800;}
+  .tier-card p{font-size:13px;color:var(--demo-muted);margin:0 0 14px;}
+  .tier-price{font-size:34px;font-weight:800;line-height:1.2;color:var(--demo-text);margin-bottom:6px;}
+  .tier-interval{font-size:13px;color:var(--demo-muted);margin-bottom:16px;}
+  .tier-features{list-style:none;padding:0;margin:0 24px 18px;font-size:12.5px;color:var(--demo-muted);}
+  .tier-features li{margin-bottom:8px;display:flex;align-items:flex-start;gap:8px;}
+  .tier-features li i{color:#059669;font-size:11px;margin-top:2px;flex-shrink:0;}
+  .tier-features li .feat-no{color:#9ca3af;}
+  .tier-btn{display:block;width:100%;padding:14px 24px;border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:background .15s;text-decoration:none;text-align:center;}
+  .tier-btn.free{background:transparent;border:2px solid #eef2f7;color:var(--demo-text);}
+  .tier-btn.free:hover{border-color:var(--demo-primary);color:var(--demo-primary);}
+  .tier-btn.paid{background:var(--demo-primary);color:#fff;}
+  .tier-btn.paid:hover{background:#0f2440;}
+  .tier-btn.accent{background:var(--demo-accent);color:#0f2440;}
+  .tier-btn.accent:hover{background:#e09a1f;}
+
+  /* ---------- Feature grid ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+  .feat-item{background:#fff;border-radius:10px;border:1px solid #eef2f7;padding:16px;text-align:center;transition:transform .15s,box-shadow .15s;}
+  .feat-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.06);}
+  .feat-item i{width:42px;height:42px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;color:#fff;}
+  .feat-item i.primary{background:linear-gradient(135deg,#1a3a5c,#2a5a8c);}
+  .feat-item i.accent{background:linear-gradient(135deg,#f5a623,#e09a1f);color:#0f2440;}
+  .feat-item i.green{background:linear-gradient(135deg,#059669,#047857);}
+  .feat-item h5{font-size:14px;margin:0 0 6px;font-weight:700;}
+  .feat-item p{font-size:12px;color:var(--demo-muted);margin:0;line-height:1.5;}
+
+  /* ---------- Steps / Walkthrough ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:26px;}
+  .step{background:#fff;border-radius:var(--radius);border:1px solid #eef2f7;padding:24px;position:relative;}
+  .step-num{width:34px;height:34px;border-radius:50%;background:var(--demo-primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-bottom:16px;}
+  .step h4{font-size:16px;margin:0 0 8px;font-weight:700;}
+  .step p{font-size:13px;color:var(--demo-muted);margin:0;line-height:1.55;}
+
+  /* ---------- CTA ---------- */
+  .demo-cta{background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));color:#fff;padding:64px 20px;border-radius:var(--radius);margin:56px 0;text-align:center;position:relative;overflow:hidden;}
   .demo-cta::after{content:"";position:absolute;inset:0;background:url('images/hero/slide2.jpg') center/cover no-repeat;opacity:0.15;pointer-events:none;}
   .demo-cta > *{position:relative;z-index:1;}
-  .demo-cta h2{font-size:30px;margin:0 0 10px;font-weight:800;}
-  .demo-cta p{font-size:16px;opacity:.9;margin:0 0 22px;max-width:600px;margin-left:auto;margin-right:auto;}
+  .demo-cta h2{font-size:34px;margin:0 0 12px;font-weight:800;}
+  .demo-cta p{font-size:17px;opacity:.92;max-width:640px;margin:0 auto 26px;line-height:1.65;}
   .demo-cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-  /* Form card */
-  .demo-form-wrap{max-width:520px;margin:0 auto;}
-  .form-card{background:#fff;border-radius:var(--radius);box-shadow:0 10px 32px rgba(0,0,0,0.07);padding:34px;border:1px solid #eef2f7;}
-  .form-head{text-align:center;margin-bottom:26px;}
+
+  /* ---------- Request form ---------- */
+  .demo-form-wrap{max-width:560px;margin:0 auto;}
+  .form-card{background:#fff;border-radius:var(--radius);box-shadow:0 10px 32px rgba(0,0,0,0.07);padding:36px;border:1px solid #eef2f7;}
+  .form-head{text-align:center;margin-bottom:28px;}
   .form-head h3{font-size:22px;margin:0 0 6px;font-weight:800;}
   .form-head p{color:var(--demo-muted);font-size:14px;margin:0;}
-  .fg{margin-bottom:18px;}
-  .fg label{display:block;font-size:12.5px;font-weight:700;color:var(--demo-text);margin-bottom:6px;}
-  .fg input,.fg select,.fg textarea{width:100%;padding:10px 14px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:inherit;background:#f8fafc;transition:border-color .15s;}
+  .fg{margin-bottom:20px;}
+  .fg label{display:block;font-size:13px;font-weight:700;color:var(--demo-text);margin-bottom:8px;}
+  .fg input,.fg select,.fg textarea{width:100%;padding:12px 16px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:inherit;background:#f8fafc;transition:border-color .15s;}
   .fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--demo-primary);background:#fff;}
-  .fg textarea{resize:vertical;min-height:90px;}
-  .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fg textarea{resize:vertical;min-height:100px;}
+  .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .chk{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--demo-muted);margin-bottom:4px;}
   .chk input{margin-top:3px;width:auto;flex-shrink:0;}
   .chk a{color:var(--demo-primary);text-decoration:underline;font-weight:600;font-size:12.5px;}
-  .btn-submit{width:100%;padding:12px;border:none;border-radius:10px;font-weight:700;font-size:15px;background:var(--demo-dark);color:#fff;cursor:pointer;font-family:inherit;transition:background .15s;}
-  .btn-submit:hover{background:var(--demo-dark);}
+  .btn-submit{width:100%;padding:14px;border:none;border-radius:10px;font-weight:700;font-size:16px;background:var(--demo-dark);color:#fff;cursor:pointer;font-family:inherit;transition:background .15s;}
+  .btn-submit:hover{background:#0f2440;}
   .btn-submit:disabled{opacity:.65;cursor:not-allowed;}
   .note{text-align:center;font-size:12.5px;color:var(--demo-muted);margin-top:14px;}
-  /* Dark mode */
+
+  /* ---------- Dark mode ---------- */
   [data-theme="dark"] body{background:#0f172a;color:#e2e8f0;}
   [data-theme="dark"] .card{background:#1e293b;border-color:#334155;}
-  [data-theme="dark"] .card-body p,[data-theme="dark"] .card p,[data-theme="dark"] .ev-desc,[data-theme="dark"] .news-body p,[data-theme="dark"] .team-card p{color:#94a3b8;}
+  [data-theme="dark"] .card-body p,[data-theme="dark"] .card p{color:#94a3b8;}
   [data-theme="dark"] .stat .lab{color:#94a3b8;}
-  [data-theme="dark"] .fac-tag{background:#334155;border-color:#475569;color:#cbd5e1;}
-  [data-theme="dark"] .subject-card .sub-head{background:#334155;color:#e2e8f0;}
-  [data-theme="dark"] .event{border-color:#334155;}
-  [data-theme="dark"] .gallery-item{background:#334155;color:#64748b;}
+  [data-theme="dark"] .feature-table th{background:#1e293b;color:#94a3b8;border-bottom-color:#334155;}
+  [data-theme="dark"] .feature-table td{color:#e2e8f0;border-bottom-color:#334155;}
+  [data-theme="dark"] .feature-table tr:hover td{background:#1e293b;}
+  [data-theme="dark"] .portal-card{background:#1e293b;border-color:#334155;}
+  [data-theme="dark"] .portal-card p{color:#94a3b8;}
+  [data-theme="dark"] .tier-card{background:#1e293b;border-color:#334155;}
+  [data-theme="dark"] .tier-card p{color:#94a3b8;}
+  [data-theme="dark"] .feat-item{background:#1e293b;border-color:#334155;}
+  [data-theme="dark"] .feat-item h5{color:#e2e8f0;}
+  [data-theme="dark"] .feat-item p{color:#94a3b8;}
+  [data-theme="dark"] .step{background:#1e293b;border-color:#334155;}
+  [data-theme="dark"] .step h4{color:#e2e8f0;}
+  [data-theme="dark"] .step p{color:#94a3b8;}
   [data-theme="dark"] .form-card{background:#1e293b;border-color:#334155;color:#e2e8f0;}
-  [data-theme="dark"] .fg input,[data-theme="dark"] .fg select,[data-theme="dark"] .fg textarea{background:#334155;border-color:#475569;color:#e2e8f0;}
+  [data-theme="dark"] .fg input,[data-theme="dark"] .fg select,[data-theme="dark"] .fg textarea{background:#0f172a;border-color:#334155;color:#e2e8f0;}
+  [data-theme="dark"] .btn-submit{background:#1a3a5c;}
+
   @media(max-width:640px){.demo-hero h1{font-size:30px;}.sec-head h2{font-size:24px;}.fg-row{grid-template-columns:1fr;}}
 </style>
 </head>
@@ -182,415 +233,315 @@
 <!-- Back to platform -->
 <a href="index.html" class="back-to-platform"><i class="fas fa-arrow-left"></i> Back to EduVerse Platform</a>
 
-<!-- Demo School Hero -->
+<!-- ---------- Hero ---------- -->
 <section class="demo-hero" id="demoHero">
-  <div class="eyebrow"><i class="fas fa-school"></i> Demo School</div>
-  <h1>Sunrise International Academy</h1>
-  <p>A full preview of what your school gets on EduVerse — services, facilities, subjects, team, events, news, and gallery — all in one unified online platform.</p>
+  <div class="eyebrow"><i class="fas fa-layer-group"></i> Platform Walkthrough</div>
+  <h1>The Complete <span>EduVerse System</span></h1>
+  <p>A full preview of everything your school gets when you subscribe to EduVerse — all four portals, every feature, and every pricing tier. See exactly what you're paying for before you commit.</p>
   <div class="demo-hero-actions">
-    <a href="#book" class="btn-demo btn-demo-primary"><i class="fas fa-calendar-check"></i> Book a Demo</a>
-    <a href="index.html" class="btn-demo btn-demo-ghost"><i class="fas fa-home"></i> Platform Home</a>
+    <a href="#features" class="btn-demo btn-demo-primary"><i class="fas fa-eye"></i> Explore All Features</a>
+    <a href="index.html?school=eduverse-demo&portal=dashboard" class="btn-demo btn-demo-ghost"><i class="fas fa-play-circle"></i> Try Live Demo</a>
+    <a href="#pricing" class="btn-demo btn-demo-ghost"><i class="fas fa-credit-card"></i> View Pricing</a>
   </div>
 </section>
 
-<!-- Stats -->
+<!-- ---------- Stats ---------- -->
 <section class="stats-wrap">
   <div class="stats-grid">
-    <div class="stat"><span class="num">12+</span><span class="lab">Subjects Offered</span></div>
-    <div class="stat"><span class="num">50+</span><span class="lab">Extracurricular Activities</span></div>
-    <div class="stat"><span class="num">95%</span><span class="lab">Student Satisfaction</span></div>
-    <div class="stat"><span class="num">24/7</span><span class="lab">Online Learning Portal</span></div>
+    <div class="stat"><span class="num">4</span><span class="lab">Dedicated Portals</span></div>
+    <div class="stat"><span class="num">25+</span><span class="lab">Core Features</span></div>
+    <div class="stat"><span class="num">3</span><span class="lab">Subscription Tiers</span></div>
+    <div class="stat"><span class="num">100%</span><span class="lab">Cloud Backed</span></div>
   </div>
 </section>
 
 <div class="container">
 
-<!-- Services -->
+<!-- ---------- Feature Walkthrough Steps ---------- -->
 <section class="sec-head">
-  <span class="eyebrow">Services</span>
-  <h2>Our <span>Services</span></h2>
-  <p>Comprehensive educational services designed to nurture academic excellence and personal growth</p>
+  <span class="eyebrow">Getting Started</span>
+  <h2>How <span>It Works</span></h2>
+  <p>From school onboarding to daily operations, here's the complete journey</p>
 </section>
-<div class="grid-3">
-  <div class="card">
-    <div class="card-img"><i class="fas fa-chalkboard-teacher" style="font-size:40px;"></i></div>
-    <div class="card-body">
-      <div class="card-tag">Academic Excellence</div>
-      <h4>Rigorous Curriculum</h4>
-      <p>Rigorous curriculum aligned with national standards, delivered by qualified educators.</p>
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <h4>Register Your School</h4>
+    <p>Apply as a school, get your unique subdomain, and set up your first administrator account.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <h4>Configure Your Platform</h4>
+    <p>Set up students, teachers, classes, subjects, terms, and fee structures in the Admin Portal.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <h4>Run Daily Operations</h4>
+    <p>Teachers take attendance and post results; students and parents log in to view progress.</p>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <h4>Monitor &amp; Grow</h4>
+    <p>Use analytics, reports, broadcasts, and feature flags to manage and scale your school.</p>
+  </div>
+</div>
+
+<!-- ---------- All Portals ---------- -->
+<section class="sec-head" id="portals">
+  <span class="eyebrow">Four Portals</span>
+  <h2>One Platform, <span>Four Experiences</span></h2>
+  <p>Every role in your school gets a dedicated portal with exactly the tools they need</p>
+</section>
+<div class="portal-grid">
+  <div class="portal-card">
+    <div class="portal-card-header">
+      <div class="portal-card-icon admin"><i class="fas fa-user-shield"></i></div>
+      <div>
+        <div class="role">School Administrator</div>
+        <h4>Admin Portal</h4>
+      </div>
+    </div>
+    <div class="portal-card-body">
+      <p>Complete control over your school — students, teachers, classes, fees, results, timetable, and more.</p>
+      <ul class="portal-features">
+        <li><i class="fas fa-check"></i> Student &amp; teacher management</li>
+        <li><i class="fas fa-check"></i> Fee collection &amp; invoicing</li>
+        <li><i class="fas fa-check"></i> Exam results &amp; report cards</li>
+        <li><i class="fas fa-check"></i> Timetable &amp; attendance</li>
+        <li><i class="fas fa-check"></i> Library, hostel, transport</li>
+        <li><i class="fas fa-check"></i> School profile &amp; website</li>
+      </ul>
+      <button class="portal-btn admin" onclick="location.href='admin.html?school=eduverse-demo'"><i class="fas fa-user-shield"></i> Open Admin Demo</button>
     </div>
   </div>
-  <div class="card">
-    <div class="card-img"><i class="fas fa-user-tie" style="font-size:40px;"></i></div>
-    <div class="card-body">
-      <div class="card-tag">Expert Teachers</div>
-      <h4>Qualified Faculty</h4>
-      <p>Highly qualified and experienced teaching staff committed to student success.</p>
+
+  <div class="portal-card">
+    <div class="portal-card-header">
+      <div class="portal-card-icon teacher"><i class="fas fa-chalkboard-teacher"></i></div>
+      <div>
+        <div class="role">Faculty &amp; Staff</div>
+        <h4>Teacher Portal</h4>
+      </div>
+    </div>
+    <div class="portal-card-body">
+      <p>Everything a teacher needs to run their classroom — attendance, assignments, grades, and parent communication.</p>
+      <ul class="portal-features">
+        <li><i class="fas fa-check"></i> Take class attendance</li>
+        <li><i class="fas fa-check"></i> Post assignments &amp; results</li>
+        <li><i class="fas fa-check"></i> Manage lesson plans</li>
+        <li><i class="fas fa-check"></i> View class roster</li>
+        <li><i class="fas fa-check"></i> Message parents</li>
+        <li><i class="fas fa-check"></i> Upload learning materials</li>
+      </ul>
+      <button class="portal-btn teacher" onclick="location.href='index.html?school=eduverse-demo&portal=teacher'"><i class="fas fa-chalkboard-teacher"></i> Open Teacher Demo</button>
     </div>
   </div>
-  <div class="card">
-    <div class="card-img"><i class="fas fa-microscope" style="font-size:40px;"></i></div>
-    <div class="card-body">
-      <div class="card-tag">Science &amp; Technology</div>
-      <h4>Modern Labs</h4>
-      <p>Modern laboratories and technology integration across all subjects.</p>
+
+  <div class="portal-card">
+    <div class="portal-card-header">
+      <div class="portal-card-icon student"><i class="fas fa-user-graduate"></i></div>
+      <div>
+        <div class="role">Learners</div>
+        <h4>Student Portal</h4>
+      </div>
+    </div>
+    <div class="portal-card-body">
+      <p>A student's personal dashboard — view results, assignments, timetable, fees, and school announcements.</p>
+      <ul class="portal-features">
+        <li><i class="fas fa-check"></i> View grades &amp; report cards</li>
+        <li><i class="fas fa-check"></i> Download assignments</li>
+        <li><i class="fas fa-check"></i> Check timetable</li>
+        <li><i class="fas fa-check"></i> Track fee balance</li>
+        <li><i class="fas fa-check"></i> Activity games &amp; CBT</li>
+        <li><i class="fas fa-check"></i> Digital ID card</li>
+      </ul>
+      <button class="portal-btn student" onclick="location.href='index.html?school=eduverse-demo&portal=student'"><i class="fas fa-user-graduate"></i> Open Student Demo</button>
     </div>
   </div>
-  <div class="card">
-    <div class="card-img"><i class="fas fa-palette" style="font-size:40px;"></i></div>
-    <div class="card-body">
-      <div class="card-tag">Creative Arts</div>
-      <h4>Arts Programs</h4>
-      <p>Music, drama, visual arts, and creative expression programs.</p>
+
+  <div class="portal-card">
+    <div class="portal-card-header">
+      <div class="portal-card-icon parent"><i class="fas fa-users"></i></div>
+      <div>
+        <div class="role">Parents &amp; Guardians</div>
+        <h4>Parent Portal</h4>
+      </div>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-img"><i class="fas fa-futbol" style="font-size:40px;"></i></div>
-    <div class="card-body">
-      <div class="card-tag">Sports &amp; Athletics</div>
-      <h4>PE &amp; Sports</h4>
-      <p>Comprehensive physical education and competitive sports programs.</p>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-img"><i class="fas fa-heart" style="font-size:40px;"></i></div>
-    <div class="card-body">
-      <div class="card-tag">Character Development</div>
-      <h4>Moral Education</h4>
-      <p>Moral education, leadership training, and community service initiatives.</p>
+    <div class="portal-card-body">
+      <p>Stay connected to your child's education — monitor progress, fees, attendance, and school events.</p>
+      <ul class="portal-features">
+        <li><i class="fas fa-check"></i> Monitor child's results</li>
+        <li><i class="fas fa-check"></i> View fee statements</li>
+        <li><i class="fas fa-check"></i> Track attendance</li>
+        <li><i class="fas fa-check"></i> School calendar &amp; events</li>
+        <li><i class="fas fa-check"></i> Communicate with teachers</li>
+        <li><i class="fas fa-check"></i> Download report cards</li>
+      </ul>
+      <button class="portal-btn parent" onclick="location.href='index.html?school=eduverse-demo&portal=parent'"><i class="fas fa-users"></i> Open Parent Demo</button>
     </div>
   </div>
 </div>
 
-<!-- Facilities -->
+<!-- ---------- Core Features ---------- -->
+<section class="sec-head" id="features">
+  <span class="eyebrow">Core System</span>
+  <h2>Every <span>Feature</span> Included</h2>
+  <p>The complete EduVerse feature set available across all subscription tiers</p>
+</section>
+<div class="feat-grid">
+  <div class="feat-item"><i class="fas fa-users primary"></i><h5>Student Management</h5><p>Enrollment, profiles, ID cards, and academic records</p></div>
+  <div class="feat-item"><i class="fas fa-chalkboard-teacher primary"></i><h5>Teacher Management</h5><p>Staff records, class assignments, and payroll tracking</p></div>
+  <div class="feat-item"><i class="fas fa-graduation-cap primary"></i><h5>Results &amp; Grading</h5><p>CA + Exam scores, GPAs, report cards, transcripts</p></div>
+  <div class="feat-item"><i class="fas fa-money-bill-wave primary"></i><h5>Fee Management</h5><p>Invoicing, payment tracking, receipts, defaulter reports</p></div>
+  <div class="feat-item"><i class="fas fa-calendar-alt primary"></i><h5>Timetable</h5><p>Class schedules, teacher assignments, room allocation</p></div>
+  <div class="feat-item"><i class="fas fa-check-circle primary"></i><h5>Attendance</h5><p>Daily attendance, absentee reports, parent alerts</p></div>
+  <div class="feat-item"><i class="fas fa-book primary"></i><h5>Library</h5><p>Book catalog, borrowing, returns, digital resources</p></div>
+  <div class="feat-item"><i class="fas fa-bed primary"></i><h5>Hostel Management</h5><p>Room allocation, bed tracking, hostel fees</p></div>
+  <div class="feat-item"><i class="fas fa-shuttle-van primary"></i><h5>Transport</h5><p>Route planning, vehicle tracking, transport fees</p></div>
+  <div class="feat-item"><i class="fas fa-heart primary"></i><h5>Health Records</h5><p>Student health profiles, clinic visits, immunizations</p></div>
+  <div class="feat-item"><i class="fas fa-image primary"></i><h5>Gallery</h5><p>School events, sports, exhibitions photo gallery</p></div>
+  <div class="feat-item"><i class="fas fa-calendar-check accent"></i><h5>Events Calendar</h5><p>Academic year events, holidays, ceremonies</p></div>
+  <div class="feat-item"><i class="fas fa-comments accent"></i><h5>Chat &amp; Community</h5><p>School-wide messaging, announcements, discussions</p></div>
+  <div class="feat-item"><i class="fas fa-robot accent"></i><h5>AI Tools</h5><p>Lesson generator, smart feedback, AI assistants</p></div>
+  <div class="feat-item"><i class="fas fa-gamepad accent"></i><h5>Activity Games</h5><p>Quiz Bowl, Math Sprint, Spelling Bee, Word Scramble</p></div>
+  <div class="feat-item"><i class="fas fa-user-cog accent"></i><h5>Feature Flags</h5><p>Enable/disable any feature school-wide instantly</p></div>
+  <div class="feat-item"><i class="fas fa-file-invoice accent"></i><h5>Report Builder</h5><p>Custom reports, analytics, data exports</p></div>
+  <div class="feat-item"><i class="fas fa-shield-alt accent"></i><h5>Backup &amp; Data</h5><p>Export, restore, inspect school data anytime</p></div>
+</div>
+
+<!-- ---------- Feature comparison table ---------- -->
 <section class="sec-head">
-  <span class="eyebrow">Facilities</span>
-  <h2>Our <span>Facilities</span></h2>
-  <p>State of the art facilities designed to provide an enriching learning environment</p>
+  <span class="eyebrow">What You Get</span>
+  <h2>Feature <span>Availability</span></h2>
+  <p>Compare what's included in each subscription tier</p>
 </section>
-<div class="fac-wrap">
-  <span class="fac-tag"><i class="fas fa-flask"></i> Science Laboratory</span>
-  <span class="fac-tag"><i class="fas fa-laptop-code"></i> Computer Lab</span>
-  <span class="fac-tag"><i class="fas fa-book"></i> Library</span>
-  <span class="fac-tag"><i class="fas fa-futbol"></i> Sports Field</span>
-  <span class="fac-tag"><i class="fas fa-basketball-ball"></i> Basketball Court</span>
-  <span class="fac-tag"><i class="fas fa-music"></i> Music Room</span>
-  <span class="fac-tag"><i class="fas fa-paint-brush"></i> Art Studio</span>
-  <span class="fac-tag"><i class="fas fa-clinic-medical"></i> School Clinic</span>
-  <span class="fac-tag"><i class="fas fa-utensils"></i> Cafeteria</span>
-  <span class="fac-tag"><i class="fas fa-door-open"></i> Multipurpose Hall</span>
-</div>
+<table class="feature-table">
+  <thead>
+    <tr><th>Feature</th><th>Free</th><th>Basic</th><th>Standard</th><th>Premium</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Student &amp; Teacher Management</td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Results, Grades &amp; Report Cards</td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Fee Collection &amp; Invoicing</td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Timetable &amp; Attendance</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Library, Hostel &amp; Transport</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Health Records &amp; Clinic</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>CBT Exams &amp; Activity Games</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>AI Lesson Generator</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Custom School Website</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Global Feature Flags</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Priority Support</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+    <tr><td>Data Export &amp; Backup</td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-no"><i class="fas fa-times"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td><td class="feat-yes"><i class="fas fa-check"></i></td></tr>
+  </tbody>
+</table>
 
-<!-- Integrated School Management -->
-<section class="sec-head" style="background:linear-gradient(135deg,#f1f5f9,#fff);border-radius:var(--radius);padding:34px 20px;margin:60px 0 24px;">
-  <span class="eyebrow" style="color:var(--demo-primary);">Platform</span>
-  <h2>Integrated <span>School Management</span></h2>
-  <p style="color:#475569;">Everything you need to manage school operations in one unified online platform</p>
+<!-- ---------- Pricing ---------- -->
+<section class="sec-head" id="pricing">
+  <span class="eyebrow">Simple Pricing</span>
+  <h2>Choose Your <span>Plan</span></h2>
+  <p>Transparent pricing for schools of every size. No hidden fees.</p>
 </section>
-<div class="grid-4">
-  <div class="card">
-    <div class="icon-box"><i class="fas fa-user-graduate"></i></div>
-    <div class="card-body">
-      <h4>Student Portal</h4>
-      <p>Access grades, assignments, timetable, and communicate with teachers.</p>
+<div class="tier-grid">
+  <div class="tier-card">
+    <div class="tier-header">
+      <h4>Free</h4>
+      <p>Perfect for small schools getting started</p>
+      <div class="tier-price">₦0</div>
+      <div class="tier-interval">/ term — forever free</div>
     </div>
+    <ul class="tier-features">
+      <li><i class="fas fa-check"></i> Student &amp; teacher management</li>
+      <li><i class="fas fa-check"></i> Results &amp; report cards</li>
+      <li><i class="fas fa-check"></i> Fee collection &amp; invoicing</li>
+      <li class="feat-no"><i class="fas fa-times"></i> Timetable &amp; attendance</li>
+      <li class="feat-no"><i class="fas fa-times"></i> Library, hostel, transport</li>
+      <li class="feat-no"><i class="fas fa-times"></i> Health records</li>
+      <li class="feat-no"><i class="fas fa-times"></i> CBT exams &amp; games</li>
+      <li class="feat-no"><i class="fas fa-times"></i> AI tools</li>
+    </ul>
+    <a href="apply.html" class="tier-btn free">Get Started Free</a>
   </div>
-  <div class="card">
-    <div class="icon-box"><i class="fas fa-chalkboard-teacher"></i></div>
-    <div class="card-body">
-      <h4>Teacher Portal</h4>
-      <p>Manage classes, assignments, attendance, and grade submissions.</p>
-    </div>
-  </div>
-  <div class="card">
-    <div class="icon-box"><i class="fas fa-users"></i></div>
-    <div class="card-body">
-      <h4>Parent Portal</h4>
-      <p>Monitor your child's progress, fees, and school communication.</p>
-    </div>
-  </div>
-  <div class="card">
-    <div class="icon-box"><i class="fas fa-chart-line"></i></div>
-    <div class="card-body">
-      <h4>Analytics</h4>
-      <p>Detailed academic analytics and performance tracking across terms.</p>
-    </div>
-  </div>
-</div>
 
-<!-- Subjects -->
-<section class="sec-head">
-  <span class="eyebrow">Academics</span>
-  <h2>Popular <span>Subjects</span></h2>
-  <p>Explore our comprehensive range of academic subjects offered across all grade levels</p>
-</section>
-<div class="grid-3">
-  <div class="card subject-card">
-    <div class="sub-head" onclick="this.parentElement.classList.toggle('open')">
-      <h5>Mathematics</h5>
-      <span class="term">Full Term</span>
+  <div class="tier-card popular">
+    <div class="tier-badge">Most Popular</div>
+    <div class="tier-header">
+      <h4>Basic</h4>
+      <p>For growing schools that need more control</p>
+      <div class="tier-price">₦5,000</div>
+      <div class="tier-interval">/ month</div>
     </div>
-    <div class="sub-body">Comprehensive mathematics from basic arithmetic to advanced calculus.</div>
+    <ul class="tier-features">
+      <li><i class="fas fa-check"></i> Everything in Free, plus:</li>
+      <li><i class="fas fa-check"></i> Timetable &amp; attendance</li>
+      <li><i class="fas fa-check"></i> Digital ID cards</li>
+      <li><i class="fas fa-check"></i> School calendar &amp; events</li>
+      <li class="feat-no"><i class="fas fa-times"></i> Library, hostel, transport</li>
+      <li class="feat-no"><i class="fas fa-times"></i> Health records</li>
+      <li class="feat-no"><i class="fas fa-times"></i> CBT exams &amp; games</li>
+      <li class="feat-no"><i class="fas fa-times"></i> AI tools</li>
+    </ul>
+    <a href="apply.html?plan=basic" class="tier-btn paid">Choose Basic</a>
   </div>
-  <div class="card subject-card">
-    <div class="sub-head" onclick="this.parentElement.classList.toggle('open')">
-      <h5>English Language</h5>
-      <span class="term">Full Term</span>
-    </div>
-    <div class="sub-body">English language arts, literature, and communication skills.</div>
-  </div>
-  <div class="card subject-card">
-    <div class="sub-head" onclick="this.parentElement.classList.toggle('open')">
-      <h5>Sciences</h5>
-      <span class="term">Full Term</span>
-    </div>
-    <div class="sub-body">Physics, chemistry, biology with practical laboratory sessions.</div>
-  </div>
-  <div class="card subject-card">
-    <div class="sub-head" onclick="this.parentElement.classList.toggle('open')">
-      <h5>Social Studies</h5>
-      <span class="term">Full Term</span>
-    </div>
-    <div class="sub-body">History, geography, government, and cultural studies.</div>
-  </div>
-  <div class="card subject-card">
-    <div class="sub-head" onclick="this.parentElement.classList.toggle('open')">
-      <h5>Computer Studies</h5>
-      <span class="term">Full Term</span>
-    </div>
-    <div class="sub-body">Digital literacy, programming, and information technology.</div>
-  </div>
-  <div class="card subject-card">
-    <div class="sub-head" onclick="this.parentElement.classList.toggle('open')">
-      <h5>Languages</h5>
-      <span class="term">Full Term</span>
-    </div>
-    <div class="sub-body">French, Yoruba, Hausa, Igbo and other Nigerian languages.</div>
-  </div>
-</div>
 
-<!-- Team -->
-<section class="sec-head">
-  <span class="eyebrow">Faculty</span>
-  <h2>Meet Our <span>Team</span></h2>
-  <p>Dedicated educators and staff committed to your child's success</p>
-</section>
-<div class="team-grid">
-  <div class="team-card">
-    <div class="team-avatar">AO</div>
-    <h4>Dr. Amina Okonkwo</h4>
-    <span class="role">Principal</span>
-    <p>PhD in Educational Leadership with 20 years of experience.</p>
+  <div class="tier-card">
+    <div class="tier-header">
+      <h4>Standard</h4>
+      <p>Full operations for established schools</p>
+      <div class="tier-price">₦15,000</div>
+      <div class="tier-interval">/ month</div>
+    </div>
+    <ul class="tier-features">
+      <li><i class="fas fa-check"></i> Everything in Basic, plus:</li>
+      <li><i class="fas fa-check"></i> Library, hostel &amp; transport</li>
+      <li><i class="fas fa-check"></i> Health records</li>
+      <li><i class="fas fa-check"></i> CBT exams &amp; activity games</li>
+      <li><i class="fas fa-check"></i> Priority support</li>
+      <li><i class="fas fa-check"></i> Data export &amp; backup</li>
+      <li class="feat-no"><i class="fas fa-times"></i> AI lesson generator</li>
+      <li class="feat-no"><i class="fas fa-times"></i> Custom website</li>
+    </ul>
+    <a href="apply.html?plan=standard" class="tier-btn paid">Choose Standard</a>
   </div>
-  <div class="team-card">
-    <div class="team-avatar">CO</div>
-    <h4>Mr. Chidi Okafor</h4>
-    <span class="role">Vice Principal (Academics)</span>
-    <p>M.Ed in Curriculum Development, 15 years in education.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">FA</div>
-    <h4>Mrs. Funke Adeleke</h4>
-    <span class="role">Head Teacher (Primary)</span>
-    <p>B.Ed in Primary Education, specialist in early childhood development.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">EN</div>
-    <h4>Mr. Emeka Nwachukwu</h4>
-    <span class="role">Mathematics Teacher</span>
-    <p>B.Sc Mathematics, 8 years teaching experience.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">SB</div>
-    <h4>Ms. Sarah Bello</h4>
-    <span class="role">English Teacher</span>
-    <p>BA English Literature, passionate about developing literacy skills.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">JA</div>
-    <h4>Mr. James Adeyemi</h4>
-    <span class="role">Science Teacher</span>
-    <p>B.Sc Biology/Chemistry, 10 years teaching experience.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">NE</div>
-    <h4>Mrs. Ngozi Eze</h4>
-    <span class="role">ICT / Computer Teacher</span>
-    <p>B.Sc Computer Science, certified in educational technology.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">ID</div>
-    <h4>Mr. Ibrahim Danjuma</h4>
-    <span class="role">Social Studies Teacher</span>
-    <p>B.Sc Social Studies, 7 years teaching experience.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">PO</div>
-    <h4>Coach Peter Obi</h4>
-    <span class="role">Physical Education Teacher</span>
-    <p>NIS-certified coach, former state-level athlete.</p>
-  </div>
-  <div class="team-card">
-    <div class="team-avatar">CU</div>
-    <h4>Ms. Chioma Uche</h4>
-    <span class="role">School Nurse</span>
-    <p>RN with 12 years experience in school health services.</p>
+
+  <div class="tier-card">
+    <div class="tier-header">
+      <h4>Premium</h4>
+      <p>Everything unlocked for large institutions</p>
+      <div class="tier-price">₦35,000</div>
+      <div class="tier-interval">/ month</div>
+    </div>
+    <ul class="tier-features">
+      <li><i class="fas fa-check"></i> Everything in Standard, plus:</li>
+      <li><i class="fas fa-check"></i> AI lesson generator &amp; smart feedback</li>
+      <li><i class="fas fa-check"></i> Custom school website builder</li>
+      <li><i class="fas fa-check"></i> Global feature flags</li>
+      <li><i class="fas fa-check"></i> White-label options</li>
+      <li><i class="fas fa-check"></i> Dedicated support</li>
+      <li><i class="fas fa-check"></i> SLA guarantee</li>
+      <li><i class="fas fa-check"></i> Unlimited everything</li>
+    </ul>
+    <a href="apply.html?plan=premium" class="tier-btn accent">Choose Premium</a>
   </div>
 </div>
 
-<!-- Online Learning Portal -->
-<section class="sec-head dark" style="background:linear-gradient(135deg,var(--demo-dark),var(--demo-primary));color:#fff;padding:44px 20px;border-radius:var(--radius);margin:60px 0 24px;text-align:left;">
-  <span class="eyebrow">Digital Learning</span>
-  <h2 style="color:#fff;">Online <span>Learning Portal</span></h2>
-  <p style="color:#cbd5e1;margin:0 0 18px;">Access assignments, results, and learning resources anytime, anywhere</p>
-  <form class="search-form" onsubmit="event.preventDefault();window.location.href='directory.html';" style="display:flex;gap:10px;max-width:560px;">
-    <input type="text" placeholder="Search for schools, subjects, or programs..." aria-label="Search schools, subjects, or programs" style="flex:1;padding:12px 16px;border-radius:10px;border:none;font-size:14px;">
-    <button type="submit" class="btn-demo btn-demo-primary" style="padding:12px 24px;"><i class="fas fa-search"></i> Search</button>
-  </form>
-  <div class="stats-grid" style="margin-top:26px;max-width:560px;">
-    <div class="stat"><span class="num">12+</span><span class="lab">Subjects Offered</span></div>
-    <div class="stat"><span class="num">50+</span><span class="lab">Extracurricular Activities</span></div>
-    <div class="stat"><span class="num">95%</span><span class="lab">Student Satisfaction</span></div>
-  </div>
-</section>
-
-<!-- Events -->
-<section class="sec-head">
-  <span class="eyebrow">Calendar</span>
-  <h2>Upcoming <span>Events</span></h2>
-  <p>Stay connected with school activities, sports events, and academic programs</p>
-</section>
-<div class="grid-2">
-  <div class="event">
-    <div class="ev-date"><span class="ev-day">15</span><span class="ev-month">Sep</span></div>
-    <div class="ev-info">
-      <h4>Academic Year Opening</h4>
-      <div class="ev-meta"><i class="far fa-calendar-alt"></i> <span>2026-09-15</span></div>
-      <p class="ev-desc">Opening ceremony for the 2026/2027 academic year.</p>
-    </div>
-  </div>
-  <div class="event">
-    <div class="ev-date"><span class="ev-day">20</span><span class="ev-month">Oct</span></div>
-    <div class="ev-info">
-      <h4>Inter-House Sports</h4>
-      <div class="ev-meta"><i class="far fa-calendar-alt"></i> <span>2026-10-20</span></div>
-      <p class="ev-desc">Annual sports competition between the four school houses.</p>
-    </div>
-  </div>
-  <div class="event">
-    <div class="ev-date"><span class="ev-day">12</span><span class="ev-month">Nov</span></div>
-    <div class="ev-info">
-      <h4>Science &amp; Technology Fair</h4>
-      <div class="ev-meta"><i class="far fa-calendar-alt"></i> <span>2026-11-12</span></div>
-      <p class="ev-desc">Students showcase their science and innovation projects.</p>
-    </div>
-  </div>
-  <div class="event">
-    <div class="ev-date"><span class="ev-day">28</span><span class="ev-month">Jan</span></div>
-    <div class="ev-info">
-      <h4>Cultural Day</h4>
-      <div class="ev-meta"><i class="far fa-calendar-alt"></i> <span>2027-01-28</span></div>
-      <p class="ev-desc">Celebration of cultural diversity with traditional displays.</p>
-    </div>
-  </div>
-  <div class="event">
-    <div class="ev-date"><span class="ev-day">5</span><span class="ev-month">Mar</span></div>
-    <div class="ev-info">
-      <h4>Career Day</h4>
-      <div class="ev-meta"><i class="far fa-calendar-alt"></i> <span>2027-03-05</span></div>
-      <p class="ev-desc">Career guidance with guest speakers from various professions.</p>
-    </div>
-  </div>
-  <div class="event">
-    <div class="ev-date"><span class="ev-day">10</span><span class="ev-month">Jun</span></div>
-    <div class="ev-info">
-      <h4>Arts &amp; Drama Festival</h4>
-      <div class="ev-meta"><i class="far fa-calendar-alt"></i> <span>2027-06-10</span></div>
-      <p class="ev-desc">Annual festival featuring drama, music, dance, and visual arts.</p>
-    </div>
-  </div>
-  <div class="event">
-    <div class="ev-date"><span class="ev-day">15</span><span class="ev-month">Jul</span></div>
-    <div class="ev-info">
-      <h4>Prize Giving Day</h4>
-      <div class="ev-meta"><i class="far fa-calendar-alt"></i> <span>2027-07-15</span></div>
-      <p class="ev-desc">Award ceremony recognizing outstanding student achievements.</p>
-    </div>
-  </div>
-</div>
-
-<!-- News -->
-<section class="sec-head">
-  <span class="eyebrow">Newsroom</span>
-  <h2>Latest <span>News</span></h2>
-  <p>Stay updated with the latest happenings and announcements from EduVerse</p>
-</section>
-<div class="grid-3">
-  <div class="card news-card">
-    <div class="news-img"><i class="fas fa-trophy" style="color:#f59e0b;"></i></div>
-    <div class="news-body">
-      <div class="news-meta"><i class="fas fa-calendar-alt"></i> <span>June 1, 2026</span><i class="fas fa-user"></i> <span>Admin</span></div>
-      <h5>EduVerse Wins Best School Award at National Education Conference</h5>
-      <p>Our institution has been recognized for excellence in academic innovation and student development programs.</p>
-    </div>
-  </div>
-  <div class="card news-card">
-    <div class="news-img"><i class="fas fa-laptop-code" style="color:var(--demo-primary);"></i></div>
-    <div class="news-body">
-      <div class="news-meta"><i class="fas fa-calendar-alt"></i> <span>May 25, 2026</span><i class="fas fa-user"></i> <span>Admin</span></div>
-      <h5>New Digital Learning Platform Launched for Students</h5>
-      <p>Introducing our enhanced online portal with assignment submissions, result tracking, and real time feedback.</p>
-    </div>
-  </div>
-  <div class="card news-card">
-    <div class="news-img"><i class="fas fa-palette" style="color:#7c3aed;"></i></div>
-    <div class="news-body">
-      <div class="news-meta"><i class="fas fa-calendar-alt"></i> <span>May 18, 2026</span><i class="fas fa-user"></i> <span>Admin</span></div>
-      <h5>Inter House Art Competition: Celebrating Student Creativity</h5>
-      <p>Students showcased amazing artistic talents across painting, sculpture, and digital art categories.</p>
-    </div>
-  </div>
-</div>
-
-<!-- Gallery -->
-<section class="sec-head">
-  <span class="eyebrow">Gallery</span>
-  <h2>School <span>Gallery</span></h2>
-  <p>Events, Sports, Exhibitions &amp; Key Moments</p>
-</section>
-<div class="gallery-filters">
-  <button class="active" data-filter="all">All</button>
-  <button data-filter="sports">Sports</button>
-  <button data-filter="games">Games</button>
-  <button data-filter="exhibition">Exhibition</button>
-  <button data-filter="extra">Extra-Curricular</button>
-  <button data-filter="other">Other</button>
-</div>
-<div class="gallery-grid" id="demoGallery">
-  <div class="gallery-item loaded" data-cat="extra"><img src="images/hero/slide1.jpg" alt="Cultural Day"><span>Cultural Day</span></div>
-  <div class="gallery-item loaded" data-cat="sports"><img src="images/hero/slide2.jpg" alt="Annual Sports Day"><span>Annual Sports Day</span></div>
-  <div class="gallery-item loaded" data-cat="exhibition"><img src="images/hero/slide3.jpg" alt="Science Exhibition"><span>Science Exhibition</span></div>
-  <div class="gallery-item loaded" data-cat="sports"><img src="images/hero/slide1.jpg" alt="Inter-House Football"><span>Inter-House Football</span></div>
-  <div class="gallery-item loaded" data-cat="games"><img src="images/hero/slide2.jpg" alt="Chess Tournament"><span>Chess Tournament</span></div>
-</div>
-
-<!-- Book a Demo CTA -->
+<!-- ---------- CTA ---------- -->
 <section class="demo-cta" id="book">
   <div class="container">
     <h2>Ready to Get Your School on EduVerse?</h2>
-    <p>Book a personalized demo and see the platform in action for your institution.</p>
+    <p>See the platform in action with a personalized demo, or start for free right now.</p>
     <div class="demo-cta-actions">
       <a href="#demoForm" class="btn-demo btn-demo-primary"><i class="fas fa-calendar-check"></i> Book a Demo</a>
-      <a href="index.html" class="btn-demo btn-demo-ghost"><i class="fas fa-home"></i> Platform Home</a>
+      <a href="apply.html" class="btn-demo btn-demo-ghost"><i class="fas fa-home"></i> Apply as School</a>
+      <a href="index.html?school=eduverse-demo&portal=dashboard" class="btn-demo btn-demo-ghost"><i class="fas fa-play-circle"></i> Try Live Demo</a>
     </div>
   </div>
 </section>
 
-<!-- Demo Request Form -->
+<!-- ---------- Demo Request Form ---------- -->
 <section class="sec-head" style="text-align:left;">
   <span class="eyebrow">Request</span>
   <h2 id="demoForm">Book Your <span>Demo</span></h2>
-  <p>See EduVerse in action. Our team will walk you through everything in a personalized demo.</p>
+  <p>See EduVerse in action. Our team will walk you through every feature in a personalized demo.</p>
 </section>
 <div class="container">
   <div class="demo-form-wrap">
@@ -641,6 +592,26 @@
             </select>
           </div>
         </div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>Interested Plan</label>
+            <select id="demoPlan">
+              <option value="free">Free</option>
+              <option value="basic">Basic (₦5,000/month)</option>
+              <option value="standard">Standard (₦15,000/month)</option>
+              <option value="premium">Premium (₦35,000/month)</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Timeline</label>
+            <select id="demoTimeline">
+              <option value="asap">As soon as possible</option>
+              <option value="1month">Within 1 month</option>
+              <option value="3months">Within 3 months</option>
+              <option value="exploring">Just exploring</option>
+            </select>
+          </div>
+        </div>
         <div class="fg">
           <label>Message (optional)</label>
           <textarea id="demoMessage" placeholder="Tell us about your school's needs or any specific features you'd like to see..."></textarea>
@@ -652,14 +623,14 @@
         <button type="submit" class="btn-submit" id="demoSubmitBtn">Send Demo Request</button>
         <p class="note"><i class="fas fa-lock" style="margin-right:4px;"></i> Your information is stored securely and never shared.</p>
       </form>
-      <div id="demoSuccess" style="display:none;text-align:center;padding:34px 20px;">
+      <div id="demoSuccess" style="display:none;text-align:center;padding:36px 20px;">
         <i class="fas fa-check-circle" style="font-size:48px;color:#22c55e;margin-bottom:12px;display:block;"></i>
         <h3 style="margin:0 0 8px;">Demo Request Sent!</h3>
         <p style="color:var(--demo-muted);margin:0;">Thank you! Our team will reach out within 24 hours to schedule your personalized demo of EduVerse.</p>
       </div>
     </div>
   </div>
-</section>
+</div>
 
 </div>
 
@@ -676,32 +647,31 @@
   </div>
   <div class="footer-main">
     <div class="footer-widget">
-      <h5>About Sunrise International Academy</h5>
-      <p style="font-size:13px;color:var(--demo-muted);line-height:1.6;margin-bottom:10px;">A full preview of what your school gets on EduVerse — services, facilities, subjects, team, events, news, and gallery — all in one unified online platform.</p>
+      <h5>About EduVerse Demo</h5>
+      <p style="font-size:13px;color:var(--demo-muted);line-height:1.6;margin-bottom:10px;">A complete preview of the EduVerse school management system. Explore all portals, features, and pricing to see what your school is purchasing.</p>
     </div>
     <div class="footer-widget">
-      <h5>Quick Links</h5>
+      <h5>Platform</h5>
       <ul style="list-style:none;padding:0;margin:0;">
-        <li style="margin-bottom:6px;"><a href="#services" style="color:var(--demo-muted);text-decoration:none;">Our Services</a></li>
-        <li style="margin-bottom:6px;"><a href="#courses" style="color:var(--demo-muted);text-decoration:none;">Popular Subjects</a></li>
-        <li style="margin-bottom:6px;"><a href="#team" style="color:var(--demo-muted);text-decoration:none;">Meet Our Team</a></li>
-        <li style="margin-bottom:6px;"><a href="#events" style="color:var(--demo-muted);text-decoration:none;">Upcoming Events</a></li>
-        <li style="margin-bottom:6px;"><a href="#news" style="color:var(--demo-muted);text-decoration:none;">Latest News</a></li>
-        <li style="margin-bottom:6px;"><a href="index.html" style="color:var(--demo-muted);text-decoration:none;">EduVerse Platform</a></li>
+        <li style="margin-bottom:6px;"><a href="#features" style="color:var(--demo-muted);text-decoration:none;">All Features</a></li>
+        <li style="margin-bottom:6px;"><a href="#portals" style="color:var(--demo-muted);text-decoration:none;">Four Portals</a></li>
+        <li style="margin-bottom:6px;"><a href="#pricing" style="color:var(--demo-muted);text-decoration:none;">Pricing Plans</a></li>
+        <li style="margin-bottom:6px;"><a href="index.html" style="color:var(--demo-muted);text-decoration:none;">EduVerse Home</a></li>
+        <li style="margin-bottom:6px;"><a href="apply.html" style="color:var(--demo-muted);text-decoration:none;">Apply as School</a></li>
       </ul>
     </div>
     <div class="footer-widget">
-      <h5>Portals</h5>
+      <h5>Try the Portals</h5>
       <ul style="list-style:none;padding:0;margin:0;">
-        <li style="margin-bottom:6px;"><a href="#" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-user-shield"></i> Admin Portal</a></li>
-        <li style="margin-bottom:6px;"><a href="#" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-chalkboard-teacher"></i> Teacher Portal</a></li>
-        <li style="margin-bottom:6px;"><a href="#" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
-        <li style="margin-bottom:6px;"><a href="#" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-users"></i> Parent Portal</a></li>
+        <li style="margin-bottom:6px;"><a href="admin.html?school=eduverse-demo" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-user-shield"></i> Admin Portal</a></li>
+        <li style="margin-bottom:6px;"><a href="index.html?school=eduverse-demo&portal=teacher" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-chalkboard-teacher"></i> Teacher Portal</a></li>
+        <li style="margin-bottom:6px;"><a href="index.html?school=eduverse-demo&portal=student" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-user-graduate"></i> Student Portal</a></li>
+        <li style="margin-bottom:6px;"><a href="index.html?school=eduverse-demo&portal=parent" style="color:var(--demo-muted);text-decoration:none;"><i class="fas fa-users"></i> Parent Portal</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 EduVerse. Demo School Preview. All rights reserved.</p>
+    <p>&copy; 2026 EduVerse Institute of Technology &amp; Management. Demo Preview. All rights reserved.</p>
     <div style="display:flex;gap:16px;justify-content:center;font-size:12px;">
       <a href="privacy-policy.html" style="color:var(--demo-muted);text-decoration:none;">Privacy</a>
       <a href="terms-of-service.html" style="color:var(--demo-muted);text-decoration:none;">Terms</a>
@@ -711,22 +681,6 @@
 
 <script src="js/site-chrome.js"></script>
 <script>
-// Gallery filter
-(function(){
-  var btns = document.querySelectorAll('.gallery-filters button');
-  var items = document.querySelectorAll('#demoGallery .gallery-item');
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      btns.forEach(function(x){x.classList.remove('active');});
-      b.classList.add('active');
-      var f = b.getAttribute('data-filter');
-      items.forEach(function(it){
-        it.style.display = (f==='all' || it.getAttribute('data-cat')===f) ? '' : 'none';
-      });
-    });
-  });
-})();
-
 // Demo form submission
 function submitDemo(e){
   e.preventDefault();
@@ -742,6 +696,8 @@ function submitDemo(e){
     school: document.getElementById('demoSchool').value.trim(),
     type: document.getElementById('demoType').value,
     size: document.getElementById('demoSize').value,
+    plan: document.getElementById('demoPlan').value,
+    timeline: document.getElementById('demoTimeline').value,
     message: document.getElementById('demoMessage').value.trim(),
     submittedAt: new Date().toISOString()
   };
