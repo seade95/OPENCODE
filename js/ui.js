@@ -193,6 +193,18 @@ function goHome() {
   window.location.href = 'index.html';
 }
 
+// Navigate back to the exact previous page. Falls back to goHome()
+// when there is no history to go back to (e.g. direct page load).
+function goBack() {
+  try {
+    if (window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+  } catch(e) {}
+  goHome();
+}
+
 function showSchoolSelector() {
   const tenants = typeof getTenants === 'function' ? getTenants() : [];
   const activeTenant = (function() { try { return localStorage.getItem('activeTenant'); } catch(e) { return null; } })();
