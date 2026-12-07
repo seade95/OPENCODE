@@ -92,14 +92,14 @@ function getSchoolId() { return localStorage.getItem('activeTenant') || 'default
         <a href="javascript:;">Forgot password?</a>
       </div>
 
-      <div class="auth-demo-hint">
+      <div class="auth-demo-hint" style="display:none;">
         <i class="fas fa-info-circle"></i>
         <strong>Sign in as demo student:</strong>
         <div class="demo-creds">Student ID: <strong>STU001</strong> &nbsp;|&nbsp; Password: <strong>stu001</strong></div>
       </div>
 
       <div class="auth-demo-actions">
-        <button type="button" class="auth-demo-btn" onclick="fillDemoStudent()"><i class="fas fa-magic"></i> Use Demo Credentials</button>
+        <button type="button" class="auth-demo-btn" onclick="fillDemoStudent()" title="Auto-fill demo login details"><i class="fas fa-magic"></i> Use Demo Credentials</button>
       </div>
 
       <button type="submit" class="auth-submit">Sign In</button>
