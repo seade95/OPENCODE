@@ -1107,6 +1107,25 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   // Auto-login if admin already authenticated
+  // Restore currentAdmin from session if not yet set (prevents flash of login page)
+  if (!currentAdmin) {
+    try {
+      var sessionRaw = localStorage.getItem('eduverse_session');
+      if (sessionRaw) {
+        var sessionData = JSON.parse(sessionRaw);
+        if (sessionData && (sessionData.type === 'admin' || sessionData.role === 'admin')) {
+          var elapsed = Date.now() - (sessionData.loginTime || sessionData.timestamp || 0);
+          if (elapsed <= 24 * 60 * 60 * 1000) {
+            currentAdmin = sessionData.user || { email: sessionData.email, name: sessionData.email };
+            if (typeof data !== 'undefined' && data && data.admins) {
+              var foundAdmin = data.admins.find(function(a) { return a.email === currentAdmin.email; });
+              if (foundAdmin) currentAdmin = foundAdmin;
+            }
+          }
+        }
+      }
+    } catch(e) {}
+  }
   if (currentAdmin) {
     document.querySelectorAll('.admin-login-wrapper').forEach(el => el.style.display = 'none');
     document.getElementById('adminPage').classList.add('active');
