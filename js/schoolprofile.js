@@ -1442,7 +1442,16 @@ function nextSetupStep() {
 }
 
 function prevSetupStep() {
-  if (_setupStep > 1) showSetupStep(_setupStep - 1);
+  if (_setupStep > 1) {
+    showSetupStep(_setupStep - 1);
+  } else {
+    // On the first step: close the wizard and return to the previous page
+    var m = document.getElementById('setupWizardModal');
+    if (m) m.remove();
+    if (window.history.length > 1) {
+      window.history.back();
+    }
+  }
 }
 
 function saveWizardStep(step) {
