@@ -55,7 +55,7 @@
     _banner.style.transform = 'translateY(0)';
     _bannerShown = true;
     if (!_isOnline) _banner.style.background = 'linear-gradient(135deg,#f59e0b,#d97706)';
-    else _banner.style.background = 'linear-gradient(135deg,#2563eb,#1e40af)';
+    else _banner.style.background = 'linear-gradient(135deg,#1a3a5c,#0f2440)';
   }
 
   function hideBanner() {
@@ -72,7 +72,7 @@
       document.getElementById('eduverse-offline-text').textContent = 'Back online — syncing data…';
       document.getElementById('eduverse-sync-status').textContent = 'Syncing…';
       document.getElementById('eduverse-sync-btn').style.display = 'none';
-      _banner.style.background = 'linear-gradient(135deg,#2563eb,#1e40af)';
+      _banner.style.background = 'linear-gradient(135deg,#1a3a5c,#0f2440)';
     }
     triggerAutoSync();
   }
