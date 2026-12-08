@@ -347,7 +347,7 @@ function getDefaultData() {
         { name: 'Chisom Eze', text: 'I love the science labs and the debate club! The teachers make learning fun and interesting every day.', role: 'Student — SSS 2' },
         { name: 'Mr. Emeka Nwachukwu', text: 'Teaching here is a privilege. The school provides all the resources we need to deliver quality education.', role: 'Mathematics Teacher' },
         { name: 'Mrs. Grace Okafor', text: 'My daughter has grown in confidence and academic ability since joining. The holistic approach to education is outstanding.', role: 'Parent' },
-        { name: 'Daniel Ibrahim', text: 'The career guidance program helped me choose my path. I\'m now pursuing my dream course at university.', role: 'Alumnus — Class of 2024' }
+        { name: 'Daniel Ibrahim', text: 'The career guidance program helped me choose my path. I\'m now pursuing my dream course at a top institution.', role: 'Alumnus — Class of 2024' }
       ],
       heroTitle: 'EduVerse — Excellence in Education',
       heroSubtitle: 'Empowering the next generation of leaders with world-class education, innovative learning methods, and a supportive community.',
@@ -583,8 +583,8 @@ function getDefaultData() {
     teacherExams: [],
     activityScores: [],
     alumni: [
-      { id: 'ALM001', studentId: 'STU001', name: 'Alice Johnson', graduationYear: '2024', class: 'Basic 5A', email: 'alice@alumni.com', phone: '08012345678', occupation: 'Undergraduate', organization: 'University of Lagos', lastUpdated: '2025-06-01' },
-      { id: 'ALM002', studentId: 'STU005', name: 'Eve Davis', graduationYear: '2024', class: 'Basic 6C', email: 'eve@alumni.com', phone: '08087654321', occupation: 'Law Student', organization: 'UNILAG', lastUpdated: '2025-06-01' },
+      { id: 'ALM001', studentId: 'STU001', name: 'Alice Johnson', graduationYear: '2024', class: 'Basic 5A', email: 'alice@alumni.com', phone: '08012345678', occupation: 'Teacher', organization: 'Demo School', lastUpdated: '2025-06-01' },
+      { id: 'ALM002', studentId: 'STU005', name: 'Eve Davis', graduationYear: '2024', class: 'Basic 6C', email: 'eve@alumni.com', phone: '08087654321', occupation: 'Nurse', organization: 'Demo School', lastUpdated: '2025-06-01' },
       { id: 'ALM003', studentId: '', name: 'Mr. John Bull', graduationYear: '2010', class: 'SSS 3', email: 'john@example.com', phone: '08055556666', occupation: 'Businessman', organization: 'Bull Enterprises', lastUpdated: '2025-06-01' }
     ],
     reunions: [

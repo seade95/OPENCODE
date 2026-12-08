@@ -2165,7 +2165,6 @@ html { transition: background-color 0.3s ease, color 0.3s ease; }
 
 /* K-12 */
 [data-theme="dark"] .stream-select { border-color: #4a5568; background: #4a5568; color: var(--text); }
-[data-theme="dark"] .utme-input { border-color: #4a5568; background: #4a5568; color: var(--text); }
 
 /* Grid row */
 [data-theme="dark"] .grid-row:hover td { background: #4a5568; }
@@ -2590,8 +2589,6 @@ html { transition: background-color 0.3s ease, color 0.3s ease; }
 
 /* ===== K-12 ACADEMIC SCHEMA ===== */
 .stream-select { padding: 6px 10px; border: 2px solid #e2e8f0; border-radius: 6px; font-family: inherit; font-size: 13px; }
-.utme-input { width: 65px; padding: 4px 6px; border: 1px solid #e2e8f0; border-radius: 4px; font-family: inherit; font-size: 13px; text-align: center; }
-.utme-input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px rgba(245,166,35,0.2); }
 
 /* ===== REPORT CARD PREVIEW ===== */
 .rc-header { text-align: center; margin-bottom: 24px; border-bottom: 3px double var(--primary); padding-bottom: 16px; }

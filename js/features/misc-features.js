@@ -1667,9 +1667,9 @@ function calcHistory() {
 var _eduNewsFeeds = {
   scholarships: 'https://news.google.com/rss/search?q=international+scholarships+for+students+2026&hl=en-US&gl=US&ceid=US:en',
   competitions: 'https://news.google.com/rss/search?q=student+competitions+olympiads+contests+2026&hl=en-US&gl=US&ceid=US:en',
-  africa: 'https://news.google.com/rss/search?q=education+Africa+schools+universities+students+2026&hl=en-US&gl=US&ceid=US:en',
+  africa: 'https://news.google.com/rss/search?q=education+Africa+schools+students+2026&hl=en-US&gl=US&ceid=US:en',
   americas: 'https://news.google.com/rss/search?q=education+USA+Canada+schools+scholarships+students+2026&hl=en-US&gl=US&ceid=US:en',
-  asia: 'https://news.google.com/rss/search?q=education+Asia+India+China+Japan+schools+universities+2026&hl=en-US&gl=US&ceid=US:en'
+  asia: 'https://news.google.com/rss/search?q=education+Asia+India+China+Japan+schools+students+2026&hl=en-US&gl=US&ceid=US:en'
 };
 var _eduNewsTab = 'scholarships';
 

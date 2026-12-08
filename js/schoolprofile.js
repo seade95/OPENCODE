@@ -1358,7 +1358,6 @@ function setupStep2HTML() {
     { value: 'primary', label: 'Basic/Primary Only', desc: 'Basic 1 through Basic 6', icon: 'fa-book-reader' },
     { value: 'secondary', label: 'Secondary Only', desc: 'JSS 1 through SSS 3', icon: 'fa-user-graduate' },
     { value: 'full_k12', label: 'Full K-12', desc: 'Complete Nigerian curriculum', icon: 'fa-graduation-cap' },
-    { value: 'tertiary', label: 'Tertiary / Higher Ed', desc: 'University, polytechnic, college', icon: 'fa-university' },
   ];
   var html = '<p style="color:var(--text-light);margin-bottom:16px;">Select your institution type. This will auto-configure classes, subjects, and grading for your school.</p>' +
     '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;">';
