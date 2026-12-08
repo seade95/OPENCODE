@@ -693,7 +693,7 @@ function renderSaPlatform(container) {
     // Bank Accounts
     + '<div class="sa-platform-section">'
     + '<div class="sa-platform-section-header">'
-    + '<div class="sa-platform-section-icon sa-platform-section-icon--bank"><i class="fas fa-university"></i></div>'
+    + '<div class="sa-platform-section-icon sa-platform-section-icon--bank"><i class="fas fa-bank"></i></div>'
     + '<div class="sa-platform-section-title">Bank Accounts</div>'
     + '</div>'
     + '<div id="saBankList">' + renderBankList(banks) + '</div>'
@@ -726,7 +726,7 @@ function renderSaPlatform(container) {
 }
 
 function renderBankList(banks) {
-  if (!banks || !banks.length) return '<div class="sa-empty-state"><i class="fas fa-university"></i><p>No bank accounts added yet.</p></div>';
+  if (!banks || !banks.length) return '<div class="sa-empty-state"><i class="fas fa-bank"></i><p>No bank accounts added yet.</p></div>';
   return '<div class="sa-grid-auto" style="gap:10px;">' + banks.map(function(b, i) {
     return '<div class="sa-bank-row">'
       + '<input type="text" value="' + esc(b.bankName || '') + '" placeholder="Bank name" style="flex:1;min-width:140px;" class="sa-input" onchange="updateSaBank(' + i + ',\'bankName\',this.value)">'
@@ -837,7 +837,7 @@ function renderSaSubscriptions(container) {
   var banks = cfg.bankAccounts || [];
   if (banks.length) {
     html += '<div class="sa-platform-section"><div class="sa-platform-section-header">'
-      + '<div class="sa-platform-section-icon sa-platform-section-icon--bank"><i class="fas fa-university"></i></div>'
+      + '<div class="sa-platform-section-icon sa-platform-section-icon--bank"><i class="fas fa-bank"></i></div>'
       + '<div class="sa-platform-section-title">Payment Instructions</div>'
       + '</div><p style="font-size:13px;color:var(--sa-text-light);margin:0 0 16px">Subscribers will be asked to pay into any of these accounts:</p>'
       + '<div style="display:grid;gap:10px">' + banks.map(function(b) {

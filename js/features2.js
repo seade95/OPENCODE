@@ -1755,7 +1755,7 @@ function showPaymentPage() {
           <div class="name">Card</div>
         </div>
         <div class="method-btn" onclick="selectPaymentMethod(this, 'transfer')">
-          <div class="icon"><i class="fas fa-university"></i></div>
+          <div class="icon"><i class="fas fa-bank"></i></div>
           <div class="name">Transfer</div>
         </div>
         <div class="method-btn" onclick="selectPaymentMethod(this, 'ussd')">

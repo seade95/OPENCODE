@@ -216,7 +216,7 @@ function showSchoolSelector() {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
         <div>
           <h3 style="font-size:18px;font-weight:800;color:#0f2440;margin:0;display:flex;align-items:center;gap:8px;">
-            <i class="fas fa-university" style="color:#1a3a5c;"></i> Access School Portal & Directory
+            <i class="fas fa-school" style="color:#1a3a5c;"></i> Access School Portal & Directory
           </h3>
           <p style="color:#64748b;font-size:13px;margin:4px 0 0;">Choose a partner institution to view its public portal, apply for admission, or sign in.</p>
         </div>
@@ -655,7 +655,6 @@ function switchAdminPanel(panel) {
     case 'streams': if (typeof renderStreamManagement === 'function') renderStreamManagement(); break;
     case 'class': if (typeof renderClassManagement === 'function') renderClassManagement(); break;
     case 'exammodules': if (typeof renderExamModules === 'function') renderExamModules(); break;
-    case 'utmemock': if (typeof renderUTMEMock === 'function') renderUTMEMock(); break;
     case 'gallery': if (typeof renderGalleryAdmin === 'function') renderGalleryAdmin(); break;
     case 'transcript': if (typeof renderTranscriptGenerator === 'function') renderTranscriptGenerator(); break;
     case 'reportcards': if (typeof renderReportCardsAdmin === 'function') renderReportCardsAdmin(); break;
@@ -737,7 +736,6 @@ function renderActivePanel() {
       case 'streams': if (typeof renderStreamManagement === 'function') renderStreamManagement(); break;
       case 'class': if (typeof renderClassManagement === 'function') renderClassManagement(); break;
       case 'exammodules': if (typeof renderExamModules === 'function') renderExamModules(); break;
-      case 'utmemock': if (typeof renderUTMEMock === 'function') renderUTMEMock(); break;
       case 'gallery': if (typeof renderGalleryAdmin === 'function') renderGalleryAdmin(); break;
       case 'transcript': if (typeof renderTranscriptGenerator === 'function') renderTranscriptGenerator(); break;
       case 'reportcards': if (typeof renderReportCardsAdmin === 'function') renderReportCardsAdmin(); break;
