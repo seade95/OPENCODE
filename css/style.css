@@ -2589,6 +2589,9 @@ html { transition: background-color 0.3s ease, color 0.3s ease; }
 
 /* ===== K-12 ACADEMIC SCHEMA ===== */
 .stream-select { padding: 6px 10px; border: 2px solid #e2e8f0; border-radius: 6px; font-family: inherit; font-size: 13px; }
+.ev-utme-input { width:65px; padding:6px 8px; border:1px solid var(--border); border-radius:8px; font-family:inherit; font-size:13px; text-align:center; background:var(--card-bg); color:var(--text); }
+.ev-utme-input:focus { border-color: var(--accent); outline:none; box-shadow:0 0 0 2px rgba(245,166,35,0.2); }
+[data-theme="dark"] .ev-utme-input { border-color:#4a5568; background:#4a5568; color:var(--text); }
 
 /* ===== REPORT CARD PREVIEW ===== */
 .rc-header { text-align: center; margin-bottom: 24px; border-bottom: 3px double var(--primary); padding-bottom: 16px; }

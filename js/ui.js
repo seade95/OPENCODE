@@ -655,6 +655,7 @@ function switchAdminPanel(panel) {
     case 'streams': if (typeof renderStreamManagement === 'function') renderStreamManagement(); break;
     case 'class': if (typeof renderClassManagement === 'function') renderClassManagement(); break;
     case 'exammodules': if (typeof renderExamModules === 'function') renderExamModules(); break;
+    case 'utmemock': if (typeof renderUTMEMock === 'function') renderUTMEMock(); break;
     case 'gallery': if (typeof renderGalleryAdmin === 'function') renderGalleryAdmin(); break;
     case 'transcript': if (typeof renderTranscriptGenerator === 'function') renderTranscriptGenerator(); break;
     case 'reportcards': if (typeof renderReportCardsAdmin === 'function') renderReportCardsAdmin(); break;
@@ -736,6 +737,7 @@ function renderActivePanel() {
       case 'streams': if (typeof renderStreamManagement === 'function') renderStreamManagement(); break;
       case 'class': if (typeof renderClassManagement === 'function') renderClassManagement(); break;
       case 'exammodules': if (typeof renderExamModules === 'function') renderExamModules(); break;
+      case 'utmemock': if (typeof renderUTMEMock === 'function') renderUTMEMock(); break;
       case 'gallery': if (typeof renderGalleryAdmin === 'function') renderGalleryAdmin(); break;
       case 'transcript': if (typeof renderTranscriptGenerator === 'function') renderTranscriptGenerator(); break;
       case 'reportcards': if (typeof renderReportCardsAdmin === 'function') renderReportCardsAdmin(); break;

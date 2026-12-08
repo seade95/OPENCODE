@@ -354,14 +354,16 @@ testGroup('K-12 Configuration', () => {
   assert(C.nationalExams.igcse !== undefined, 'IGCSE defined');
   assert(C.nationalExams.alevel !== undefined, 'A-Level defined');
   assertEq(C.nationalExams.ncee.maxScore, 200, 'NCEE maxScore 200');
+  assert(C.nationalExams.utme !== undefined, 'UTME (JAMB mock) defined');
+  assertEq(C.nationalExams.utme.maxScore, 400, 'UTME maxScore 400');
 
-  // K-12 only scope — no tertiary / higher-ed tiers or exams remain
+  // K-12 only scope — no tertiary / higher-ed tiers remain (UTME mock is the JAMB entrance exam for SSS 3)
   assert(C.tiers.tertiary === undefined, 'no tertiary tier configured (K-12 only)');
   assert(C.tiers.eccde !== undefined, 'nursery tier still defined (K-12 only)');
   assert(C.tiers.primary !== undefined, 'primary tier still defined (K-12 only)');
   assert(C.tiers.juniorSecondary !== undefined, 'junior secondary tier still defined (K-12 only)');
   assert(C.tiers.seniorSecondary !== undefined, 'senior secondary tier still defined (K-12 only)');
-  assert(C.nationalExams.utme === undefined, 'no UTME exam configured (K-12 only)');
+  assert(C.nationalExams.utme !== undefined, 'UTME exam configured for K-12 SSS 3 students');
   assert(C.nationalExams.bece !== undefined, 'BECE exam still defined');
   assert(C.nationalExams.wassce !== undefined, 'WASSCE exam still defined');
 });
@@ -655,6 +657,11 @@ testGroup('National Exams Configuration', () => {
   assertEq(exams.bece.takenBy, 'JSS 3', 'BECE takenBy JSS 3');
   assertEq(exams.wassce.level, 'sss', 'WASSCE level sss');
   assertEq(exams.neco.level, 'sss', 'NECO level sss');
+  assertEq(exams.utme.level, 'sss', 'UTME level sss');
+
+  // UTME subjects
+  assert(exams.utme.subjects.includes('Use of English'), 'UTME includes English');
+  assertEq(exams.utme.subjects.length, 4, 'UTME has 4 subjects');
 });
 
 // ===== MULTI-TENANT =====

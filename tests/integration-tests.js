@@ -353,7 +353,8 @@ testGroup('National Exams', () => {
   assertEq(exams.bece.takenBy, 'JSS 3', 'BECE for JSS 3');
 
   assertEq(exams.wassce.name, 'WASSCE (West African Senior School Certificate)', 'WASSCE name');
-  assert(exams.utme === undefined, 'no UTME exam configured (K-12 only)');
+  assertEq(exams.utme.name, 'UTME (Unified Tertiary Matriculation Examination - JAMB)', 'UTME name');
+  assertEq(exams.utme.maxScore, 400, 'UTME max 400');
   assert(exams.alevel !== undefined, 'A-Level exam defined');
   assert(exams.igcse !== undefined, 'IGCSE exam defined');
   assert(exams.wassce.maxScore > 0, 'WASSCE maxScore > 0');
