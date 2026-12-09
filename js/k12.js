@@ -715,15 +715,57 @@ function renderUTMEMock() {
 function saveUTMEScores(studentId) {
   const inputs = document.querySelectorAll(`.ev-utme-input[data-sid="${studentId}"]`);
   const scores = {};
-  inputs.forEach(inp => scores[inp.dataset.subj] = parseInt(inp.value, 10) || 0);
+  let hasError = false;
+  let errorMsg = '';
+
+  // Validate each subject input: must be a number between 0 and 100
+  inputs.forEach(inp => {
+    const value = inp.value;
+    const num = parseInt(value, 10);
+
+    if (isNaN(num) || num < 0 || num > 100) {
+      hasError = true;
+      errorMsg = `Please enter a valid score between 0 and 100 for "${inp.dataset.subj}"`;
+      inp.classList.add('invalid');
+      inp.style.borderColor = '#ef4444';
+      inp.style.boxShadow = '0 0 0 2px rgba(239, 68, 68, 0.1)';
+    } else {
+      // Valid score — reset any previous invalid styling
+      inp.classList.remove('invalid');
+      inp.style.borderColor = '';
+      inp.style.boxShadow = '';
+      scores[inp.dataset.subj] = num;
+    }
+  });
+
+  // If any validation error, focus first invalid input and show feedback
+  if (hasError) {
+    // Find first invalid input and focus it
+    const firstInvalid = inputs.find(inp => {
+      const v = parseInt(inp.value, 10);
+      return isNaN(v) || v < 0 || v > 100;
+    });
+    if (firstInvalid) firstInvalid.focus();
+
+    toast(errorMsg, 'error');
+    return;
+  }
+
+  // Compute total from valid scores
   const total = Object.values(scores).reduce((a, b) => a + b, 0);
+
+  // Cap total at 400 (the UTME max) — forgiving approach
+  const finalTotal = total > 400 ? 400 : total;
+
   if (!data.examRegistrations) data.examRegistrations = [];
   let reg = data.examRegistrations.find(r => r.examType === 'utme' && r.studentId === studentId);
-  if (reg) { reg.subjectScores = scores; reg.score = total; }
-  else data.examRegistrations.push({ examType: 'utme', studentId, regNumber: '', subjectScores: scores, score: total });
+  if (reg) { reg.subjectScores = scores; reg.score = finalTotal; }
+  else data.examRegistrations.push({ examType: 'utme', studentId, regNumber: '', subjectScores: scores, score: finalTotal });
+
   saveData();
-  var _ut = document.getElementById(`utme-total-${studentId}`); if (_ut) _ut.textContent = total;
-  toast(`UTME scores saved for ${getStudent(studentId)?.name}`);
+  var _ut = document.getElementById(`utme-total-${studentId}`); if (_ut) _ut.textContent = finalTotal;
+
+  toast(`UTME scores saved for ${getStudent(studentId)?.name} — Total: ${finalTotal}/400`, 'success');
 }
 
 function saveAllUTMEScores() {
@@ -749,6 +791,21 @@ function startUTMEMock(studentId) {
   });
   body += '</div>';
   openModal(`<h3 style="font-size:18px;font-weight:700;color:var(--primary);"><i class="fas fa-laptop-code"></i> UTME Mock — ${s?.name || studentId}</h3>` + body + `<div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveUTMEScores('${studentId}')"><i class="fas fa-save"></i> Submit Scores</button></div>`);
+
+  // Initialize input validation event listeners — reset invalid styling when user types
+  const utmeInputs = document.querySelectorAll(`.ev-utme-input[data-sid="${studentId}"]`);
+  utmeInputs.forEach(inp => {
+    inp.addEventListener('input', function() {
+      if (this.classList.contains('invalid')) {
+        const num = parseInt(this.value, 10);
+        if (!isNaN(num) && num >= 0 && num <= 100) {
+          this.classList.remove('invalid');
+          this.style.borderColor = '';
+          this.style.boxShadow = '';
+        }
+      }
+    });
+  });
 }
 
 // ===== 8. STUDENT PORTAL INTEGRATION =====
