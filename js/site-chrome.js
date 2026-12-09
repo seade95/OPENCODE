@@ -116,6 +116,8 @@
       var themeBtn = e.target.closest('[data-chrome="theme"]');
       if (themeBtn) { e.preventDefault(); toggleDarkMode(); return; }
       if (e.target.closest('.nav-menu a') && window.innerWidth <= 1024) closeNav();
+      var menuBtn = e.target.closest('.nav-menu button[data-action]');
+      if (menuBtn && window.innerWidth <= 1024) closeNav();
     });
 
     document.addEventListener('keydown', function (e) {
