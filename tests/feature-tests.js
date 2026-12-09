@@ -294,8 +294,8 @@ testGroup('School Profile Module', () => {
   assertEq(profile.socialLinks.length, 2, 'social links count');
 
   // Test theme
-  profile.theme = { primaryColor: '#2563eb', accentColor: '#fbbf24' };
-  assertEq(profile.theme.primaryColor, '#2563eb', 'theme primary color');
+  profile.theme = { primaryColor: '#1a3a5c', accentColor: '#fbbf24' };
+  assertEq(profile.theme.primaryColor, '#1a3a5c', 'theme primary color');
 
   // Test grading scale
   profile.gradingScale = [
