@@ -19,7 +19,9 @@
 
 <nav class="navbar" id="navbar">
   <a class="nav-logo" href="../index.html"><img class="school-logo-img" src="../icons/icon.svg" alt="EduVerse"> <span>EduVerse</span></a>
-  <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
+    <i class="fas fa-bars"></i> <span class="nav-menu-label">Menu</span>
+  </button>
   <div class="nav-backdrop"></div>
   <div class="nav-menu" id="navMenu">
     <div class="nav-menu-header">
@@ -27,16 +29,22 @@
       <button class="nav-close" type="button" aria-label="Close menu">&times;</button>
     </div>
     <ul class="nav-links">
-      <li><a href="../index.html" class="nav-link">Home</a></li>
-      <li><a href="../index.html#features" class="nav-link">Features</a></li>
-      <li><a href="../pricing.html" class="nav-link">Pricing</a></li>
-      <li><a href="../directory.html" class="nav-link">Schools</a></li>
-      <li><a href="../demo.html" class="nav-link">Demo</a></li>
-      <li class="nav-divider" role="separator"></li>
-      <li><a href="../admin.html" class="nav-link">Admin</a></li>
-      <li><a href="../apply.html" class="nav-link nav-link-accent"><i class="fas fa-pen"></i> Apply as School</a></li>
-      <li><a href="../login.html" class="nav-btn nav-btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</a></li>
-      <li><a href="javascript:;" class="nav-link nav-link-icon" data-chrome="theme" title="Toggle Dark Mode" aria-label="Toggle dark mode"><i class="fas fa-moon" id="darkModeIcon"></i></a></li>
+      <li><a href="../index.html" class="nav-menu-link"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="../index.html#features" class="nav-menu-link"><i class="fas fa-cogs"></i> Features</a></li>
+      <li><a href="../pricing.html" class="nav-menu-link"><i class="fas fa-tag"></i> Pricing</a></li>
+      <li><a href="../directory.html" class="nav-menu-link"><i class="fas fa-school"></i> Schools</a></li>
+      <li><a href="../demo.html" class="nav-menu-link"><i class="fas fa-play"></i> Demo</a></li>
+      <li><hr class="nav-divider"></li>
+      <li><a href="../admin.html" class="nav-menu-link"><i class="fas fa-user-shield"></i> Admin</a></li>
+      <li><a href="../apply.html" class="nav-menu-link" style="color:var(--accent)"><i class="fas fa-pen"></i> Apply as School</a></li>
+      <li><a href="../login.html" class="nav-menu-link" style="background:var(--accent);color:var(--primary-dark)"><i class="fas fa-sign-in-alt"></i> Sign In</a></li>
+      <li><div class="nav-theme-row">
+        <i class="fas fa-palette"></i>
+        <button class="theme-btn" data-chrome="theme" title="Toggle Dark Mode">
+          <i class="fas fa-moon" id="darkModeIcon"></i> Theme
+        </button>
+      </div></li>
+      <li><div class="nav-footer"><img class="school-logo-img" src="../icons/icon.svg" alt="EduVerse"> EduVerse</div></li>
     </ul>
   </div>
 </nav>
