@@ -1159,11 +1159,11 @@ function launchDemo() {
     localStorage.setItem('eduverse_tenants', JSON.stringify(tenants));
   }
   localStorage.setItem('demoMode', 'true');
-  // Navigate to school portal with demo school slug so user lands on the exact demo profile
-  // with all the demo school carries (features, settings, etc.)
+  // Navigate directly to index with demo school slug and dashboard portal
+  // This bypasses school-portal.html redirection which would go to index.html?school=slug&portal=portal
   localStorage.setItem('activeTenant', demoId);
   localStorage.setItem('activeTenantKey', 'schoolData_' + demoId);
-  window.location.href = 'school-portal.html?school=' + encodeURIComponent('eduverse-demo');
+  window.location.href = 'index.html?school=' + encodeURIComponent('eduverse-demo') + '&portal=dashboard';
 }
 
 // Export live getters for current student/teacher
