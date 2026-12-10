@@ -1137,6 +1137,35 @@ function doSaLogin() {
   handleLogin();
 }
 
+// ===== DEMO MODE =====
+
+function launchDemo() {
+  var demoId = 'TNT_DEMO';
+  var tenants = [];
+  try { tenants = JSON.parse(localStorage.getItem('eduverse_tenants')) || []; } catch (e) {}
+  var existing = tenants.find(function (t) { return t.id === demoId; });
+  if (!existing) {
+    tenants.push({
+      id: demoId,
+      slug: 'eduverse-demo',
+      name: 'EduVerse',
+      email: 'demo@demo.com',
+      phone: '+2347069332955',
+      tier: 'full_k12',
+      plan: 'premium',
+      status: 'active',
+      createdAt: new Date().toISOString()
+    });
+    localStorage.setItem('eduverse_tenants', JSON.stringify(tenants));
+  }
+  localStorage.setItem('demoMode', 'true');
+  // Navigate to school portal with demo school slug so user lands on the exact demo profile
+  // with all the demo school carries (features, settings, etc.)
+  localStorage.setItem('activeTenant', demoId);
+  localStorage.setItem('activeTenantKey', 'schoolData_' + demoId);
+  window.location.href = 'school-portal.html?school=' + encodeURIComponent('eduverse-demo');
+}
+
 // Export live getters for current student/teacher
 Object.defineProperty(window, '__currentStudent', { get: function() { return currentStudent; }, configurable: true });
 Object.defineProperty(window, '__currentTeacher', { get: function() { return currentTeacher; }, configurable: true });

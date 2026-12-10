@@ -106,6 +106,15 @@
       if (localStorage.getItem(THEME_KEY) === 'dark') applyTheme('dark');
     } catch (e) {}
 
+    // Ensure modal overlay is hidden if user is already logged in
+    try {
+      var role = localStorage.getItem('eduverse_role');
+      var overlay = document.getElementById('modalOverlay');
+      if (overlay && role) {
+        overlay.classList.remove('active');
+      }
+    } catch (e) {}
+
     document.addEventListener('click', function (e) {
       var toggle = e.target.closest('.nav-toggle');
       if (toggle) { e.preventDefault(); toggleNav(); return; }
