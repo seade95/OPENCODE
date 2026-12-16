@@ -452,7 +452,7 @@ function isActiveDemoTenant() {
   } catch(e) { return false; }
 }
 
-function launchDemo() {
+function launchDemo(target) {
   var tenant = initDemoTenant();
   if (!tenant) { if (typeof toast === 'function') toast('Unable to open the demo school', 'error'); return; }
   try {
@@ -464,11 +464,17 @@ function launchDemo() {
     localStorage.setItem('demoMode', 'true');
     localStorage.setItem('activeTenant', tenant.id);
     localStorage.setItem('activeTenantKey', getTenantDataKey(tenant.id));
-    sessionStorage.setItem('eduverse_demo_autologin', '1');
+    if (target === 'admin') sessionStorage.setItem('eduverse_demo_autologin', '1');
+    else sessionStorage.removeItem('eduverse_demo_autologin');
   } catch(e) {}
   var slug = tenant.slug || DEMO_DEFAULT_SLUG;
-  // Open the original demo school's admin account directly (no duplicate demo tenant)
-  window.location.href = 'admin.html?school=' + encodeURIComponent(slug) + '&demo=1';
+  // Default: open the live demo school profile landing page.
+  // target='admin' opens the admin dashboard demo (auto-login) for explicit admin demo actions.
+  if (target === 'admin') {
+    window.location.href = 'admin.html?school=' + encodeURIComponent(slug) + '&demo=1';
+    return;
+  }
+  window.location.href = 'index.html?school=' + encodeURIComponent(slug);
 }
 
 // Single source of truth for prefilling demo credentials on every login form
