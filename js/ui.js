@@ -266,9 +266,15 @@ function showSchoolSelector() {
 
 function showAdminLogin() {
   if (currentAdmin) { showAdminPortal(); return; }
+  var page = document.getElementById('adminLoginPage');
+  if (!page) {
+    var schoolParam = '';
+    try { schoolParam = new URLSearchParams(window.location.search).get('school') || ''; } catch(e) {}
+    window.location.replace('login.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : ''));
+    return;
+  }
   document.querySelectorAll('.portal-page').forEach(function(p) { p.classList.remove('active'); });
-  const page = document.getElementById('adminLoginPage');
-  if (page) page.classList.add('active');
+  page.classList.add('active');
 }
 
 function showAdminSignup() {

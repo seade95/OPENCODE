@@ -488,6 +488,7 @@ function prefillDemoCredentials(scope) {
   }
   if (s === 'all' || s === 'admin') {
     fill('adminLoginEmail', DEMO_ADMIN_EMAIL); fill('adminLoginPass', DEMO_ADMIN_PASS); show('adminDemoHint');
+    fill('email', DEMO_ADMIN_EMAIL); fill('password', DEMO_ADMIN_PASS);
     ensureDemoAdmin();
   }
 }
