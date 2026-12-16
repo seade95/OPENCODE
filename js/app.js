@@ -213,6 +213,11 @@ document.addEventListener('DOMContentLoaded', function() {
         qRole = qPortal;
       }
       qRole = qRole || qPortal;
+      // Admin authentication lives on login.html only; never render a second login UI here.
+      if (qRole === 'admin' && !isAdminPage) {
+        window.location.replace('login.html' + (qSchool ? '?school=' + encodeURIComponent(qSchool) : ''));
+        return;
+      }
       if (qRole) {
         var portalFns = { teacher: 'showTeacherLogin', student: 'showStudentLogin', parent: 'showParentLogin', admission: 'showAdmissionPortal', admin: 'showAdminLogin' };
         var portalFn = portalFns[qRole];

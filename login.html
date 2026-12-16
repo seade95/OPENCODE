@@ -53,6 +53,8 @@
 
 <script src="js/auth.js"></script>
 <script src="js/firebase-config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/multitenant.js"></script>
 <script>
 var SESSION_KEY = 'eduverse_session';
 var SESSION_VERSION = 1;
@@ -70,33 +72,72 @@ function initLoginFirebase() {
 }
 initLoginFirebase();
 
-function getData() {
+function readStorageJSON(key) {
   try {
-    var schoolParam = new URLSearchParams(window.location.search).get('school');
-    if (schoolParam) {
-      var tenants = JSON.parse(localStorage.getItem('eduverse_tenants')) || [];
-      var tenant = tenants.find(function(t) { return t.slug === schoolParam; });
-      if (tenant) {
-        var key = 'schoolData_' + tenant.id;
-        var raw = localStorage.getItem(key);
-        if (raw) return JSON.parse(raw);
-      }
-    }
+    var raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e) { return null; }
+}
+
+function resolveTenantFromSearch(schoolParam) {
+  if (!schoolParam) return null;
+  try {
+    var tenants = JSON.parse(localStorage.getItem('eduverse_tenants') || '[]') || [];
+    return tenants.find(function(t) { return t.slug === schoolParam || t.id === schoolParam; }) || null;
+  } catch(e) { return null; }
+}
+
+function getDataCandidates() {
+  var schoolParam = new URLSearchParams(window.location.search).get('school');
+  var keys = [];
+  function add(key) { if (key && keys.indexOf(key) === -1) keys.push(key); }
+  var schoolTenant = resolveTenantFromSearch(schoolParam);
+  if (schoolTenant) { add('schoolData_' + schoolTenant.id); add('schoolData_' + schoolTenant.slug); }
+  try {
+    var active = localStorage.getItem('activeTenant');
+    if (active) add('schoolData_' + active);
   } catch(e) {}
-  return JSON.parse(localStorage.getItem('eduverse_data')) || {};
+  add('schoolData');
+  add('eduverse_data');
+  try {
+    var tenants = JSON.parse(localStorage.getItem('eduverse_tenants') || '[]') || [];
+    tenants.forEach(function(t) { if (t && t.id) add('schoolData_' + t.id); });
+  } catch(e) {}
+  var out = [];
+  keys.forEach(function(key) {
+    var d = readStorageJSON(key);
+    if (!d || typeof d !== 'object') return;
+    var tenantId = null;
+    if (key.indexOf('schoolData_') === 0) {
+      var keyId = key.slice('schoolData_'.length);
+      var tenant = resolveTenantFromSearch(keyId);
+      tenantId = tenant ? tenant.id : keyId;
+    }
+    out.push({ key: key, data: d, tenantId: tenantId });
+  });
+  return out;
+}
+
+function getData() {
+  var candidates = getDataCandidates();
+  return candidates.length ? candidates[0].data : {};
 }
 
 function findUser(role, idOrEmail, password) {
-  var data = getData();
-  var users = [];
-  if (role === 'student') users = data.students || [];
-  else if (role === 'teacher') users = data.teachers || [];
-  else if (role === 'admin') users = data.admins || [];
   var idField = role === 'parent' ? 'email' : 'id';
-  for (var i = 0; i < users.length; i++) {
-    var u = users[i];
-    if ((u[idField] === idOrEmail || u.username === idOrEmail || u.email === idOrEmail) && u.password === password) {
-      return u;
+  var candidates = getDataCandidates();
+  for (var c = 0; c < candidates.length; c++) {
+    var data = candidates[c].data;
+    var users = [];
+    if (role === 'student') users = data.students || [];
+    else if (role === 'teacher') users = data.teachers || [];
+    else if (role === 'admin') users = data.admins || [];
+    else if (role === 'parent') users = data.parents || [];
+    for (var i = 0; i < users.length; i++) {
+      var u = users[i];
+      if ((u[idField] === idOrEmail || u.username === idOrEmail || u.email === idOrEmail) && u.password === password) {
+        return { user: u, tenantId: candidates[c].tenantId || null, dataKey: candidates[c].key };
+      }
     }
   }
   return null;
@@ -139,13 +180,14 @@ function doLogin(e) {
       return null;
     }).then(function(profile) {
       var schoolParam = new URLSearchParams(window.location.search).get('school');
-      var user = { id: idVal, name: (profile ? profile.name : idVal), email: idVal, username: idVal, password: pwVal };
-      setLSession(roleId, user, schoolParam || null);
-      if (schoolParam) {
-        window.location.href = 'index.html?school=' + encodeURIComponent(schoolParam) + '&portal=' + roleId;
-      } else {
-        window.location.href = 'index.html?login=' + roleId;
+      var tenant = resolveTenantFromSearch(schoolParam);
+      if (tenant) {
+        localStorage.setItem('activeTenant', tenant.id);
+        localStorage.setItem('activeTenantKey', 'schoolData_' + tenant.id);
       }
+      var user = { id: idVal, name: (profile ? profile.name : idVal), email: idVal, username: idVal, password: pwVal };
+      setLSession(roleId, user, tenant ? tenant.id : null);
+      window.location.href = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : '');
     }).catch(function(authErr) {
       doLocalLogin(roleId, idVal, pwVal);
     });
@@ -156,14 +198,29 @@ function doLogin(e) {
 
 function doLocalLogin(roleId, idVal, pwVal) {
   setTimeout(function() {
-    var user = findUser(roleId, idVal, pwVal);
-    if (user) {
+    var match = findUser(roleId, idVal, pwVal);
+    // Fresh browsers have no seeded demo data yet: initialize the shared demo
+    // tenant so the documented demo admin credentials work from the sign-in page.
+    if (!match && roleId === 'admin' && idVal === DEMO_ADMIN_EMAIL && pwVal === DEMO_ADMIN_PASS && typeof initDemoTenant === 'function') {
+      try {
+        var demo = initDemoTenant();
+        if (demo) match = findUser(roleId, idVal, pwVal);
+      } catch(e) {}
+    }
+    if (match) {
+      var user = match.user;
       var schoolParam = new URLSearchParams(window.location.search).get('school');
-      setLSession(roleId, user, schoolParam || null);
+      var tenant = resolveTenantFromSearch(schoolParam);
+      var tenantId = tenant ? tenant.id : match.tenantId;
+      if (tenant) {
+        localStorage.setItem('activeTenant', tenant.id);
+        localStorage.setItem('activeTenantKey', 'schoolData_' + tenant.id);
+      }
+      setLSession(roleId, user, tenantId);
       // Asynchronously ensure Firebase Auth user exists
       if (typeof window.ensureFirebaseUser === 'function') {
         try {
-          window.ensureFirebaseUser(user.email || idVal, pwVal, user.name || idVal, roleId, schoolParam || null, user.id).catch(function(_e) {
+          window.ensureFirebaseUser(user.email || idVal, pwVal, user.name || idVal, roleId, tenantId, user.id).catch(function(_e) {
             console.warn('Firebase auth provisioning skipped:', _e.code || _e.message);
           });
         } catch(_e) {}
@@ -175,20 +232,31 @@ function doLocalLogin(roleId, idVal, pwVal) {
         return;
       }
       var target;
-      if (schoolParam) {
-        target = 'index.html?school=' + encodeURIComponent(schoolParam) + '&portal=' + roleId;
-      } else if (roleId === 'admin') {
+      if (roleId === 'admin') {
         try {
           var _schools = JSON.parse(localStorage.getItem('eduverse_schools')) || [];
           var _match = _schools.find(function(s) { return s.adminEmail === (user.email || ''); });
           if (_match) {
-            var _s = { version: 1, type: 'admin', user: { email: user.email, name: user.name }, timestamp: Date.now(), loginTime: Date.now(), schoolId: _match.id };
+            var _s = {
+              version: 1,
+              type: 'admin',
+              role: 'admin',
+              user: { id: user.id, name: user.name, email: user.email, username: user.username || '' },
+              email: user.email,
+              loginTime: Date.now(),
+              timestamp: Date.now(),
+              initialLogin: Date.now(),
+              schoolId: _match.id,
+              tenantId: tenantId || null
+            };
             localStorage.setItem('eduverse_session', JSON.stringify(_s));
             target = 'school-dashboard.html';
           } else {
-            target = 'index.html?login=' + roleId;
+            target = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : '');
           }
-        } catch(e) { target = 'index.html?login=' + roleId; }
+        } catch(e) { target = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : ''); }
+      } else if (schoolParam) {
+        target = 'index.html?school=' + encodeURIComponent(schoolParam) + '&portal=' + roleId;
       } else {
         target = 'index.html?login=' + roleId;
       }
@@ -236,7 +304,9 @@ function doForcePasswordChange(adminId, idVal, oldPass) {
   } else {
     localStorage.setItem('eduverse_data', JSON.stringify(data));
   }
-  setLSession('admin', admin);
+  var forceSchoolParam = new URLSearchParams(window.location.search).get('school');
+  var forceTenant = resolveTenantFromSearch(forceSchoolParam);
+  setLSession('admin', admin, forceTenant ? forceTenant.id : null);
   // Update Firebase Auth password if possible
   if (typeof window.firebaseSignIn !== 'undefined') {
     try {
@@ -252,11 +322,7 @@ function doForcePasswordChange(adminId, idVal, oldPass) {
       });
     } catch(e) {}
   }
-  if (schoolParam) {
-    window.location.href = 'index.html?school=' + encodeURIComponent(schoolParam) + '&portal=admin';
-  } else {
-    window.location.href = 'index.html?login=admin';
-  }
+  window.location.href = 'admin.html' + (forceSchoolParam ? '?school=' + encodeURIComponent(forceSchoolParam) : '');
 }
 
 function showError(msg) {
@@ -278,6 +344,8 @@ function showError(msg) {
     var target;
     if (existing.schoolId) {
       target = 'school-dashboard.html';
+    } else if (existing.type === 'admin') {
+      target = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : '');
     } else if (schoolParam) {
       target = 'index.html?school=' + encodeURIComponent(schoolParam) + '&portal=' + existing.type;
     } else {
@@ -402,42 +470,7 @@ function showError(msg) {
 </footer>
 
 <script>
-document.getElementById('loginForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  var email = document.getElementById('email').value;
-  var password = document.getElementById('password').value;
-
-  // Check if this is a school admin from an approved application
-  var isSchoolAdmin = false;
-  var schoolId = null;
-  try {
-    var schools = JSON.parse(localStorage.getItem('eduverse_schools')) || [];
-    var match = schools.find(function(s) { return s.adminEmail === email; });
-    if (match) { isSchoolAdmin = true; schoolId = match.id; }
-  } catch(e) {}
-
-  // Save session in format compatible with getSession() (ui.js), syncSession(), school-dashboard, and EduVerseAuth
-  localStorage.setItem('eduverse_session', JSON.stringify({
-    version: 1,
-    type: 'admin',
-    role: 'admin',
-    email: email,
-    user: { email: email },
-    loginTime: Date.now(),
-    schoolId: schoolId
-  }));
-
-  // Asynchronously ensure Firebase Auth user exists (fire-and-forget)
-  if (typeof window.ensureFirebaseUser === 'function') {
-    window.ensureFirebaseUser(email, password, email, 'admin', null, null).catch(function(_err) {
-      console.warn('Firebase auth provisioning skipped (non-blocking):', _err.code || _err.message);
-    });
-  }
-
-  // Redirect — school admins go to school-dashboard, others go to admin
-  window.location.href = isSchoolAdmin ? 'school-dashboard.html' : 'admin.html';
-});
+document.getElementById('loginForm').addEventListener('submit', doLogin);
 </script>
 <script src="js/events.js"></script>
 <script src="js/site-chrome.js"></script>
