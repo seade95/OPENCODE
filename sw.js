@@ -1,4 +1,4 @@
-﻿const CACHE = 'eduverse-v14';
+﻿const CACHE = 'eduverse-v15';
 const OFFLINE_URL = '/offline.html';
 
 const SHELL = [
@@ -85,14 +85,20 @@ self.addEventListener('fetch', e => {
   // Skip non-GET
   if (request.method !== 'GET') return;
 
-  // Media / streaming â€” network-first
+  // Media / streaming - network-first
   if (url.pathname.match(/\.(mp3|mp4|ogg|wav)$/) || url.hostname.includes('youtube')) {
     e.respondWith(networkFirst(request));
     return;
   }
 
-  // All navigation and static assets â€” cache-first with background refresh
-  // This gives instant loads after the first visit
+  // Navigations and code assets: network-first so deploys are picked up immediately,
+  // with cache fallback for offline use.
+  if (request.mode === 'navigate' || url.pathname.match(/\.(html|js|css|json|webmanifest)$/)) {
+    e.respondWith(networkFirst(request));
+    return;
+  }
+
+  // Images/fonts/other static assets - cache-first with background refresh
   e.respondWith(cacheFirstWithRefresh(request));
 });
 
