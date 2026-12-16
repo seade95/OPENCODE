@@ -1,4 +1,4 @@
-﻿const CACHE = 'eduverse-v15';
+﻿const CACHE = 'eduverse-v16';
 const OFFLINE_URL = '/offline.html';
 
 const SHELL = [

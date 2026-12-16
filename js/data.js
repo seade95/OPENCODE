@@ -13,7 +13,7 @@ var _dataHookAPI = {
 window.dataHooks = _dataHookAPI;
 
 // ===== APP VERSION (bump to force cache refresh) =====
-var APP_VERSION = '2026.12.16.4';
+var APP_VERSION = '2026.12.16.5';
 (function() {
   var key = 'app_cache_version';
   try {
