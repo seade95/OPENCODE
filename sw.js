@@ -1,4 +1,4 @@
-const CACHE = 'eduverse-v13';
+﻿const CACHE = 'eduverse-v14';
 const OFFLINE_URL = '/offline.html';
 
 const SHELL = [
@@ -85,13 +85,13 @@ self.addEventListener('fetch', e => {
   // Skip non-GET
   if (request.method !== 'GET') return;
 
-  // Media / streaming — network-first
+  // Media / streaming â€” network-first
   if (url.pathname.match(/\.(mp3|mp4|ogg|wav)$/) || url.hostname.includes('youtube')) {
     e.respondWith(networkFirst(request));
     return;
   }
 
-  // All navigation and static assets — cache-first with background refresh
+  // All navigation and static assets â€” cache-first with background refresh
   // This gives instant loads after the first visit
   e.respondWith(cacheFirstWithRefresh(request));
 });
@@ -114,7 +114,7 @@ async function cacheFirstWithRefresh(request) {
     return cached;
   }
 
-  // Nothing cached — wait for network (or offline fallback)
+  // Nothing cached â€” wait for network (or offline fallback)
   return fetchPromise;
 }
 
