@@ -367,17 +367,55 @@ function ensureDemoAdmin(dataObj) {
   return admin;
 }
 
+function ensureDemoSchoolProfile(schoolData, tenant) {
+  if (!schoolData) return false;
+  var changed = false;
+  var demoName = (tenant && tenant.name) || schoolData.schoolName || 'EduVerse Demo School';
+  var demoMotto = (tenant && tenant.motto) || schoolData.schoolMotto || 'Excellence in Education - Try It Free!';
+  if (!schoolData.schoolName) { schoolData.schoolName = demoName; changed = true; }
+  if (!schoolData.schoolMotto) { schoolData.schoolMotto = demoMotto; changed = true; }
+  if (!schoolData.schoolProfile || typeof schoolData.schoolProfile !== 'object') {
+    schoolData.schoolProfile = (typeof getDefaultData === 'function' ? (getDefaultData().schoolProfile || {}) : {});
+    changed = true;
+  }
+  var p = schoolData.schoolProfile;
+  function setIfMissing(key, value) {
+    if (p[key] === undefined || p[key] === null || String(p[key]).trim() === '') { p[key] = value; changed = true; }
+  }
+  var genericHero = !p.heroTitle || p.heroTitle === 'EduVerse - Excellence in Education' || p.heroTitle === 'Shape Your Future With Us';
+  var genericSub = !p.heroSubtitle || /Empowering the next generation of leaders with world-class education/i.test(String(p.heroSubtitle || ''));
+  if (genericHero) { p.heroTitle = demoName; changed = true; }
+  if (genericSub) { p.heroSubtitle = 'Welcome to ' + demoName + '. Explore our programs, admissions, facilities, and school life on this live demo profile.'; changed = true; }
+  setIfMissing('schoolName', demoName);
+  setIfMissing('schoolMotto', demoMotto);
+  setIfMissing('aboutText', demoName + ' is a demo school profile showcasing EduVerse. Browse academics, admissions, news, and campus life.');
+  setIfMissing('contactEmail', (tenant && tenant.email) || 'demo@demo.com');
+  setIfMissing('contactPhone', (tenant && tenant.phone) || '+2347069332955');
+  setIfMissing('contactAddress', (tenant && tenant.address) || '42 Education Avenue, Lagos, Nigeria');
+  if (!Array.isArray(p.heroImages) || !p.heroImages.length) { p.heroImages = ['images/hero/slide1.jpg', 'images/hero/slide2.jpg', 'images/hero/slide3.jpg']; changed = true; }
+  if (!Array.isArray(p.stats) || !p.stats.length) {
+    p.stats = [
+      { icon: 'fas fa-user-graduate', value: '500+', label: 'Students' },
+      { icon: 'fas fa-chalkboard-teacher', value: '40+', label: 'Teachers' },
+      { icon: 'fas fa-book', value: '20+', label: 'Programs' },
+      { icon: 'fas fa-award', value: '100%', label: 'Dedication' }
+    ];
+    changed = true;
+  }
+  return changed;
+}
+
 function initDemoTenant() {
   var tenants = getTenants();
   var tenant = findDemoTenant(tenants);
   if (!tenant) {
     tenant = createTenant({
       id: DEMO_TENANT_ID,
-      name: 'EduVerse',
+      name: 'EduVerse Demo School',
       slug: DEMO_DEFAULT_SLUG,
       email: 'demo@demo.com',
       phone: '+2347069332955',
-      motto: 'Excellence in Education — Try It Free!',
+      motto: 'Excellence in Education - Try It Free!',
       address: '42 Education Avenue, Lagos, Nigeria',
       tier: 'full_k12',
       plan: 'premium',
@@ -390,6 +428,7 @@ function initDemoTenant() {
     var changed = false;
     if (!tenant.slug) { tenant.slug = DEMO_DEFAULT_SLUG; changed = true; }
     if (!tenant.status) { tenant.status = 'active'; changed = true; }
+    if (!tenant.name || tenant.name === 'EduVerse') { tenant.name = 'EduVerse Demo School'; changed = true; }
     if (changed) saveTenants(tenants);
   }
 
@@ -400,20 +439,24 @@ function initDemoTenant() {
     schoolData = getDefaultData();
     schoolData.schoolTier = tenant.tier || 'full_k12';
     schoolData.currentTerm = 'Term 1 ' + new Date().getFullYear();
-    schoolData.schoolName = tenant.name;
-    schoolData.schoolMotto = tenant.motto || '';
+    schoolData.schoolName = tenant.name || 'EduVerse Demo School';
+    schoolData.schoolMotto = tenant.motto || 'Excellence in Education - Try It Free!';
     if (schoolData.schoolProfile) {
-      schoolData.schoolProfile.schoolName = tenant.name;
-      schoolData.schoolProfile.schoolMotto = tenant.motto || '';
+      schoolData.schoolProfile.schoolName = schoolData.schoolName;
+      schoolData.schoolProfile.schoolMotto = schoolData.schoolMotto;
     }
     schoolData.admins = [createDemoAdmin(tenant.adminName)];
+    ensureDemoSchoolProfile(schoolData, tenant);
     localStorage.setItem(key, JSON.stringify(schoolData));
   } else {
-    if (!Array.isArray(schoolData.admins)) schoolData.admins = [];
+    var dataChanged = false;
+    if (!Array.isArray(schoolData.admins)) { schoolData.admins = []; dataChanged = true; }
     if (!schoolData.admins.find(function(a) { return a.email === DEMO_ADMIN_EMAIL; })) {
       schoolData.admins.push(createDemoAdmin(tenant.adminName));
-      localStorage.setItem(key, JSON.stringify(schoolData));
+      dataChanged = true;
     }
+    if (ensureDemoSchoolProfile(schoolData, tenant)) dataChanged = true;
+    if (dataChanged) localStorage.setItem(key, JSON.stringify(schoolData));
   }
 
   // Seed EduVerse global social data with demo user
