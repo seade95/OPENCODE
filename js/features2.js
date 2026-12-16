@@ -387,6 +387,7 @@ function saveTerm() {
 }
 
 function _checkAutoTermTransition() {
+  try { if (localStorage.getItem('demoMode') === 'true') return; } catch(e) {}
   if (typeof data === 'undefined' || !data.academicTerms) return;
   var activeTerm = data.academicTerms.find(function(t) { return t.isActive; });
   if (!activeTerm) return;

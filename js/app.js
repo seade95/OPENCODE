@@ -173,57 +173,50 @@ document.addEventListener('DOMContentLoaded', function() {
     if (mainEl) mainEl.style.marginTop = '100px';
   }
 
-  // Auto-fill demo credentials on login forms and navigate to student portal when demo mode is active
+  // Auto-fill demo credentials on all login forms when demo mode is active
   try {
-    if (localStorage.getItem('demoMode') === 'true') {
-      var stuId = document.getElementById('loginId');
-      var stuName = document.getElementById('loginName');
-      if (stuId) stuId.value = 'STU001';
-      if (stuName) stuName.value = 'stu001';
-      var stuHint = document.getElementById('stuDemoHint');
-      if (stuHint) stuHint.style.display = 'block';
-
-      var tchId = document.getElementById('teacherLoginId');
-      var tchPass = document.getElementById('teacherLoginPass');
-      if (tchId) tchId.value = 'TCH001';
-      if (tchPass) tchPass.value = 'teacher123';
-      var tchHint = document.getElementById('tchDemoHint');
-      if (tchHint) tchHint.style.display = 'block';
-
-      var parEmail = document.getElementById('parentLoginEmail');
-      var parPass = document.getElementById('parentLoginPass');
-      if (parEmail) parEmail.value = 'robert@example.com';
-      if (parPass) parPass.value = 'parent123';
-      var parHint = document.getElementById('parentDemoHint');
-      if (parHint) parHint.style.display = 'block';
-
-      // Fields are pre-filled — user clicks a portal card to enter
-    }
+    if (typeof prefillDemoCredentials === 'function') prefillDemoCredentials();
   } catch(e) {}
 
-  // Auto-route /login?role=X, /?login=role, and /?school=slug&portal=type on page load
+  // Route school/portal links (e.g. ?school=slug&portal=teacher or dashboard)
   try {
     if (localStorage.getItem('_eduverse_go_home') !== '1' && !(typeof getSession === 'function' && getSession())) {
-      var params = new URLSearchParams(window.location.search);
-      var school = params.get('school');
-      var portal = params.get('portal');
-      var role = params.get('role') || params.get('login');
-      if (school && portal) {
-        if (typeof getTenants === 'function') {
-          var tenants = getTenants();
-          var tenant = tenants.find(function(t) { return t.slug === school; });
-          if (tenant) {
-            localStorage.setItem('activeTenant', tenant.id);
-            localStorage.setItem('activeTenantKey', 'schoolData_' + tenant.id);
+      var qp = new URLSearchParams(window.location.search);
+      var qSchool = qp.get('school');
+      var qPortal = qp.get('portal');
+      var qRole = qp.get('role') || qp.get('login');
+      var isAdminPage = !!document.getElementById('adminPage');
+      if (qSchool && (qPortal === 'dashboard' || qPortal === 'admin') && !isAdminPage) {
+        var targetSlug = qSchool;
+        try {
+          var tList = typeof getTenants === 'function' ? getTenants() : [];
+          var tMatch = tList.find(function(t) { return t.slug === qSchool || t.id === qSchool; });
+          if (tMatch) {
+            localStorage.setItem('activeTenant', tMatch.id);
+            localStorage.setItem('activeTenantKey', getTenantDataKey(tMatch.id));
+            targetSlug = tMatch.slug || tMatch.id;
           }
-        }
-        role = portal;
+        } catch(e) {}
+        var demoSuffix = localStorage.getItem('demoMode') === 'true' ? '&demo=1' : '';
+        window.location.replace('admin.html?school=' + encodeURIComponent(targetSlug) + demoSuffix);
+        return;
       }
-      if (role) {
-        if (role === 'teacher' && typeof showTeacherLogin === 'function') showTeacherLogin();
-        else if (role === 'parent' && typeof showParentLogin === 'function') showParentLogin();
-        else if (role === 'admin' && typeof showAdminLogin === 'function') showAdminLogin();
-        else if (role === 'admission' && typeof showAdmissionPortal === 'function') showAdmissionPortal();
+      if (qSchool && qPortal) {
+        try {
+          var tList2 = typeof getTenants === 'function' ? getTenants() : [];
+          var tMatch2 = tList2.find(function(t) { return t.slug === qSchool || t.id === qSchool; });
+          if (tMatch2) {
+            localStorage.setItem('activeTenant', tMatch2.id);
+            localStorage.setItem('activeTenantKey', getTenantDataKey(tMatch2.id));
+          }
+        } catch(e) {}
+        qRole = qPortal;
+      }
+      qRole = qRole || qPortal;
+      if (qRole) {
+        var portalFns = { teacher: 'showTeacherLogin', student: 'showStudentLogin', parent: 'showParentLogin', admission: 'showAdmissionPortal', admin: 'showAdminLogin' };
+        var portalFn = portalFns[qRole];
+        if (portalFn && typeof window[portalFn] === 'function') window[portalFn]();
         else if (typeof showStudentLogin === 'function') showStudentLogin();
       }
     }
