@@ -929,12 +929,14 @@ if (navigator.serviceWorker) {
 <!-- Set tenant context from URL immediately, BEFORE firestore-adapter.js loads -->
 <script>
 try {
-  var _sp = new URLSearchParams(window.location.search).get('school');
+  var _params = new URLSearchParams(window.location.search);
+  var _sp = _params.get('school') || _params.get('tenant');
   if (_sp) {
     var _tenants = JSON.parse(localStorage.getItem('eduverse_tenants') || '[]');
-    var _t = _tenants.find(function(x) { return x.slug === _sp; });
-    if (_t) { localStorage.setItem('activeTenant', _t.id); localStorage.setItem('activeTenantKey', 'schoolData_' + _t.id); }
-    else { localStorage.setItem('activeTenant', _sp); localStorage.setItem('activeTenantKey', 'schoolData_' + _sp); }
+    var _t = _tenants.find(function(x) { return x.slug === _sp || x.id === _sp; });
+    var _id = _t ? _t.id : _sp;
+    localStorage.setItem('activeTenant', _id);
+    localStorage.setItem('activeTenantKey', 'schoolData_' + _id);
   }
 } catch(e) {}
 </script>
@@ -958,11 +960,13 @@ showAdminPortal = function() {
 };
 // Override adminLogout
 adminLogout = function() {
+  if (typeof clearSession === 'function') clearSession('admin');
+  else { try { localStorage.removeItem('eduverse_session'); } catch(e) {} }
   currentAdmin = null;
-  try { localStorage.removeItem('eduverse_session'); } catch(e) {}
   document.querySelectorAll('.portal-page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.admin-login-wrapper').forEach(el => el.style.display = '');
   document.getElementById('adminLoginPage').classList.add('active');
+  try { if (typeof prefillDemoCredentials === 'function') prefillDemoCredentials('admin'); } catch(e) {}
 };
 // Override adminSignup to hide login wrapper
 adminSignup = function() {
@@ -1049,7 +1053,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var schoolParam = new URLSearchParams(window.location.search).get('school');
     if (schoolParam && typeof getTenants === 'function') {
       var tenants = getTenants();
-      var schoolTenant = tenants.find(function(t) { return t.slug === schoolParam; });
+      var schoolTenant = tenants.find(function(t) { return t.slug === schoolParam || t.id === schoolParam; });
       if (schoolTenant) {
         localStorage.setItem('activeTenant', schoolTenant.id);
         localStorage.setItem('activeTenantKey', 'schoolData_' + schoolTenant.id);
@@ -1079,22 +1083,39 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   } catch(e) {}
 
-  // Auto-fill demo credentials if demo mode is active
+  // Pre-fill demo credentials and open the original demo admin account when launched via Try Demo
   try {
-    if (localStorage.getItem('demoMode') === 'true') {
-      var demoEmail = document.getElementById('adminLoginEmail');
-      var demoPass = document.getElementById('adminLoginPass');
-      var demoHint = document.getElementById('adminDemoHint');
-      if (demoEmail) demoEmail.value = 'admin@demo.com';
-      if (demoPass) demoPass.value = 'demo123';
-      if (demoHint) demoHint.style.display = 'block';
-      // Ensure demo admin exists in data
-      if (typeof data !== 'undefined' && data) {
-        if (!data.admins) data.admins = [];
-        if (!data.admins.find(function(a) { return a.email === 'admin@demo.com'; })) {
-          data.admins.push({ id: 'ADM_DEMO', name: 'Admin Demo', email: 'admin@demo.com', password: 'demo123', role: 'super_admin' });
-          saveData();
-        }
+    if (localStorage.getItem('demoMode') === 'true' && typeof prefillDemoCredentials === 'function') {
+      prefillDemoCredentials('admin');
+    }
+    var demoParams = new URLSearchParams(window.location.search);
+    var autoDemo = demoParams.get('demo') === '1';
+    try {
+      if (sessionStorage.getItem('eduverse_demo_autologin') === '1') {
+        autoDemo = true;
+        sessionStorage.removeItem('eduverse_demo_autologin');
+      }
+    } catch(e) {}
+    if (autoDemo && typeof isActiveDemoTenant === 'function' && isActiveDemoTenant()) {
+      var demoAdmin = typeof ensureDemoAdmin === 'function' ? ensureDemoAdmin() : null;
+      if (demoAdmin) {
+        currentAdmin = demoAdmin;
+        if (typeof setSession === 'function') setSession('admin', demoAdmin);
+        if (typeof resetSessionActivity === 'function') resetSessionActivity();
+        try { sessionStorage.removeItem('eduverse_last_admin_panel'); } catch(e) {}
+        document.querySelectorAll('.admin-login-wrapper').forEach(function(el) { el.style.display = 'none'; });
+        document.querySelectorAll('.portal-page').forEach(function(p) { p.classList.remove('active'); });
+        var adminEl = document.getElementById('adminPage');
+        if (adminEl) adminEl.classList.add('active');
+        if (typeof switchAdminPanel === 'function') switchAdminPanel('dashboard');
+        if (typeof renderAll === 'function') renderAll();
+        if (typeof updateNotifBadge === 'function') updateNotifBadge();
+        // One-time flag: strip ?demo=1 so a later reload shows the normal login page
+        try {
+          demoParams.delete('demo');
+          var qs = demoParams.toString();
+          window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : ''));
+        } catch(e) {}
       }
     }
   } catch(e) {}

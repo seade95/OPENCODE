@@ -175,7 +175,7 @@ function switchTenant(tenantId) {
 function createTenant(schoolData) {
   var slug = schoolData.slug || generateSlug(schoolData.name);
   const tenant = {
-    id: genTenantId(),
+    id: schoolData.id || genTenantId(),
     slug: slug,
     name: schoolData.name,
     email: schoolData.email,
@@ -335,32 +335,85 @@ function applyForSchool() {
 
 // ===== DEMO TENANT =====
 const DEMO_TENANT_ID = 'TNT_DEMO';
+const DEMO_DEFAULT_SLUG = 'eduverse-demo';
+const DEMO_ADMIN_EMAIL = 'admin@demo.com';
+const DEMO_ADMIN_PASS = 'demo123';
+
+function findDemoTenant(tenants) {
+  var list = tenants || getTenants();
+  return list.find(function(t) { return t.id === DEMO_TENANT_ID; })
+    || list.find(function(t) { return t.slug === DEMO_DEFAULT_SLUG; })
+    || list.find(function(t) { return t.slug === 'demo-international'; })
+    || null;
+}
+
+function createDemoAdmin(name) {
+  return { id: 'ADM_DEMO', name: name || 'Admin Demo', email: DEMO_ADMIN_EMAIL, password: DEMO_ADMIN_PASS, role: 'super_admin' };
+}
+
+function ensureDemoAdmin(dataObj) {
+  var d = dataObj || (typeof data !== 'undefined' ? data : null);
+  if (!d) return null;
+  if (!Array.isArray(d.admins)) d.admins = [];
+  var admin = d.admins.find(function(a) { return a.email === DEMO_ADMIN_EMAIL; });
+  if (!admin) {
+    admin = createDemoAdmin();
+    d.admins.push(admin);
+    if (typeof saveData === 'function') { try { saveData(); } catch(e) {} }
+  } else if (admin.password !== DEMO_ADMIN_PASS) {
+    admin.password = DEMO_ADMIN_PASS;
+    if (typeof saveData === 'function') { try { saveData(); } catch(e) {} }
+  }
+  return admin;
+}
 
 function initDemoTenant() {
   var tenants = getTenants();
-  var existing = tenants.find(function(t) { return t.id === DEMO_TENANT_ID; });
-  if (existing) return existing;
+  var tenant = findDemoTenant(tenants);
+  if (!tenant) {
+    tenant = createTenant({
+      id: DEMO_TENANT_ID,
+      name: 'EduVerse',
+      slug: DEMO_DEFAULT_SLUG,
+      email: 'demo@demo.com',
+      phone: '+2347069332955',
+      motto: 'Excellence in Education — Try It Free!',
+      address: '42 Education Avenue, Lagos, Nigeria',
+      tier: 'full_k12',
+      plan: 'premium',
+      adminName: 'Admin Demo',
+      adminEmail: DEMO_ADMIN_EMAIL,
+      adminPass: DEMO_ADMIN_PASS,
+    });
+    tenants = getTenants();
+  } else {
+    var changed = false;
+    if (!tenant.slug) { tenant.slug = DEMO_DEFAULT_SLUG; changed = true; }
+    if (!tenant.status) { tenant.status = 'active'; changed = true; }
+    if (changed) saveTenants(tenants);
+  }
 
-  var tenant = createTenant({
-    name: 'EduVerse',
-    slug: 'eduverse-demo',
-    email: 'demo@demo.com',
-    phone: '+2347069332955',
-    motto: 'Excellence in Education — Try It Free!',
-    address: '42 Education Avenue, Lagos, Nigeria',
-    tier: 'full_k12',
-    plan: 'premium',
-    adminName: 'Admin Demo',
-    adminEmail: 'admin@demo.com',
-    adminPass: 'demo123',
-  });
-
+  // Ensure the demo school has its own data record (repairs legacy bare tenants)
+  var key = getTenantDataKey(tenant.id);
   var schoolData = getTenantSchoolData(tenant.id);
-  if (schoolData) {
-    schoolData.schoolProfile.schoolName = 'EduVerse';
-    schoolData.schoolName = 'EduVerse';
-    schoolData.schoolMotto = 'Excellence in Education — Try It Free!';
-    localStorage.setItem(getTenantDataKey(tenant.id), JSON.stringify(schoolData));
+  if (!schoolData) {
+    schoolData = getDefaultData();
+    schoolData.schoolTier = tenant.tier || 'full_k12';
+    schoolData.currentTerm = 'Term 1 ' + new Date().getFullYear();
+    schoolData.schoolName = tenant.name;
+    schoolData.schoolMotto = tenant.motto || '';
+    if (schoolData.schoolProfile) {
+      schoolData.schoolProfile.schoolName = tenant.name;
+      schoolData.schoolProfile.schoolMotto = tenant.motto || '';
+    }
+    schoolData.admins = [createDemoAdmin(tenant.adminName)];
+    localStorage.setItem(key, JSON.stringify(schoolData));
+  } else {
+    if (!Array.isArray(schoolData.admins)) schoolData.admins = [];
+    if (!schoolData.admins.find(function(a) { return a.email === DEMO_ADMIN_EMAIL; })) {
+      schoolData.admins.push(createDemoAdmin(tenant.adminName));
+      localStorage.setItem(key, JSON.stringify(schoolData));
+    }
   }
 
   // Seed EduVerse global social data with demo user
@@ -374,12 +427,12 @@ function initDemoTenant() {
         createdAt: new Date().toISOString()
       });
       social.memberships.push({
-        id: 'MEM_DEMO', userId: 'USR_DEMO', schoolId: DEMO_TENANT_ID,
+        id: 'MEM_DEMO', userId: 'USR_DEMO', schoolId: tenant.id,
         role: 'admin', refId: ''
       });
       social.feed.unshift({
-        id: 'FED_DEMO', schoolId: DEMO_TENANT_ID, type: 'school_created',
-        message: 'EduVerse was created — explore all features!',
+        id: 'FED_DEMO', schoolId: tenant.id, type: 'school_created',
+        message: tenant.name + ' was created — explore all features!',
         userId: 'USR_DEMO', userName: 'Demo User',
         createdAt: new Date().toISOString()
       });
@@ -390,16 +443,63 @@ function initDemoTenant() {
   return tenant;
 }
 
+function isActiveDemoTenant() {
+  try {
+    var active = localStorage.getItem('activeTenant');
+    if (!active) return false;
+    var tenant = findDemoTenant();
+    return !!tenant && tenant.id === active;
+  } catch(e) { return false; }
+}
+
 function launchDemo() {
-  initDemoTenant();
-  localStorage.setItem('demoMode', 'true');
-  switchTenant(DEMO_TENANT_ID);
+  var tenant = initDemoTenant();
+  if (!tenant) { if (typeof toast === 'function') toast('Unable to open the demo school', 'error'); return; }
+  try {
+    // Preserve unsaved work for any other school that was active before the demo
+    var current = localStorage.getItem('activeTenant');
+    if (current && current !== tenant.id && typeof saveData === 'function' && typeof data !== 'undefined' && data) {
+      try { saveData(); } catch(e) {}
+    }
+    localStorage.setItem('demoMode', 'true');
+    localStorage.setItem('activeTenant', tenant.id);
+    localStorage.setItem('activeTenantKey', getTenantDataKey(tenant.id));
+    sessionStorage.setItem('eduverse_demo_autologin', '1');
+  } catch(e) {}
+  var slug = tenant.slug || DEMO_DEFAULT_SLUG;
+  // Open the original demo school's admin account directly (no duplicate demo tenant)
+  window.location.href = 'admin.html?school=' + encodeURIComponent(slug) + '&demo=1';
+}
+
+// Single source of truth for prefilling demo credentials on every login form
+function prefillDemoCredentials(scope) {
+  if (localStorage.getItem('demoMode') !== 'true') return;
+  var s = scope || 'all';
+  function fill(id, value) { var el = document.getElementById(id); if (el) el.value = value; }
+  function show(id) { var el = document.getElementById(id); if (el) el.style.display = 'block'; }
+  if (s === 'all' || s === 'student') {
+    fill('loginId', 'STU001'); fill('loginName', 'stu001'); show('stuDemoHint');
+  }
+  if (s === 'all' || s === 'teacher') {
+    fill('teacherLoginId', 'TCH001'); fill('teacherLoginPass', 'teacher123'); show('tchDemoHint');
+  }
+  if (s === 'all' || s === 'parent') {
+    fill('parentLoginEmail', 'robert@example.com'); fill('parentLoginPass', 'parent123'); show('parentDemoHint');
+  }
+  if (s === 'all' || s === 'admin') {
+    fill('adminLoginEmail', DEMO_ADMIN_EMAIL); fill('adminLoginPass', DEMO_ADMIN_PASS); show('adminDemoHint');
+    ensureDemoAdmin();
+  }
 }
 
 function exitDemoMode() {
-  localStorage.removeItem('demoMode');
-  localStorage.removeItem('activeTenant');
-  localStorage.removeItem('activeTenantKey');
+  try {
+    localStorage.removeItem('demoMode');
+    localStorage.removeItem('activeTenant');
+    localStorage.removeItem('activeTenantKey');
+    sessionStorage.removeItem('eduverse_demo_autologin');
+  } catch(e) {}
+  if (typeof clearSession === 'function') clearSession();
   if (typeof eduverseLogout === 'function') eduverseLogout();
   window.location.href = 'index.html';
 }

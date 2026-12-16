@@ -425,7 +425,7 @@ function showStudentLogin() {
   if (slp) slp.classList.add('active');
   if (typeof data !== 'undefined' && data && typeof populateStudentDatalists === 'function') populateStudentDatalists();
   if (typeof initLanguageSelector === 'function') initLanguageSelector('stuLangSelector');
-  try { if (localStorage.getItem('demoMode') === 'true') { var _id=document.getElementById('loginId'),_nm=document.getElementById('loginName'),_sh=document.getElementById('stuDemoHint'); if(_id)_id.value='STU001'; if(_nm)_nm.value='stu001'; if(_sh)_sh.style.display='block'; } } catch(e){}
+  try { if (typeof prefillDemoCredentials === 'function') prefillDemoCredentials('student'); } catch(e){}
 }
 
 function studentLogin() {
@@ -473,7 +473,7 @@ function showTeacherLogin() {
   if (tlp) tlp.classList.add('active');
   if (typeof populateTeacherDatalists === 'function') populateTeacherDatalists();
   if (typeof initLanguageSelector === 'function') initLanguageSelector('tchLangSelector');
-  try { if (localStorage.getItem('demoMode') === 'true') { var _id=document.getElementById('teacherLoginId'),_ps=document.getElementById('teacherLoginPass'),_th=document.getElementById('tchDemoHint'); if(_id)_id.value='TCH001'; if(_ps)_ps.value='teacher123'; if(_th)_th.style.display='block'; } } catch(e){}
+  try { if (typeof prefillDemoCredentials === 'function') prefillDemoCredentials('teacher'); } catch(e){}
 }
 
 function populateTeacherDatalists() {
@@ -1135,35 +1135,6 @@ function signupPro() {
 
 function doSaLogin() {
   handleLogin();
-}
-
-// ===== DEMO MODE =====
-
-function launchDemo() {
-  var demoId = 'TNT_DEMO';
-  var tenants = [];
-  try { tenants = JSON.parse(localStorage.getItem('eduverse_tenants')) || []; } catch (e) {}
-  var existing = tenants.find(function (t) { return t.id === demoId; });
-  if (!existing) {
-    tenants.push({
-      id: demoId,
-      slug: 'eduverse-demo',
-      name: 'EduVerse',
-      email: 'demo@demo.com',
-      phone: '+2347069332955',
-      tier: 'full_k12',
-      plan: 'premium',
-      status: 'active',
-      createdAt: new Date().toISOString()
-    });
-    localStorage.setItem('eduverse_tenants', JSON.stringify(tenants));
-  }
-  localStorage.setItem('demoMode', 'true');
-  // Navigate directly to index with demo school slug and dashboard portal
-  // This bypasses school-portal.html redirection which would go to index.html?school=slug&portal=portal
-  localStorage.setItem('activeTenant', demoId);
-  localStorage.setItem('activeTenantKey', 'schoolData_' + demoId);
-  window.location.href = 'index.html?school=' + encodeURIComponent('eduverse-demo') + '&portal=dashboard';
 }
 
 // Export live getters for current student/teacher

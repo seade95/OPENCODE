@@ -316,7 +316,7 @@ function showParentLogin() {
   document.querySelectorAll('.portal-page').forEach(p => p.classList.remove('active'));
   var plp = document.getElementById('parentLoginPage'); if (plp) plp.classList.add('active');
   if (typeof initLanguageSelector === 'function') initLanguageSelector('parentLangSelector');
-  try { if (localStorage.getItem('demoMode') === 'true') { var _em=document.getElementById('parentLoginEmail'),_pw=document.getElementById('parentLoginPass'),_ph=document.getElementById('parentDemoHint'); if(_em)_em.value='robert@example.com'; if(_pw)_pw.value='parent123'; if(_ph)_ph.style.display='block'; } } catch(e){}
+  try { if (typeof prefillDemoCredentials === 'function') prefillDemoCredentials('parent'); } catch(e){}
 }
 
 function parentLogin() {
