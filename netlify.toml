@@ -22,21 +22,6 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-[[headers]]
-  for = "/sw.js"
-  [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
-
-[[headers]]
-  for = "/js/*"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-[[headers]]
-  for = "/css/*"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
 [[redirects]]
   from = "/apply"
   to = "/apply.html"
@@ -44,12 +29,12 @@
 
 [[redirects]]
   from = "/login"
-  to = "/login.html"
-  status = 200
+  to = "/login/student.html"
+  status = 302
 
 [[redirects]]
-  from = "/superadmin"
-  to = "/superadmin.html"
+  from = "/login/*"
+  to = "/login/:splat.html"
   status = 200
 
 [[redirects]]
@@ -95,10 +80,4 @@
 [[redirects]]
   from = "/school/*"
   to = "/school-portal.html"
-  status = 200
-
-# SPA catch-all — serve index.html for unmatched routes
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
   status = 200

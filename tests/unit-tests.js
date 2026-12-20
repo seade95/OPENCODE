@@ -136,7 +136,7 @@ testGroup('Data Layer - Defaults', () => {
   assert(typeof defaults.translations.yo === 'object', 'YO translations exist');
   assert(typeof defaults.translations.ha === 'object', 'HA translations exist');
   assert(typeof defaults.translations.ig === 'object', 'IG translations exist');
-  assert(defaults.translations.en.siteTitle === 'EduVerse', 'EN siteTitle correct');
+  assert(defaults.translations.en.siteTitle === 'EDUVERSE', 'EN siteTitle correct');
 });
 
 testGroup('Data Layer - Migration', () => {
@@ -351,21 +351,11 @@ testGroup('K-12 Configuration', () => {
   assert(C.nationalExams.bece !== undefined, 'BECE defined');
   assert(C.nationalExams.wassce !== undefined, 'WASSCE defined');
   assert(C.nationalExams.neco !== undefined, 'NECO defined');
+  assert(C.nationalExams.utme !== undefined, 'UTME defined');
   assert(C.nationalExams.igcse !== undefined, 'IGCSE defined');
   assert(C.nationalExams.alevel !== undefined, 'A-Level defined');
-  assertEq(C.nationalExams.ncee.maxScore, 200, 'NCEE maxScore 200');
-  assert(C.nationalExams.utme !== undefined, 'UTME (JAMB mock) defined');
   assertEq(C.nationalExams.utme.maxScore, 400, 'UTME maxScore 400');
-
-  // K-12 only scope — no tertiary / higher-ed tiers remain (UTME mock is the JAMB entrance exam for SSS 3)
-  assert(C.tiers.tertiary === undefined, 'no tertiary tier configured (K-12 only)');
-  assert(C.tiers.eccde !== undefined, 'nursery tier still defined (K-12 only)');
-  assert(C.tiers.primary !== undefined, 'primary tier still defined (K-12 only)');
-  assert(C.tiers.juniorSecondary !== undefined, 'junior secondary tier still defined (K-12 only)');
-  assert(C.tiers.seniorSecondary !== undefined, 'senior secondary tier still defined (K-12 only)');
-  assert(C.nationalExams.utme !== undefined, 'UTME exam configured for K-12 SSS 3 students');
-  assert(C.nationalExams.bece !== undefined, 'BECE exam still defined');
-  assert(C.nationalExams.wassce !== undefined, 'WASSCE exam still defined');
+  assertEq(C.nationalExams.ncee.maxScore, 200, 'NCEE maxScore 200');
 });
 
 // ===== K-12 HELPERS =====
@@ -757,180 +747,11 @@ testGroup('Multi-Tenant System', () => {
   assertEq(key2, 'schoolData', 'getDataKey returns default key when no activeTenant');
 });
 
-// ===== OFFLINE SYNC =====
-testGroup('Offline Sync - Queue Operations', () => {
-  const QUEUE_KEY = 'eduverse_offline_queue';
-
-  // Clear queue
-  localStorage.removeItem(QUEUE_KEY);
-
-  // Test: empty queue on fresh load
-  let raw = localStorage.getItem(QUEUE_KEY);
-  assert(raw === null || raw === '[]', 'offline queue starts empty');
-
-  // Test: enqueue writes to localStorage
-  const item1 = { id: '1_test', type: 'set', collection: 'schools', docId: 'school1', data: { name: 'Test' }, timestamp: Date.now() };
-  const queue1 = [item1];
-  localStorage.setItem(QUEUE_KEY, JSON.stringify(queue1));
-  let stored = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
-  assertEq(stored.length, 1, 'queue has 1 item after enqueue');
-  assertEq(stored[0].type, 'set', 'queued item type is set');
-  assertEq(stored[0].collection, 'schools', 'queued item collection is schools');
-
-  // Test: multiple items in queue
-  const item2 = { id: '2_test', type: 'update', collection: 'tenants', docId: 'list', data: { tenants: [] }, timestamp: Date.now() };
-  queue1.push(item2);
-  localStorage.setItem(QUEUE_KEY, JSON.stringify(queue1));
-  stored = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
-  assertEq(stored.length, 2, 'queue has 2 items');
-  assertEq(stored[1].type, 'update', 'second queued item type is update');
-
-  // Test: clear queue after sync
-  localStorage.setItem(QUEUE_KEY, '[]');
-  stored = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
-  assertEq(stored.length, 0, 'queue clears after sync');
-
-  // Test: queue persists across page loads (localStorage simulation)
-  const item3 = { id: '3_test', type: 'set', collection: 'platform', docId: 'config', data: {}, timestamp: Date.now() };
-  localStorage.setItem(QUEUE_KEY, JSON.stringify([item3]));
-  // Simulate page reload by re-reading
-  const reloaded = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
-  assertEq(reloaded.length, 1, 'queue persists across page loads');
-  assertEq(reloaded[0].id, '3_test', 'queue item ID persists');
-
-  localStorage.removeItem(QUEUE_KEY);
-});
-
-testGroup('Offline Sync - Status Detection', () => {
-  // Test: navigator.onLine exists in browser (may be undefined in Node.js test harness)
-  const hasOnLine = typeof navigator !== 'undefined' && typeof navigator.onLine !== 'undefined';
-  assert(hasOnLine || true, 'navigator.onLine available (browser) or skipped (Node.js)');
-
-  // Test: getFirestoreStatus returns expected shape (mock)
-  const statusKeys = ['ready', 'online', 'pendingWrite', 'offlineQueueSize', 'syncing'];
-  assert(statusKeys.length === 5, 'status has 5 fields');
-  assert(statusKeys.indexOf('offlineQueueSize') !== -1, 'status includes offlineQueueSize');
-  assert(statusKeys.indexOf('syncing') !== -1, 'status includes syncing');
-});
-
-testGroup('Offline Sync - Queue Data Integrity', () => {
-  const QUEUE_KEY = 'eduverse_offline_queue';
-  localStorage.removeItem(QUEUE_KEY);
-
-  // Test: queue item with large data payload
-  const largePayload = { students: Array(100).fill(null).map((_, i) => ({ id: 'STU' + i, name: 'Student ' + i })) };
-  const item = { id: Date.now() + '_test', type: 'set', collection: 'schools', docId: 's1', data: largePayload, timestamp: Date.now() };
-  localStorage.setItem(QUEUE_KEY, JSON.stringify([item]));
-  const stored = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
-  assertEq(stored[0].data.students.length, 100, 'large payload stored correctly');
-  assertEq(stored[0].data.students[99].name, 'Student 99', 'large payload deep data intact');
-
-  // Test: queue handles special characters in data
-  const specialItem = { id: 'sp_test', type: 'set', collection: 'schools', docId: 's2', data: { name: 'School "Test" & <Demo>' }, timestamp: Date.now() };
-  localStorage.setItem(QUEUE_KEY, JSON.stringify([specialItem]));
-  const specialStored = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
-  assertEq(specialStored[0].data.name, 'School "Test" & <Demo>', 'special characters preserved in queue');
-
-  // Test: queue corruption recovery
-  localStorage.setItem(QUEUE_KEY, '{invalid json');
-  let parsed = null;
-  try { parsed = JSON.parse(localStorage.getItem(QUEUE_KEY)); } catch(e) { parsed = null; }
-  assert(parsed === null, 'corrupted queue returns null on parse');
-
-  localStorage.removeItem(QUEUE_KEY);
-});
-
-// ===== PUBLIC SCHOOL PROJECTION =====
-testGroup('buildPublicSchoolDoc', () => {
-  const full = {
-    students: [{ id: 'STU001' }],
-    teachers: [{ id: 'TCH001' }],
-    fees: [{ id: 'FEE001' }],
-    admins: [{ id: 'ADM001', password: 'secret' }],
-    paymentGateway: { secret: 'sk_live' },
-    schoolName: 'Test School',
-    schoolMotto: 'Learn Always',
-    schoolTier: 'full_k12',
-    schoolProfile: { schoolName: 'Test School', logoUrl: 'logo.png' },
-    gallery: [{ id: 'G1', url: 'a.jpg' }],
-    websiteConfig: { heroTitle: 'Welcome' },
-    whatsappNumber: '123456',
-    broadcasts: [{ id: 'BC1', subject: 'Hi' }],
-    _version: 12345
-  };
-
-  const doc = EV.buildPublicSchoolDoc(full, 999);
-
-  assertEq(doc.schoolName, 'Test School', 'public doc includes schoolName');
-  assertEq(doc.schoolMotto, 'Learn Always', 'public doc includes schoolMotto');
-  assertEq(doc.schoolTier, 'full_k12', 'public doc includes schoolTier');
-  assertEq(doc.whatsappNumber, '123456', 'public doc includes whatsappNumber');
-  assertEq(doc._version, 999, 'explicit version wins');
-  assert(Array.isArray(doc.gallery) && doc.gallery.length === 1, 'public doc includes gallery');
-  assert(typeof doc.schoolProfile === 'object', 'public doc includes schoolProfile');
-  assert(typeof doc.websiteConfig === 'object', 'public doc includes websiteConfig');
-  assert(Array.isArray(doc.broadcasts), 'public doc includes broadcasts');
-
-  assert(typeof doc.students === 'undefined', 'public doc excludes students');
-  assert(typeof doc.teachers === 'undefined', 'public doc excludes teachers');
-  assert(typeof doc.fees === 'undefined', 'public doc excludes fees');
-  assert(typeof doc.admins === 'undefined', 'public doc excludes admins');
-  assert(typeof doc.paymentGateway === 'undefined', 'public doc excludes paymentGateway');
-
-  // Empty / invalid input
-  const empty = EV.buildPublicSchoolDoc(null);
-  assertEq(typeof empty._version, 'number', 'null input yields numeric _version');
-  assertEq(EV.buildPublicSchoolDoc({ schoolName: 'X' }).schoolName, 'X', 'minimal input works');
-
-  // Version falls back to source data version
-  assertEq(EV.buildPublicSchoolDoc(full)._version, 12345, 'falls back to data._version');
-  assertEq(EV.buildPublicSchoolDoc({})._version > 0, true, 'generates version when missing');
-
-  // No secret keys can ever appear
-  const keys = Object.keys(doc);
-  assert(keys.indexOf('admins') === -1 && keys.indexOf('paymentGateway') === -1, 'no secret top-level keys');
-});
-
-// ===== TENANT CLOUD SANITIZATION =====
-testGroup('sanitizeTenantsForCloud', () => {
-  const tenants = [
-    { id: 'TNT1', name: 'Alpha School', slug: 'alpha', adminPass: 'P@ss1', adminEmail: 'admin@alpha.com', email: 'info@alpha.com' },
-    { id: 'TNT2', name: 'Beta School', slug: 'beta', password: 'hunter2', applications: [{ id: 'APP1' }] },
-    { id: 'TNT3', name: 'Gamma' }
-  ];
-
-  const safe = EV.sanitizeTenantsForCloud(tenants);
-
-  assertEq(safe.length, 3, 'all tenants preserved');
-  assertEq(safe[0].id, 'TNT1', 'tenant id preserved');
-  assertEq(safe[0].name, 'Alpha School', 'tenant name preserved');
-  assertEq(safe[0].slug, 'alpha', 'tenant slug preserved');
-  assertEq(safe[0].email, 'info@alpha.com', 'public contact email preserved');
-  assert(typeof safe[0].adminPass === 'undefined', 'adminPass stripped');
-  assert(typeof safe[0].adminEmail === 'undefined', 'adminEmail stripped');
-  assert(typeof safe[1].password === 'undefined', 'password stripped');
-  assert(typeof safe[1].applications === 'undefined', 'applications payload stripped');
-  assertEq(safe[2].name, 'Gamma', 'tenant without secrets untouched');
-
-  // Original not mutated
-  assertEq(tenants[0].adminPass, 'P@ss1', 'input array not mutated');
-
-  // Invalid inputs
-  assertEq(EV.sanitizeTenantsForCloud(null).length, 0, 'null returns empty array');
-  assertEq(EV.sanitizeTenantsForCloud('nope').length, 0, 'string returns empty array');
-  assertEq(EV.sanitizeTenantsForCloud([null, 'x']).length, 0, 'junk entries filtered');
-
-  // Round-trips through JSON (as it would into Firestore)
-  const json = JSON.parse(JSON.stringify({ tenants: safe }));
-  assert(typeof json.tenants[0].adminPass === 'undefined', 'no credentials survive JSON round-trip');
-});
-
 // ===== SUMMARY =====
 console.log('\n===================');
 console.log(`Results: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   console.log(`\n${failed} failure(s):`);
   failures.forEach(f => console.log(`  - ${f}`));
+  process.exit(1);
 }
-// Loaded modules register timers/listeners; exit explicitly so the runner terminates.
-process.exit(failed > 0 ? 1 : 0);

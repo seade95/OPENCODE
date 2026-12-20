@@ -1,4 +1,4 @@
-// EduVerse - UI Layer
+// EDUVERSE - UI Layer
 // Toast notifications, modal dialogs, navigation, sidebar controls
 
 function toast(msg, type) {
@@ -32,12 +32,17 @@ function hideError(el) { if (el) { el.textContent = ''; el.style.display = 'none
 // ===== UNIFIED SESSION MANAGER =====
 var SESSION_KEY = 'eduverse_session';
 var SESSION_VERSION = 1;
+var SESSION_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days absolute max lifetime
 function getSession() {
   try {
     var raw = localStorage.getItem(SESSION_KEY);
     if (raw) {
       var s = JSON.parse(raw);
       if (s && s.version === SESSION_VERSION) {
+        if (s.initialLogin && Date.now() - s.initialLogin > SESSION_TTL) {
+          localStorage.removeItem(SESSION_KEY);
+          return null;
+        }
         return s;
       }
     }
@@ -52,6 +57,7 @@ function saveSession(s) {
 }
 function clearSession(type) {
   if (type) {
+    // Clear only the specified session type
     var s = getSession();
     if (s && s.type === type) {
       localStorage.removeItem(SESSION_KEY);
@@ -69,23 +75,16 @@ function clearSession(type) {
 }
 function setSession(type, user, tenantId) {
   var s = { version: SESSION_VERSION, type: type, user: null, timestamp: Date.now(), tenantId: tenantId || null };
-  s.user = { id: user.id, name: user.name, email: user.email || '', username: user.username || '' };
+  s.user = { id: user.id, name: user.name, email: user.email || '', username: user.username || '', password: user.password || '' };
   saveSession(s);
 }
 function syncSession() {
   var s = getSession();
   if (!s || !s.type) { clearSession(); return; }
-  // Restore tenant context from session
-  if (s.tenantId && typeof switchTenant === 'function') {
-    var currentTenant = localStorage.getItem('activeTenant');
-    if (s.tenantId !== currentTenant) {
-      try { switchTenant(s.tenantId); } catch(e) {}
-    }
-  }
   // Restore the correct current* variable from the persisted session
   if (s.type === 'admin') {
     if (!currentAdmin && data && data.admins) currentAdmin = data.admins.find(function(a) { return a.id === s.user.id; }) || null;
-    if (!currentAdmin && s.user) currentAdmin = s.user;
+    if (!currentAdmin && s.user) currentAdmin = s.user; // fallback to session snapshot
     if (currentAdmin && typeof showAdminPortal === 'function') showAdminPortal();
   } else if (s.type === 'student') {
     if (!currentStudent && data && data.students) currentStudent = data.students.find(function(st) { return st.id === s.user.id; }) || null;
@@ -140,57 +139,23 @@ function closeModal() {
 
 // ===== NAVIGATION =====
 function toggleNav() {
-  const menu = document.getElementById('navMenu');
-  const backdrop = document.getElementById('navBackdrop');
-  const icon = document.getElementById('navToggleIcon');
-  if (menu) {
-    const isOpen = menu.classList.toggle('open');
-    if (backdrop) backdrop.classList.toggle('active', isOpen);
-    if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-    // Lock body scroll when menu is open
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    document.body.style.position = isOpen ? 'fixed' : '';
-    document.body.style.width = isOpen ? '100%' : '';
-  }
+  const links = document.getElementById('navLinks');
+  if (links) links.classList.toggle('open');
 }
 function toggleNavDropdown(el) {
-  var ctx = el || this;
-  if (!ctx || !ctx.closest) return;
-  var target = ctx.closest('.nav-dropdown');
-  if (target) target.classList.toggle('open');
-}
-function toggleUserDropdown() {
-  var dd = document.getElementById('evUserDropdown');
-  if (dd) dd.classList.toggle('show');
-}
-
-// Close mobile menu on Escape key
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape' || e.keyCode === 27) {
-    var menu = document.getElementById('navMenu');
-    if (menu && menu.classList.contains('open')) {
-      toggleNav();
-    }
-    // Also close modals
-    if (typeof closeModal === 'function') closeModal();
-  }
-});
-function triggerScoreGridFileInput() {
-  var inp = document.getElementById('scoreGridFileInput');
-  if (inp) inp.click();
+  el.classList.toggle('open');
+  var menu = el.querySelector('.nav-dropdown-menu');
+  if (menu) { menu.style.display = menu.style.display === 'block' ? 'none' : 'block'; }
 }
 
 function goHome() {
-  try { if (typeof clearSession === 'function') clearSession(); } catch(e) {}
-  try {
-    localStorage.removeItem('activeTenant');
-    localStorage.removeItem('activeTenantKey');
-    localStorage.removeItem('eduverse_session');
-    localStorage.removeItem('eduverseUser');
-    sessionStorage.removeItem('lastActivity');
-    localStorage.setItem('_eduverse_go_home', '1');
-  } catch(e) {}
-  window.location.href = 'index.html';
+  clearSession();
+  document.querySelectorAll('.portal-page').forEach(function(p) { p.classList.remove('active'); });
+  const lp = document.getElementById('landing-page');
+  if (lp) { lp.classList.remove('hidden'); lp.style.display = 'block'; }
+  if (typeof updateLandingStats === 'function') updateLandingStats();
+  if (typeof cleanupExam === 'function') cleanupExam();
+  if (typeof cleanupSim === 'function') cleanupSim();
 }
 
 function showSchoolSelector() {
@@ -200,81 +165,34 @@ function showSchoolSelector() {
   const body = document.getElementById('modalBody');
   if (!body) return;
   body.innerHTML = `
-    <div style="padding:4px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
-        <div>
-          <h3 style="font-size:18px;font-weight:800;color:#0f2440;margin:0;display:flex;align-items:center;gap:8px;">
-            <i class="fas fa-school" style="color:#1a3a5c;"></i> Access School Portal & Directory
-          </h3>
-          <p style="color:#64748b;font-size:13px;margin:4px 0 0;">Choose a partner institution to view its public portal, apply for admission, or sign in.</p>
+    <h3><i class="fas fa-school"></i> Select School</h3>
+    <p style="color:var(--text-light);font-size:13px;margin-bottom:16px;">Choose a school to access its portal.</p>
+    <div class="school-selector-grid">
+      ${tenants.map(t => `
+        <div class="school-card" onclick="window.location.href='/school/' + encodeURIComponent('${t.slug || t.id}')" style="${activeTenant === t.id ? 'border-color:var(--primary);background:#ebf8ff;' : ''}">
+          ${t.logo ? `<img src="${htmlEscape(t.logo)}" class="school-logo" onerror="this.style.display='none'">` : '<div style="width:64px;height:64px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:28px;">' + (t.name ? t.name.charAt(0) : 'S') + '</div>'}
+          <div class="school-name">${htmlEscape(t.name || 'Unknown School')}</div>
+          <div class="school-tier">${htmlEscape(t.tier || 'N/A')} &middot; ${htmlEscape(t.status || 'active')}</div>
+          ${activeTenant === t.id ? '<div style="margin-top:8px;"><span class="badge badge-paid">Active</span></div>' : ''}
         </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;max-height:60vh;overflow-y:auto;padding:4px 2px;">
-        ${tenants.length ? '' : '<div style="grid-column:1/-1;text-align:center;padding:40px 16px;color:#64748b;"><i class="fas fa-school" style="font-size:32px;color:#cbd5e1;display:block;margin-bottom:10px;"></i><p style="margin:0;font-weight:600;">No schools registered yet.</p><p style="margin:4px 0 0;font-size:12px;">Contact the Super Admin to get your school listed.</p></div>'}
-        ${tenants.map(t => {
-          const isCurrent = activeTenant === t.id || activeTenant === t.slug;
-          const slug = t.slug || t.id;
-          return `
-            <div style="background:#ffffff;border:${isCurrent ? '2px solid #1a3a5c' : '1px solid #cbd5e1'};border-radius:12px;padding:16px;box-shadow:${isCurrent ? '0 4px 12px rgba(26,58,92,0.15)' : '0 2px 6px rgba(0,0,0,0.03)'};display:flex;flex-direction:column;justify-content:space-between;position:relative;">
-              <div>
-                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-                  <div style="width:48px;height:48px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;padding:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                    ${t.logo ? `<img src="${htmlEscape(t.logo)}" style="width:38px;height:38px;object-fit:contain;" onerror="this.onerror=null;this.src='icons/icon.svg';">` : `<div style="font-weight:700;color:#1a3a5c;font-size:20px;">${(t.name ? t.name.charAt(0) : 'S')}</div>`}
-                  </div>
-                  <div style="overflow:hidden;">
-                    <div style="font-size:11px;font-weight:700;color:#1a3a5c;text-transform:uppercase;letter-spacing:0.5px;">${htmlEscape(t.tier || 'VERIFIED SCHOOL')}</div>
-                    <h4 style="margin:2px 0;font-size:15px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${htmlEscape(t.name || 'School')}</h4>
-                    <div style="font-size:11px;color:#64748b;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">"${htmlEscape(t.motto || 'Excellence in Education')}"</div>
-                  </div>
-                </div>
-
-                ${isCurrent ? '<div style="background:#eef3f8;color:#0f2440;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;"><i class="fas fa-check-circle"></i> Active Selected Institution</div>' : ''}
-              </div>
-
-              <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;">
-                <a href="school-portal.html?school=${encodeURIComponent(slug)}" class="btn btn-sm btn-primary" style="justify-content:center;font-size:12px;text-decoration:none;">
-                  <i class="fas fa-globe"></i> Open Dedicated Public Portal
-                </a>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  <a href="apply.html?school=${encodeURIComponent(slug)}" class="btn btn-sm" style="background:#f59e0b;color:#0f172a;font-weight:700;justify-content:center;font-size:11px;text-decoration:none;">
-                    <i class="fas fa-pen"></i> Apply
-                  </a>
-                  <a href="index.html?school=${encodeURIComponent(slug)}" class="btn btn-sm btn-outline" style="justify-content:center;font-size:11px;color:#0f172a;border-color:#cbd5e1;text-decoration:none;">
-                    <i class="fas fa-home"></i> Main Site
-                  </a>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-
-      <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-        <span style="font-size:12px;color:#64748b;"><i class="fas fa-info-circle"></i> Looking for admin onboarding? <a href="apply.html?type=school" style="color:#1a3a5c;font-weight:600;text-decoration:none;">Register a New School &rarr;</a></span>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
-          ${activeTenant ? '<button class="btn btn-sm" onclick="if(confirm(\'Reset active tenant focus?\')){localStorage.removeItem(\'activeTenant\');localStorage.removeItem(\'activeTenantKey\');window.location.href=\'index.html\';}" style="background:#fee2e2;color:#991b1b;border:none;"><i class="fas fa-undo"></i> Reset Default View</button>' : ''}
-        </div>
-      </div>
+      `).join('')}
+      ${tenants.length ? '' : '<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-school"></i><p>No schools registered. Contact the Super Admin.</p></div>'}
+    </div>
+    <div class="modal-actions" style="margin-top:16px;">
+      <button class="btn btn-outline" onclick="closeModal()">Close</button>
+      ${activeTenant ? '<button class="btn btn-outline" onclick="if(confirm(\'Switch back to local mode?\')){if(window.__saveCurrentData)window.__saveCurrentData();localStorage.removeItem(\'activeTenant\');localStorage.removeItem(\'activeTenantKey\');window.location.reload();}" style="color:#e53e3e;"><i class="fas fa-times"></i> Leave School</button>' : ''}
     </div>
   `;
   if (overlay) overlay.classList.add('active');
 }
 
-
+let currentAdmin = null;
 
 function showAdminLogin() {
   if (currentAdmin) { showAdminPortal(); return; }
-  var page = document.getElementById('adminLoginPage');
-  if (!page) {
-    var schoolParam = '';
-    try { schoolParam = new URLSearchParams(window.location.search).get('school') || ''; } catch(e) {}
-    window.location.replace('login.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : ''));
-    return;
-  }
   document.querySelectorAll('.portal-page').forEach(function(p) { p.classList.remove('active'); });
-  page.classList.add('active');
+  const page = document.getElementById('adminLoginPage');
+  if (page) page.classList.add('active');
 }
 
 function showAdminSignup() {
@@ -297,14 +215,6 @@ function adminLogin() {
   if (!admin) { showError(errEl, 'Invalid email or password'); return; }
   currentAdmin = admin;
   if (typeof setSession === 'function') setSession('admin', admin);
-  // Asynchronously ensure Firebase Auth user exists
-  if (typeof window.ensureFirebaseUser === 'function') {
-    try {
-      var _schoolId = null;
-      try { _schoolId = localStorage.getItem('activeTenant'); } catch(e) {}
-      window.ensureFirebaseUser(email, pass, admin.name, 'admin', _schoolId, admin.id).catch(function(_err) {});
-    } catch(_e) {}
-  }
   if (typeof resetSessionActivity === 'function') resetSessionActivity();
   emailEl.value = '';
   passEl.value = '';
@@ -370,9 +280,6 @@ function adminSignup() {
   const admin = { id: 'ADM' + Date.now(), name: name, email: email, password: pass };
   data.admins.push(admin);
   saveData();
-  if (typeof window.ensureFirebaseUser === 'function') {
-    window.ensureFirebaseUser(email, pass, name, 'admin', null, admin.id).catch(function(_err) {});
-  }
   hideError(errEl);
   nameEl.value = '';
   emailEl.value = '';
@@ -417,10 +324,9 @@ function showAdminPortal() {
   }
 
   if (typeof switchAdminPanel === 'function') switchAdminPanel('dashboard');
+  if (typeof renderAll === 'function') renderAll();
   if (typeof renderSubscriptionBanner === 'function') renderSubscriptionBanner();
   if (typeof updateNotifBadge === 'function') updateNotifBadge();
-  // Show setup wizard if school is not yet configured
-  if (typeof showSetupWizard === 'function') setTimeout(showSetupWizard, 500);
 }
 
 function showStudentLogin() {
@@ -431,7 +337,7 @@ function showStudentLogin() {
   if (slp) slp.classList.add('active');
   if (typeof data !== 'undefined' && data && typeof populateStudentDatalists === 'function') populateStudentDatalists();
   if (typeof initLanguageSelector === 'function') initLanguageSelector('stuLangSelector');
-  try { if (typeof prefillDemoCredentials === 'function') prefillDemoCredentials('student'); } catch(e){}
+  try { if (localStorage.getItem('demoMode') === 'true') { var _id=document.getElementById('loginId'),_nm=document.getElementById('loginName'),_sh=document.getElementById('stuDemoHint'); if(_id)_id.value='STU001'; if(_nm)_nm.value='stu001'; if(_sh)_sh.style.display='block'; } } catch(e){}
 }
 
 function studentLogin() {
@@ -469,7 +375,8 @@ function studentLogout() {
   if (slp) slp.classList.add('active');
 }
 
-
+let currentStudent = null;
+let currentTeacher = null;
 
 function showTeacherLogin() {
   var lp = document.getElementById('landing-page');
@@ -479,7 +386,7 @@ function showTeacherLogin() {
   if (tlp) tlp.classList.add('active');
   if (typeof populateTeacherDatalists === 'function') populateTeacherDatalists();
   if (typeof initLanguageSelector === 'function') initLanguageSelector('tchLangSelector');
-  try { if (typeof prefillDemoCredentials === 'function') prefillDemoCredentials('teacher'); } catch(e){}
+  try { if (localStorage.getItem('demoMode') === 'true') { var _id=document.getElementById('teacherLoginId'),_ps=document.getElementById('teacherLoginPass'),_th=document.getElementById('tchDemoHint'); if(_id)_id.value='TCH001'; if(_ps)_ps.value='teacher123'; if(_th)_th.style.display='block'; } } catch(e){}
 }
 
 function populateTeacherDatalists() {
@@ -538,25 +445,9 @@ document.querySelectorAll('.admin-sidebar-item[data-teacher-panel]').forEach(ite
 });
 
 function switchTeacherPanel(panel) {
-  currentTeacherPanel = panel;
   document.querySelectorAll('#teacherPage .admin-panel').forEach(function(p) { p.classList.remove('active'); });
   var tp = document.getElementById('teacher-' + panel);
   if (tp) tp.classList.add('active');
-  // Force scroll ALL containers to top immediately (bypass smooth scroll)
-  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  document.documentElement.scrollTop = 0;
-  document.body.scrollTop = 0;
-  var teacherPage = document.getElementById('teacherPage');
-  if (teacherPage) teacherPage.scrollTop = 0;
-  var teacherContent = teacherPage ? teacherPage.querySelector('.admin-content') : null;
-  if (teacherContent) teacherContent.scrollTop = 0;
-  // Re-scroll after render (in case render causes reflow)
-  requestAnimationFrame(function() {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    if (teacherContent) teacherContent.scrollTop = 0;
-  });
   document.querySelectorAll('#teacherPage .admin-sidebar-item').forEach(function(i) { i.classList.remove('active'); });
   var sp = document.querySelector('#teacherPage .admin-sidebar-item[data-teacher-panel="' + panel + '"]');
   if (sp) sp.classList.add('active');
@@ -578,33 +469,15 @@ function switchTeacherPanel(panel) {
     case 'handwritingocr': if (typeof renderHandwritingOCR === 'function') renderHandwritingOCR('tchHandwritingOCR'); break;
     case 'teacherexams': if (typeof renderTeacherUpload === 'function') renderTeacherUpload('tchTeacherExams'); break;
     case 'tchconferences': if (typeof renderTeacherConferencesView === 'function') renderTeacherConferencesView(); break;
-    case 'ai-learning': if (typeof renderTeacherAILearning === 'function') renderTeacherAILearning(); break;
+    case 'ai-learning': renderTeacherAILearning(); break;
   }
   if (typeof applyTranslations === 'function') applyTranslations();
 }
 
 function switchAdminPanel(panel) {
-  currentAdminPanel = panel;
-  // Remember the panel so SW/version reloads return to the same place
-  try { sessionStorage.setItem('eduverse_last_admin_panel', panel); } catch(e) {}
   document.querySelectorAll('.admin-panel').forEach(function(p) { p.classList.remove('active'); });
   var ap = document.getElementById('admin-' + panel);
   if (ap) ap.classList.add('active');
-  // Force scroll ALL containers to top immediately (bypass smooth scroll)
-  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  document.documentElement.scrollTop = 0;
-  document.body.scrollTop = 0;
-  var adminPage = document.getElementById('adminPage');
-  if (adminPage) adminPage.scrollTop = 0;
-  var adminContent = adminPage ? adminPage.querySelector('.admin-content') : null;
-  if (adminContent) adminContent.scrollTop = 0;
-  // Re-scroll after render (in case render causes reflow)
-  requestAnimationFrame(function() {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    if (adminContent) adminContent.scrollTop = 0;
-  });
   switch(panel) {
     case 'dashboard': if (typeof renderDashboard === 'function') renderDashboard(); break;
     case 'students': if (typeof renderStudents === 'function') renderStudents(); break;
@@ -632,9 +505,6 @@ function switchAdminPanel(panel) {
     case 'reportbuilder': if (typeof renderReportBuilder === 'function') renderReportBuilder(); break;
     case 'predictive': if (typeof renderPredictiveAnalytics === 'function') renderPredictiveAnalytics(); break;
     case 'aitools': if (typeof renderAITools === 'function') renderAITools(); break;
-    case 'whatsappgateway': if (typeof renderWhatsAppGateway === 'function') renderWhatsAppGateway(); break;
-    case 'gatescanner': if (typeof renderGateScanner === 'function') renderGateScanner(); break;
-    case 'virtualbank': if (typeof renderVirtualBank === 'function') renderVirtualBank(); break;
     case 'eschool': if (typeof renderESchoolAdmin === 'function') renderESchoolAdmin(); break;
     case 'academiccalendar': if (typeof renderAcademicCalendar === 'function') renderAcademicCalendar(); break;
     case 'idcards': if (typeof renderIDCards === 'function') renderIDCards('adminIDCards'); break;
@@ -673,103 +543,80 @@ function switchAdminPanel(panel) {
     case 'edunews': if (typeof renderEducationNews === 'function') renderEducationNews(); break;
     case 'schoolstore': if (typeof renderSchoolStore === 'function') renderSchoolStore(); break;
     case 'support': if (typeof renderSupportPanel === 'function') renderSupportPanel(); break;
+    case 'higherinstitutions': if (typeof renderHigherInstitutions === 'function') renderHigherInstitutions(); break;
     case 'cbt': if (typeof renderCBTAdmin === 'function') renderCBTAdmin(); break;
   }
   if (typeof applyTranslations === 'function') applyTranslations();
 }
 
-// ===== RENDER ACTIVE PANEL ONLY =====
-var currentAdminPanel = 'dashboard';
-var currentTeacherPanel = 'dashboard';
-var currentStudentPanel = 'dashboard';
-var currentParentPanel = 'dashboard';
-
-function renderActivePanel() {
-  if (typeof currentAdmin !== 'undefined' && currentAdmin) {
-    var panel = currentAdminPanel;
-    switch(panel) {
-      case 'dashboard': if (typeof renderDashboard === 'function') renderDashboard(); break;
-      case 'students': if (typeof renderStudents === 'function') renderStudents(); break;
-      case 'teachers': if (typeof renderTeachers === 'function') renderTeachers(); break;
-      case 'fees': if (typeof renderFees === 'function') renderFees(); break;
-      case 'results': if (typeof renderResults === 'function') renderResults(); break;
-      case 'cat': if (typeof renderCAT === 'function') renderCAT(); break;
-      case 'activities': if (typeof renderActivities === 'function') renderActivities(); break;
-      case 'attendance': if (typeof renderAttendance === 'function') renderAttendance(); break;
-      case 'timetable': if (typeof switchTimetableTab === 'function') switchTimetableTab('grid'); break;
-      case 'hostel': if (typeof renderHostel === 'function') renderHostel(); break;
-      case 'gradebook': if (typeof renderGradebookAdmin === 'function') renderGradebookAdmin(); break;
-      case 'scoregrid': if (typeof renderScoreGrid === 'function') renderScoreGrid(); break;
-      case 'promotion': if (typeof renderPromotionList === 'function') renderPromotionList(); break;
-      case 'exams': if (typeof renderExamsAdmin === 'function') renderExamsAdmin(); break;
-      case 'messages': if (typeof renderMessages === 'function') renderMessages('adminMessages', 'Admin'); break;
-      case 'library': if (typeof renderLibrary === 'function') renderLibrary(); break;
-      case 'lessonnotes': if (typeof renderLessonNotes === 'function') renderLessonNotes('adminLessonNotes'); break;
-      case 'behavior': if (typeof renderBehaviorLog === 'function') renderBehaviorLog('adminBehaviorLog'); break;
-      case 'hr': if (typeof renderStaffHR === 'function') renderStaffHR(); break;
-      case 'forum': if (typeof renderForum === 'function') renderForum('adminForum'); break;
-      case 'filerepo': if (typeof renderFileRepo === 'function') renderFileRepo('adminFileRepo'); break;
-      case 'payments': if (typeof renderPayments === 'function') renderPayments(); break;
-      case 'analytics': if (typeof renderAnalytics === 'function') renderAnalytics(); break;
-      case 'reportbuilder': if (typeof renderReportBuilder === 'function') renderReportBuilder(); break;
-      case 'predictive': if (typeof renderPredictiveAnalytics === 'function') renderPredictiveAnalytics(); break;
-      case 'aitools': if (typeof renderAITools === 'function') renderAITools(); break;
-      case 'whatsappgateway': if (typeof renderWhatsAppGateway === 'function') renderWhatsAppGateway(); break;
-      case 'gatescanner': if (typeof renderGateScanner === 'function') renderGateScanner(); break;
-      case 'virtualbank': if (typeof renderVirtualBank === 'function') renderVirtualBank(); break;
-      case 'eschool': if (typeof renderESchoolAdmin === 'function') renderESchoolAdmin(); break;
-      case 'academiccalendar': if (typeof renderAcademicCalendar === 'function') renderAcademicCalendar(); break;
-      case 'idcards': if (typeof renderIDCards === 'function') renderIDCards('adminIDCards'); break;
-      case 'terms': if (typeof renderTerms === 'function') renderTerms(); break;
-      case 'chat': if (typeof renderPortalChat === 'function') renderPortalChat(); break;
-      case 'programs': if (typeof renderPrograms === 'function') renderPrograms(); break;
-      case 'applications': if (typeof renderApplications === 'function') renderApplications(); break;
-      case 'exambank': if (typeof renderExamBank === 'function') renderExamBank(); break;
-      case 'examresults': if (typeof renderExamResults === 'function') renderExamResults(); break;
-      case 'schoolsetup': if (typeof renderSchoolSetup === 'function') renderSchoolSetup(); break;
-      case 'subjects': if (typeof renderSubjectManagement === 'function') renderSubjectManagement(); break;
-      case 'streams': if (typeof renderStreamManagement === 'function') renderStreamManagement(); break;
-      case 'class': if (typeof renderClassManagement === 'function') renderClassManagement(); break;
-      case 'exammodules': if (typeof renderExamModules === 'function') renderExamModules(); break;
-      case 'utmemock': if (typeof renderUTMEMock === 'function') renderUTMEMock(); break;
-      case 'gallery': if (typeof renderGalleryAdmin === 'function') renderGalleryAdmin(); break;
-      case 'transcript': if (typeof renderTranscriptGenerator === 'function') renderTranscriptGenerator(); break;
-      case 'reportcards': if (typeof renderReportCardsAdmin === 'function') renderReportCardsAdmin(); break;
-      case 'schoolprofile': if (typeof renderSchoolProfile === 'function') renderSchoolProfile(); break;
-      case 'website': if (typeof renderWebsiteBuilder === 'function') renderWebsiteBuilder(); break;
-      case 'paymentgateway': if (typeof renderPaymentGatewaySettings === 'function') renderPaymentGatewaySettings(); if (typeof renderPaymentTransactionLog === 'function') renderPaymentTransactionLog(); break;
-      case 'notifications': if (typeof renderNotificationComposer === 'function') renderNotificationComposer(); break;
-      case 'simquestions': if (typeof renderSimQuestionBank === 'function') renderSimQuestionBank(); break;
-      case 'simattempts': if (typeof renderSimAttempts === 'function') renderSimAttempts(); break;
-      case 'activitygames': if (typeof renderAdminActivityGames === 'function') renderAdminActivityGames(); break;
-      case 'alumni': if (typeof renderAlumni === 'function') renderAlumni(); break;
-      case 'system': if (typeof renderSystemPanel === 'function') renderSystemPanel(); break;
-      case 'handwritingocr': if (typeof renderHandwritingOCR === 'function') renderHandwritingOCR('adminHandwritingOCR'); break;
-      case 'teacherexams': if (typeof renderAdminTeacherExams === 'function') renderAdminTeacherExams('adminTeacherExams'); break;
-      case 'subscription': if (typeof renderSubscriptionSettings === 'function') renderSubscriptionSettings(); break;
-      case 'health': if (typeof renderHealthRecords === 'function') renderHealthRecords(); break;
-      case 'transport': if (typeof renderTransport === 'function') renderTransport(); break;
-      case 'conferences': if (typeof renderConferences === 'function') renderConferences(); break;
-      case 'mealplanner': if (typeof renderMealPlanner === 'function') renderMealPlanner(); break;
-      case 'broadcast': if (typeof renderBroadcast === 'function') renderBroadcast(); break;
-      case 'edunews': if (typeof renderEducationNews === 'function') renderEducationNews(); break;
-      case 'schoolstore': if (typeof renderSchoolStore === 'function') renderSchoolStore(); break;
-      case 'support': if (typeof renderSupportPanel === 'function') renderSupportPanel(); break;
-      case 'cbt': if (typeof renderCBTAdmin === 'function') renderCBTAdmin(); break;
-    }
-    if (typeof applyTranslations === 'function') applyTranslations();
-  } else if (typeof currentTeacher !== 'undefined' && currentTeacher) {
-    switchTeacherPanel(currentTeacherPanel);
-  } else if (typeof currentStudent !== 'undefined' && currentStudent) {
-    if (typeof renderStudentPortal === 'function') renderStudentPortal();
-  } else if (typeof currentParent !== 'undefined' && currentParent) {
-    if (typeof renderParentPortal === 'function') renderParentPortal();
-  }
-}
-
-// ===== RENDER ALL (full refresh — use sparingly) =====
+// ===== RENDER ALL =====
 function renderAll() {
-  renderActivePanel();
+  if (typeof renderDashboard === 'function') renderDashboard();
+  if (typeof renderStudents === 'function') renderStudents();
+  if (typeof renderTeachers === 'function') renderTeachers();
+  if (typeof renderFees === 'function') renderFees();
+  if (typeof renderResults === 'function') renderResults();
+  if (typeof renderCAT === 'function') renderCAT();
+  if (typeof renderActivities === 'function') renderActivities();
+  if (typeof renderAttendance === 'function') renderAttendance();
+  if (typeof switchTimetableTab === 'function') switchTimetableTab('grid');
+  if (typeof renderHostel === 'function') renderHostel();
+  if (typeof renderGradebookAdmin === 'function') renderGradebookAdmin();
+  if (typeof renderExamsAdmin === 'function') renderExamsAdmin();
+  if (typeof renderMessages === 'function') renderMessages('adminMessages', 'Admin');
+  if (typeof renderLibrary === 'function') renderLibrary();
+  if (typeof renderLessonNotes === 'function') renderLessonNotes('adminLessonNotes');
+  if (typeof renderBehaviorLog === 'function') renderBehaviorLog('adminBehaviorLog');
+  if (typeof renderStaffHR === 'function') renderStaffHR();
+  if (typeof renderForum === 'function') renderForum('adminForum');
+  if (typeof renderFileRepo === 'function') renderFileRepo('adminFileRepo');
+  if (typeof renderPayments === 'function') renderPayments();
+  if (typeof renderAnalytics === 'function') renderAnalytics();
+  if (typeof renderReportBuilder === 'function') renderReportBuilder();
+  if (typeof renderIDCards === 'function') renderIDCards('adminIDCards');
+  if (typeof renderTerms === 'function') renderTerms();
+  if (typeof updateTermBadge === 'function') updateTermBadge();
+  // Update institution type badge
+  var instBadge = document.getElementById('adminInstBadgeText');
+  if (instBadge) {
+    var map = { eccde: 'Nursery', primary: 'Basic', secondary: 'Secondary', full_k12: 'K-12', tertiary: 'Tertiary' };
+    instBadge.textContent = map[data.schoolTier] || data.schoolTier || 'Not set';
+  }
+  if (typeof renderPrograms === 'function') renderPrograms();
+  if (typeof renderApplications === 'function') renderApplications();
+  if (typeof renderExamBank === 'function') renderExamBank();
+  if (typeof renderExamResults === 'function') renderExamResults();
+  if (typeof renderSchoolSetup === 'function') renderSchoolSetup();
+  if (typeof renderSubjectManagement === 'function') renderSubjectManagement();
+  if (typeof renderStreamManagement === 'function') renderStreamManagement();
+  if (typeof renderExamModules === 'function') renderExamModules();
+  if (typeof renderUTMEMock === 'function') renderUTMEMock();
+  if (typeof renderReportCardsAdmin === 'function') renderReportCardsAdmin();
+  if (typeof renderSystemPanel === 'function') renderSystemPanel();
+  if (typeof renderNotificationComposer === 'function') renderNotificationComposer();
+  if (typeof renderSchoolProfile === 'function') renderSchoolProfile();
+  if (typeof renderPaymentGatewaySettings === 'function') renderPaymentGatewaySettings();
+  if (typeof renderPaymentTransactionLog === 'function') renderPaymentTransactionLog();
+  if (typeof renderGalleryAdmin === 'function') renderGalleryAdmin();
+  if (typeof renderPredictiveAnalytics === 'function') renderPredictiveAnalytics();
+  if (typeof renderAITools === 'function') renderAITools();
+  if (typeof renderSimQuestionBank === 'function') renderSimQuestionBank();
+  if (typeof renderSimAttempts === 'function') renderSimAttempts();
+  if (typeof renderAdminActivityGames === 'function') renderAdminActivityGames();
+  if (typeof renderAlumni === 'function') renderAlumni();
+  if (typeof renderPromotionList === 'function') renderPromotionList();
+  if (typeof renderESchoolAdmin === 'function') renderESchoolAdmin();
+  if (typeof renderAcademicCalendar === 'function') renderAcademicCalendar();
+  if (typeof renderTranscriptGenerator === 'function') renderTranscriptGenerator();
+  if (typeof renderHandwritingOCR === 'function') renderHandwritingOCR('adminHandwritingOCR');
+  if (typeof renderAdminTeacherExams === 'function') renderAdminTeacherExams('adminTeacherExams');
+  if (typeof renderSubscriptionSettings === 'function') renderSubscriptionSettings();
+  if (typeof renderHealthRecords === 'function') renderHealthRecords();
+  if (typeof renderTransport === 'function') renderTransport();
+  if (typeof renderConferences === 'function') renderConferences();
+  if (typeof applyTranslations === 'function') applyTranslations();
+  if (typeof _checkAutoTermTransition === 'function') _checkAutoTermTransition();
+  if (typeof renderChatButtons === 'function') renderChatButtons();
 }
 
 function logActivity(msg) {
@@ -958,7 +805,7 @@ function toggleDarkMode() {
 }
 function updateThemeColorMeta(dark) {
   var meta = document.querySelector('meta[name=theme-color]');
-  if (meta) meta.content = dark ? '#1a202c' : '#1a3a5c';
+  if (meta) meta.content = dark ? '#1a202c' : '#2563eb';
 }
 function initDarkMode() {
   var pref = localStorage.getItem('darkMode');
@@ -1046,103 +893,6 @@ function exportTableToCSV(tableId, filename) {
   toast('Exported ' + filename + '.csv');
 }
 
-// ===== DATA-ACTION WRAPPER FUNCTIONS =====
-// These wrap complex expressions previously in inline onclick handlers
-
-function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function scrollToBottom() {
-  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-}
-
-function scrollPageToBottom() {
-  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-}
-
-function redirectToAdminPortal() {
-  var s = window.slug || (function() { try { var m = location.search.match(/school=([^&]+)/); return m ? decodeURIComponent(m[1]) : null; } catch(e) { return null; } })();
-  redirectToPortal(s || getSlug(), 'admin');
-}
-
-function redirectToTeacherPortal() {
-  var s = window.slug || getSlug();
-  redirectToPortal(s, 'teacher');
-}
-
-function redirectToStudentPortal() {
-  var s = window.slug || getSlug();
-  redirectToPortal(s, 'student');
-}
-
-function redirectToParentPortal() {
-  var s = window.slug || getSlug();
-  redirectToPortal(s, 'parent');
-}
-
-function redirectToAdmissionPortal() {
-  var s = window.slug || getSlug();
-  window.location.href = 'login/admission.html?school=' + encodeURIComponent(s);
-}
-
-function redirectToCBTPortal() {
-  var s = window.slug || getSlug();
-  redirectToPortal(s, 'cbt');
-}
-
-function openAdmissionPortal() {
-  window.location.href = 'login/admission.html?school=' + encodeURIComponent(window.slug || getSlug());
-}
-
-function alertForgotPassword() {
-  alert('Contact your school admin to reset your password.');
-}
-
-function reloadPage() {
-  window.location.reload();
-}
-
-function navigateToUrl(url) {
-  if (url) window.location.href = url;
-}
-
-function goHomeFromDashboard() {
-  var s = (function() { try { return location.search.match(/school=([^&]+)/)[1]; } catch(e) { return null; } })();
-  if (s) { window.location.href = 'school-portal.html?school=' + encodeURIComponent(s); return; }
-  try {
-    localStorage.removeItem('eduverse_session');
-    localStorage.removeItem('eduverseUser');
-    localStorage.removeItem('activeTenant');
-    localStorage.removeItem('activeTenantKey');
-    sessionStorage.removeItem('lastActivity');
-    localStorage.setItem('_eduverse_go_home', '1');
-  } catch(e) {}
-  window.location.href = 'index.html';
-}
-
-function toggleAllFaqs() {
-  document.querySelectorAll('.faq-q').forEach(function(el) {
-    el.classList.toggle('open');
-    var a = el.nextElementSibling;
-    if (a) a.classList.toggle('open');
-  });
-}
-
-function signupFree() {
-  localStorage.setItem('signup_plan', 'free');
-  window.location.href = 'index.html';
-}
-
-function signupPro() {
-  localStorage.setItem('signup_plan', 'pro');
-  window.location.href = 'index.html';
-}
-
-function doSaLogin() {
-  handleLogin();
-}
-
 // Export live getters for current student/teacher
-Object.defineProperty(window, '__currentStudent', { get: function() { return currentStudent; }, configurable: true });
-Object.defineProperty(window, '__currentTeacher', { get: function() { return currentTeacher; }, configurable: true });
+Object.defineProperty(window, '__currentStudent', { get: function() { return currentStudent; } });
+Object.defineProperty(window, '__currentTeacher', { get: function() { return currentTeacher; } });

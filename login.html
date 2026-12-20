@@ -4,153 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign In — EduVerse</title>
-<meta name="description" content="Sign in to your EduVerse school admin portal.">
+<meta name="description" content="Sign in to your EduVerse account. Choose your role: Student, Teacher, Parent, or Admin.">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
-<link rel="stylesheet" href="css/style.css?v=20260730">
-<link rel="stylesheet" href="css/pages.css?v=20261109">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-/* Sign-in card — mapped onto the EduVerse design tokens */
-.login-card{width:100%;max-width:452px;padding:40px 36px 32px;background:var(--card-bg);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow-hover);}
-.login-card .logo{text-align:center;margin-bottom:20px;}
-.login-card .logo a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;}
-.login-card .logo img{height:42px;width:auto;border-radius:6px;}
-.login-card .logo span{font-size:22px;font-weight:800;color:var(--primary);}
-.login-card h1{font-size:23px;text-align:center;color:var(--primary);margin:0 0 6px;font-weight:800;}
-.login-card .subtitle{text-align:center;color:var(--text-light);font-size:14px;margin:0 0 22px;}
-.admin-badge{display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(245,166,35,0.12);color:var(--accent-dark);border:1px solid rgba(245,166,35,0.45);border-radius:var(--radius-sm);padding:10px;font-size:13.5px;font-weight:700;margin-bottom:20px;}
-.admin-badge i{font-size:15px;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#f0f4ff,#e0e7ff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-card{background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,0.08);width:100%;max-width:440px;padding:40px 32px;}
+.login-card .logo{text-align:center;margin-bottom:24px;}
+.login-card .logo img{height:40px;width:auto;}
+.login-card .logo span{font-size:22px;font-weight:800;color:#1e293b;margin-left:8px;vertical-align:middle;}
+.login-card h1{font-size:22px;text-align:center;color:#1e293b;margin-bottom:4px;}
+.login-card .subtitle{text-align:center;color:#64748b;font-size:14px;margin-bottom:24px;}
+.role-tabs{display:flex;gap:6px;margin-bottom:24px;overflow-x:auto;padding-bottom:4px;}
+.role-tab{flex:1;padding:10px 8px;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;background:#f1f5f9;color:#64748b;text-align:center;white-space:nowrap;min-width:0;}
+.role-tab i{display:block;font-size:18px;margin-bottom:2px;}
+.role-tab:hover{background:#e2e8f0;}
+.role-tab.active{background:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,0.25);}
 .form-group{margin-bottom:16px;}
-.form-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;}
-.form-group input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;background:#f8fafc;transition:var(--transition);}
-.form-group input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(245,166,35,0.18);}
-.form-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-size:13px;color:var(--text-light);}
-.form-row label{display:flex;align-items:center;gap:6px;cursor:pointer;}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#475569;margin-bottom:4px;}
+.form-group input{width:100%;padding:11px 14px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:inherit;transition:border-color .15s;}
+.form-group input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,0.1);}
+.form-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px;}
+.form-row label{display:flex;align-items:center;gap:6px;color:#475569;cursor:pointer;}
 .form-row input[type=checkbox]{width:auto;}
-.form-row a{color:var(--primary);text-decoration:none;font-weight:600;}
-.form-row a:hover{color:var(--accent-dark);}
-.login-btn{width:100%;padding:13px;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--accent);color:var(--primary-dark);transition:var(--transition);}
-.login-btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 10px 24px rgba(245,166,35,0.3);}
-.login-btn:disabled{opacity:0.65;cursor:not-allowed;transform:none;box-shadow:none;}
-.error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:13px;padding:11px 14px;border-radius:var(--radius-sm);margin-bottom:16px;display:none;}
+.form-row a{color:#2563eb;text-decoration:none;}
+.form-row a:hover{text-decoration:underline;}
+.login-btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;background:#2563eb;color:#fff;transition:background .15s;}
+.login-btn:hover{background:#1d4ed8;}
+.login-btn:disabled{opacity:0.6;cursor:not-allowed;}
+.error{background:#fef2f2;color:#dc2626;font-size:13px;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none;}
 .back-link{text-align:center;margin-top:20px;font-size:13px;}
-.back-link a{color:var(--text-light);text-decoration:none;}
-.back-link a:hover{color:var(--primary);}
-[data-theme="dark"] .login-card{background:#1e293b;border-color:#334155;color:#e2e8f0;}
-[data-theme="dark"] .login-card h1,[data-theme="dark"] .login-card .logo span{color:#f1f5f9;}
-[data-theme="dark"] .form-group input{background:#0f172a;border-color:#334155;color:#e2e8f0;}
-[data-theme="dark"] .form-group input:focus{background:#0f172a;}
-@media(max-width:400px){.login-card{padding:28px 20px;}}
+.back-link a{color:#64748b;text-decoration:none;}
+.back-link a:hover{color:#2563eb;}
+@media(max-width:400px){.login-card{padding:28px 20px;}.role-tab{font-size:12px;}}
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-
-<script src="js/auth.js"></script>
-<script src="js/firebase-config.js"></script>
-<script src="js/data.js"></script>
-<script src="js/multitenant.js"></script>
 <script>
 var SESSION_KEY = 'eduverse_session';
 var SESSION_VERSION = 1;
 
-var FB_READY = false;
-function initLoginFirebase() {
-  if (typeof firebase !== 'undefined' && !FB_READY) {
-    try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(FIREBASE_CONFIG);
-      }
-      FB_READY = true;
-    } catch(e) {}
-  }
-}
-initLoginFirebase();
-
-function readStorageJSON(key) {
-  try {
-    var raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch(e) { return null; }
-}
-
-function resolveTenantFromSearch(schoolParam) {
-  if (!schoolParam) return null;
-  try {
-    var tenants = JSON.parse(localStorage.getItem('eduverse_tenants') || '[]') || [];
-    return tenants.find(function(t) { return t.slug === schoolParam || t.id === schoolParam; }) || null;
-  } catch(e) { return null; }
-}
-
-function getDataCandidates() {
-  var schoolParam = new URLSearchParams(window.location.search).get('school');
-  var keys = [];
-  function add(key) { if (key && keys.indexOf(key) === -1) keys.push(key); }
-  var schoolTenant = resolveTenantFromSearch(schoolParam);
-  if (schoolTenant) { add('schoolData_' + schoolTenant.id); add('schoolData_' + schoolTenant.slug); }
-  try {
-    var active = localStorage.getItem('activeTenant');
-    if (active) add('schoolData_' + active);
-  } catch(e) {}
-  add('schoolData');
-  add('eduverse_data');
-  try {
-    var tenants = JSON.parse(localStorage.getItem('eduverse_tenants') || '[]') || [];
-    tenants.forEach(function(t) { if (t && t.id) add('schoolData_' + t.id); });
-  } catch(e) {}
-  var out = [];
-  keys.forEach(function(key) {
-    var d = readStorageJSON(key);
-    if (!d || typeof d !== 'object') return;
-    var tenantId = null;
-    if (key.indexOf('schoolData_') === 0) {
-      var keyId = key.slice('schoolData_'.length);
-      var tenant = resolveTenantFromSearch(keyId);
-      tenantId = tenant ? tenant.id : keyId;
-    }
-    out.push({ key: key, data: d, tenantId: tenantId });
-  });
-  return out;
-}
-
 function getData() {
-  var candidates = getDataCandidates();
-  return candidates.length ? candidates[0].data : {};
+  try { return JSON.parse(localStorage.getItem('eduverse_data')) || {}; } catch(e) { return {}; }
 }
 
 function findUser(role, idOrEmail, password) {
+  var data = getData();
+  var users = [];
+  if (role === 'student') users = data.students || [];
+  else if (role === 'teacher') users = data.teachers || [];
+  else if (role === 'parent') users = data.parents || [];
+  else if (role === 'admin') users = data.admins || [];
   var idField = role === 'parent' ? 'email' : 'id';
-  var candidates = getDataCandidates();
-  for (var c = 0; c < candidates.length; c++) {
-    var data = candidates[c].data;
-    var users = [];
-    if (role === 'student') users = data.students || [];
-    else if (role === 'teacher') users = data.teachers || [];
-    else if (role === 'admin') users = data.admins || [];
-    else if (role === 'parent') users = data.parents || [];
-    for (var i = 0; i < users.length; i++) {
-      var u = users[i];
-      if ((u[idField] === idOrEmail || u.username === idOrEmail || u.email === idOrEmail) && u.password === password) {
-        return { user: u, tenantId: candidates[c].tenantId || null, dataKey: candidates[c].key };
-      }
+  for (var i = 0; i < users.length; i++) {
+    var u = users[i];
+    if ((u[idField] === idOrEmail || u.username === idOrEmail || u.email === idOrEmail) && u.password === password) {
+      return u;
     }
   }
   return null;
 }
 
-function setLSession(type, user, tenantId) {
+function setLSession(type, user) {
   var s = {
     version: SESSION_VERSION,
     type: type,
-    user: { id: user.id, name: user.name, email: user.email || '', username: user.username || '', password: user.password || '' },
+    user: { id: user.id, name: user.name, email: user.email || '', username: user.username || '' },
     timestamp: Date.now(),
-    initialLogin: Date.now(),
-    tenantId: tenantId || null
+    tenantId: null
   };
   try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch(e) {}
 }
@@ -163,115 +83,45 @@ function doLogin(e) {
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
   err.style.display = 'none';
 
-  var idEl = document.getElementById('email');
-  var pwEl = document.getElementById('password');
-  if (!idEl || !pwEl) { showError('Please fill in all fields'); return; }
+  var role = document.querySelector('.role-tab.active');
+  if (!role) { showError('Please select a role'); return; }
+  var roleId = role.getAttribute('data-role');
+  var idEl = document.getElementById('loginId');
+  var pwEl = document.getElementById('loginPw');
   var idVal = idEl.value.trim();
   var pwVal = pwEl.value.trim();
-  var roleId = 'admin';
 
   if (!idVal || !pwVal) { showError('Please fill in all fields'); return; }
 
-  if (FB_READY && idVal.indexOf('@') !== -1) {
-    firebase.auth().signInWithEmailAndPassword(idVal, pwVal).then(function(cred) {
-      if (typeof firebaseGetUserProfile === 'function') {
-        return firebaseGetUserProfile(cred.user.uid);
-      }
-      return null;
-    }).then(function(profile) {
-      var schoolParam = new URLSearchParams(window.location.search).get('school');
-      var tenant = resolveTenantFromSearch(schoolParam);
-      if (tenant) {
-        localStorage.setItem('activeTenant', tenant.id);
-        localStorage.setItem('activeTenantKey', 'schoolData_' + tenant.id);
-      }
-      var user = { id: idVal, name: (profile ? profile.name : idVal), email: idVal, username: idVal, password: pwVal };
-      setLSession(roleId, user, tenant ? tenant.id : null);
-      window.location.href = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : '');
-    }).catch(function(authErr) {
-      doLocalLogin(roleId, idVal, pwVal);
-    });
-  } else {
-    doLocalLogin(roleId, idVal, pwVal);
-  }
-}
-
-function doLocalLogin(roleId, idVal, pwVal) {
   setTimeout(function() {
-    var match = findUser(roleId, idVal, pwVal);
-    // Fresh browsers have no seeded demo data yet: initialize the shared demo
-    // tenant so the documented demo admin credentials work from the sign-in page.
-    if (!match && roleId === 'admin' && idVal === DEMO_ADMIN_EMAIL && pwVal === DEMO_ADMIN_PASS && typeof initDemoTenant === 'function') {
-      try {
-        var demo = initDemoTenant();
-        if (demo) match = findUser(roleId, idVal, pwVal);
-      } catch(e) {}
-    }
-    if (match) {
-      var user = match.user;
-      var schoolParam = new URLSearchParams(window.location.search).get('school');
-      var tenant = resolveTenantFromSearch(schoolParam);
-      var tenantId = tenant ? tenant.id : match.tenantId;
-      if (tenant) {
-        localStorage.setItem('activeTenant', tenant.id);
-        localStorage.setItem('activeTenantKey', 'schoolData_' + tenant.id);
-      }
-      setLSession(roleId, user, tenantId);
-      // Asynchronously ensure Firebase Auth user exists
-      if (typeof window.ensureFirebaseUser === 'function') {
-        try {
-          window.ensureFirebaseUser(user.email || idVal, pwVal, user.name || idVal, roleId, tenantId, user.id).catch(function(_e) {
-            console.warn('Firebase auth provisioning skipped:', _e.code || _e.message);
-          });
-        } catch(_e) {}
-      }
+    var user = findUser(roleId, idVal, pwVal);
+    if (user) {
+      setLSession(roleId, user);
+      // Force password change for newly approved admin accounts
       if (roleId === 'admin' && user.forcePasswordChange) {
         showForcePasswordChange(user, idVal, pwVal);
-        document.getElementById('loginBtn').disabled = false;
-        document.getElementById('loginBtn').innerHTML = 'Sign In';
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In';
         return;
       }
-      var target;
-      if (roleId === 'admin') {
-        try {
-          var _schools = JSON.parse(localStorage.getItem('eduverse_schools')) || [];
-          var _match = _schools.find(function(s) { return s.adminEmail === (user.email || ''); });
-          if (_match) {
-            var _s = {
-              version: 1,
-              type: 'admin',
-              role: 'admin',
-              user: { id: user.id, name: user.name, email: user.email, username: user.username || '' },
-              email: user.email,
-              loginTime: Date.now(),
-              timestamp: Date.now(),
-              initialLogin: Date.now(),
-              schoolId: _match.id,
-              tenantId: tenantId || null
-            };
-            localStorage.setItem('eduverse_session', JSON.stringify(_s));
-            target = 'school-dashboard.html';
-          } else {
-            target = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : '');
-          }
-        } catch(e) { target = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : ''); }
-      } else if (schoolParam) {
-        target = 'index.html?school=' + encodeURIComponent(schoolParam) + '&portal=' + roleId;
+      // Redirect to school-specific URL if school param is present
+      var schoolParam = new URLSearchParams(window.location.search).get('school');
+      if (schoolParam) {
+        window.location.href = '/?school=' + encodeURIComponent(schoolParam) + '&portal=' + roleId;
       } else {
-        target = 'index.html?login=' + roleId;
+        window.location.href = '/?login=' + roleId;
       }
-      window.location.href = target;
     } else {
       showError('Invalid credentials. Please check your ID/email and password.');
-      document.getElementById('loginBtn').disabled = false;
-      document.getElementById('loginBtn').innerHTML = 'Sign In';
+      btn.disabled = false;
+      btn.innerHTML = 'Sign In';
     }
   }, 400);
 }
 
 function showForcePasswordChange(user, idVal, oldPass) {
   var card = document.querySelector('.login-card');
-  card.innerHTML = '<div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;"><img src="icons/icon.svg" alt="EduVerse" onerror="this.style.display=\'none\'"><span>EduVerse</span></a></div>'
+  card.innerHTML = '<div class="logo"><img src="icons/icon.svg" alt="EduVerse" onerror="this.style.display=\'none\'"><span>EduVerse</span></div>'
     + '<h1>Change Password</h1>'
     + '<p class="subtitle">This is your first login. Please set a new password.</p>'
     + '<div class="error" id="pwChangeError"></div>'
@@ -279,7 +129,7 @@ function showForcePasswordChange(user, idVal, oldPass) {
     + '<div class="form-group"><label>New Password</label><input type="password" id="newPw1" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password"></div>'
     + '<div class="form-group"><label>Confirm New Password</label><input type="password" id="newPw2" placeholder="Repeat password" required minlength="6" autocomplete="new-password"></div>'
     + '<button type="submit" class="login-btn" id="pwChangeBtn">Update Password</button></form>'
-    + '<div class="back-link">    <a href="javascript:;" data-action="reloadPage"><i class="fas fa-arrow-left"></i> Back to Login</a></div>';
+    + '<div class="back-link"><a href="javascript:;" onclick="window.location.reload()"><i class="fas fa-arrow-left"></i> Back to Login</a></div>';
 }
 
 function doForcePasswordChange(adminId, idVal, oldPass) {
@@ -293,36 +143,14 @@ function doForcePasswordChange(adminId, idVal, oldPass) {
   if (!admin) { err.textContent = 'Session expired. Please log in again.'; err.style.display = 'block'; return; }
   admin.password = p1;
   admin.forcePasswordChange = false;
-  // Save to the correct key — per-school if school param present, else flat eduverse_data
+  localStorage.setItem('eduverse_data', JSON.stringify(data));
+  setLSession('admin', admin);
   var schoolParam = new URLSearchParams(window.location.search).get('school');
   if (schoolParam) {
-    try {
-      var tenants = JSON.parse(localStorage.getItem('eduverse_tenants')) || [];
-      var tenant = tenants.find(function(t) { return t.slug === schoolParam; });
-      if (tenant) localStorage.setItem('schoolData_' + tenant.id, JSON.stringify(data));
-    } catch(e) {}
+    window.location.href = '/?school=' + encodeURIComponent(schoolParam) + '&portal=admin';
   } else {
-    localStorage.setItem('eduverse_data', JSON.stringify(data));
+    window.location.href = '/?login=admin';
   }
-  var forceSchoolParam = new URLSearchParams(window.location.search).get('school');
-  var forceTenant = resolveTenantFromSearch(forceSchoolParam);
-  setLSession('admin', admin, forceTenant ? forceTenant.id : null);
-  // Update Firebase Auth password if possible
-  if (typeof window.firebaseSignIn !== 'undefined') {
-    try {
-      firebase.auth().signInWithEmailAndPassword(admin.email, oldPass).then(function(cred) {
-        cred.user.updatePassword(p1).catch(function() {});
-      }).catch(function() {
-        // User might not have Firebase Auth yet — try to provision
-        if (typeof window.ensureFirebaseUser === 'function') {
-          window.ensureFirebaseUser(admin.email, p1, admin.name, 'admin', null, admin.id).catch(function(_e) {
-            console.warn('[FirebaseAuth] Password-change provision failed for', admin.email, _e.code || _e.message);
-          });
-        }
-      });
-    } catch(e) {}
-  }
-  window.location.href = 'admin.html' + (forceSchoolParam ? '?school=' + encodeURIComponent(forceSchoolParam) : '');
 }
 
 function showError(msg) {
@@ -334,26 +162,22 @@ function showError(msg) {
   btn.innerHTML = 'Sign In';
 }
 
+function switchRole(el, role) {
+  document.querySelectorAll('.role-tab').forEach(function(t) { t.classList.remove('active'); });
+  el.classList.add('active');
+  var label = document.getElementById('idLabel');
+  var placeholder = document.getElementById('idPlaceholder');
+  if (role === 'student') { label.textContent = 'Student ID / Username'; placeholder.textContent = 'Enter your Student ID'; }
+  else if (role === 'parent') { label.textContent = 'Email Address'; placeholder.textContent = 'Enter your email'; }
+  else if (role === 'admin') { label.textContent = 'Admin ID / Email'; placeholder.textContent = 'Enter your Admin ID'; }
+  else { label.textContent = 'Teacher ID / Username'; placeholder.textContent = 'Enter your Teacher ID'; }
+  document.getElementById('loginError').style.display = 'none';
+}
+
 (function() {
   var params = new URLSearchParams(window.location.search);
+  var roleParam = params.get('role');
   var schoolParam = params.get('school');
-
-  // Auto-redirect if already logged in — skip login form
-  var existing = (function() { try { var r = localStorage.getItem('eduverse_session'); return r ? JSON.parse(r) : null; } catch(e) { return null; } })();
-  if (existing && existing.version === 1 && existing.type) {
-    var target;
-    if (existing.schoolId) {
-      target = 'school-dashboard.html';
-    } else if (existing.type === 'admin') {
-      target = 'admin.html' + (schoolParam ? '?school=' + encodeURIComponent(schoolParam) : '');
-    } else if (schoolParam) {
-      target = 'index.html?school=' + encodeURIComponent(schoolParam) + '&portal=' + existing.type;
-    } else {
-      target = 'index.html?login=' + existing.type;
-    }
-    window.location.href = target;
-    return;
-  }
 
   // School-branded login
   if (schoolParam) {
@@ -367,114 +191,65 @@ function showError(msg) {
         if (titleEl) titleEl.textContent = 'Sign in to ' + tenant.name;
         var logoImg = document.querySelector('.login-card .logo img');
         if (logoImg && tenant.logo) logoImg.src = tenant.logo;
+        // Update back link to point to school portal
+        var backLink = document.querySelector('.back-link a');
+        if (backLink) backLink.href = '/school/' + encodeURIComponent(schoolParam);
         document.title = tenant.name + ' — Sign In';
       }
     } catch(e) {}
-    // Always redirect back arrow to school profile when school param is present
-    var backLink = document.getElementById('loginBackLink');
-    if (backLink) backLink.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Home';
-    if (backLink) backLink.href = 'index.html?school=' + encodeURIComponent(schoolParam);
   }
 
+  if (roleParam) {
+    var tabs = document.querySelectorAll('.role-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('data-role') === roleParam) {
+        switchRole(tabs[i], roleParam);
+        break;
+      }
+    }
+  }
 })();
 </script>
 </head>
-<body class="page-shell">
+<body>
 
-<nav class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html"><img class="school-logo-img" src="icons/icon.svg" alt="EduVerse"> <span>EduVerse</span></a>
-  <button class="nav-toggle" type="button" aria-label="Toggle navigation menu">
-    <i class="fas fa-bars"></i> <span class="nav-menu-label">Menu</span>
-  </button>
-  <div class="nav-backdrop"></div>
-  <div class="nav-menu" id="navMenu">
-    <div class="nav-menu-header">
-      <span class="nav-mobile-brand"><img class="school-logo-img" src="icons/icon.svg" alt="EduVerse"> EduVerse</span>
-      <button class="nav-close" type="button" aria-label="Close menu">&times;</button>
-    </div>
-    <ul class="nav-links">
-      <li><a href="index.html" class="nav-menu-link"><i class="fas fa-home"></i> Home</a></li>
-      <li><a href="index.html#features" class="nav-menu-link"><i class="fas fa-cogs"></i> Features</a></li>
-      <li><a href="pricing.html" class="nav-menu-link"><i class="fas fa-tag"></i> Pricing</a></li>
-      <li><a href="directory.html" class="nav-menu-link"><i class="fas fa-school"></i> Schools</a></li>
-      <li><a href="demo.html" class="nav-menu-link"><i class="fas fa-play"></i> Demo</a></li>
-      <li><hr class="nav-divider"></li>
-      <li><a href="admin.html" class="nav-menu-link"><i class="fas fa-user-shield"></i> Admin</a></li>
-      <li><a href="apply.html" class="nav-menu-link" style="color:var(--accent)"><i class="fas fa-pen"></i> Apply as School</a></li>
-      <li><a href="login.html" class="nav-menu-link" style="background:var(--accent);color:var(--primary-dark)"><i class="fas fa-sign-in-alt"></i> Sign In</a></li>
-      <li><div class="nav-theme-row">
-        <i class="fas fa-palette"></i>
-        <button class="theme-btn" data-chrome="theme" title="Toggle Dark Mode">
-          <i class="fas fa-moon" id="darkModeIcon"></i> Theme
-        </button>
-      </div></li>
-      <li><div class="nav-footer"><img class="school-logo-img" src="icons/icon.svg" alt="EduVerse"> EduVerse</div></li>
-    </ul>
-  </div>
-</nav>
-
-<main class="auth-page">
 <div class="login-card">
   <div class="logo">
-    <a href="index.html">
     <img src="icons/icon.svg" alt="EduVerse" onerror="this.style.display='none'">
     <span>EduVerse</span>
-    </a>
   </div>
   <h1>Welcome Back</h1>
-  <p class="subtitle">Sign in to your school admin account</p>
+  <p class="subtitle">Sign in to your account</p>
 
-  <div class="admin-badge"><i class="fas fa-user-shield"></i> Admin Portal</div>
+  <div class="role-tabs">
+    <button class="role-tab active" data-role="student" onclick="switchRole(this,'student')"><i class="fas fa-user-graduate"></i> Student</button>
+    <button class="role-tab" data-role="teacher" onclick="switchRole(this,'teacher')"><i class="fas fa-chalkboard-teacher"></i> Teacher</button>
+    <button class="role-tab" data-role="parent" onclick="switchRole(this,'parent')"><i class="fas fa-users"></i> Parent</button>
+    <button class="role-tab" data-role="admin" onclick="switchRole(this,'admin')"><i class="fas fa-user-shield"></i> Admin</button>
+  </div>
 
   <div class="error" id="loginError"></div>
 
-  <form id="loginForm">
+  <form onsubmit="doLogin(event)">
     <div class="form-group">
-      <label for="email">Admin Email</label>
-      <input type="email" id="email" placeholder="admin@school.edu" required autocomplete="email">
+      <label id="idLabel">Student ID / Username</label>
+      <input type="text" id="loginId" placeholder="Enter your Student ID" required autocomplete="username">
     </div>
     <div class="form-group">
-      <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+      <label>Password</label>
+      <input type="password" id="loginPw" placeholder="Enter your password" required autocomplete="current-password">
     </div>
     <div class="form-row">
-      <label><input type="checkbox" id="rememberMe" checked> Remember me</label>
-      <a href="javascript:;" data-action="alertForgotPassword">Forgot password?</a>
+      <label><input type="checkbox" id="rememberMe"> Remember me</label>
+      <a href="javascript:;" onclick="alert('Contact your school admin to reset your password.')">Forgot password?</a>
     </div>
-
-    <div class="form-group" style="margin-top:16px;padding:12px;background:rgba(245,166,35,0.10);border:1px solid rgba(245,166,35,0.25);border-radius:8px;display:none;">
-      <strong style="color:var(--primary);display:block;margin-bottom:6px;"><i class="fas fa-info-circle"></i> Sign in as demo admin:</strong>
-      <span style="font-family:monospace;font-size:13px;color:var(--text);">Email: <strong style="color:var(--primary-dark);">admin@demo.com</strong> &nbsp;|&nbsp; Password: <strong style="color:var(--primary-dark);">demo123</strong></span>
-    </div>
-    <button type="button" class="login-btn" style="margin-top:10px;background:var(--primary-dark);color:#fff;" onclick="document.getElementById('email').value='admin@demo.com';document.getElementById('password').value='demo123';" title="Auto-fill demo login details"><i class="fas fa-magic"></i> Use Demo Credentials</button>
     <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
   </form>
 
   <div class="back-link">
-    <a id="loginBackLink" href="index.html"><i class="fas fa-arrow-left"></i> Back to EduVerse</a>
+    <a href="/"><i class="fas fa-arrow-left"></i> Back to EduVerse</a>
   </div>
-  <p class="auth-fineprint">School admin? <a href="apply.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Apply for an account</a> &middot; Other portals: <a href="login/teacher.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Teacher</a>, <a href="login/student.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Student</a>, <a href="login/parent.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Parent</a></p>
 </div>
-</main>
 
-<footer class="slim-footer">
-  <div class="slim-footer-links">
-    <a href="index.html">Home</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="directory.html">Schools</a>
-    <a href="demo.html">Demo</a>
-    <a href="privacy-policy.html">Privacy</a>
-    <a href="terms-of-service.html">Terms</a>
-  </div>
-  <p style="margin:0;">&copy; <span data-year>2026</span> EduVerse Institute of Technology &amp; Management</p>
-</footer>
-
-<script>
-document.getElementById('loginForm').addEventListener('submit', doLogin);
-</script>
-<script src="js/events.js"></script>
-<script src="js/site-chrome.js"></script>
-
-<script src="js/offline-mode.js"></script>
 </body>
 </html>

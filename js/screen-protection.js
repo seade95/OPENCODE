@@ -1,4 +1,4 @@
-// EduVerse - Flexible Screen Protection
+// EDUVERSE - Flexible Screen Protection
 // Configurable protection levels: off(0), mild(1), moderate(2), strict(3)
 
 (function() {
@@ -9,7 +9,6 @@
   var _overlay = null;
   var _flashOverlay = null;
   var _devtoolsOpen = false;
-  var _devtoolsInterval = null;
 
   function getLevel() {
     try {
@@ -29,7 +28,6 @@
   window.__setProtectionLevel = function(l) {
     l = Math.max(0, Math.min(3, Math.round(l)));
     saveLevel(l);
-    if (l === 0 && _devtoolsInterval) { clearInterval(_devtoolsInterval); _devtoolsInterval = null; }
     if (_overlay) _overlay.style.display = 'none';
     if (_flashOverlay) _flashOverlay.style.display = 'none';
     var w = document.querySelector('.sp-watermark');
@@ -57,7 +55,7 @@
     '.sp-devtools-warning{position:fixed;top:0;left:0;right:0;background:#e53e3e;color:#fff;text-align:center;padding:10px 40px 10px 16px;font-size:13px;font-weight:600;z-index:999997;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}' +
     '.sp-devtools-warning .sp-dismiss{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.2);border:none;color:#fff;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;font-family:inherit}' +
     '.sp-devtools-warning .sp-dismiss:hover{background:rgba(255,255,255,0.3)}' +
-    '.sp-watermark{position:fixed;bottom:3px;right:6px;font-size:9px;color:rgba(26,58,92,0.1);z-index:99999;pointer-events:none;font-family:monospace;letter-spacing:0.5px;white-space:nowrap}' +
+    '.sp-watermark{position:fixed;bottom:3px;right:6px;font-size:9px;color:rgba(37,99,235,0.1);z-index:99999;pointer-events:none;font-family:monospace;letter-spacing:0.5px;white-space:nowrap}' +
     '.sp-no-select{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}' +
     '.sp-no-select input,.sp-no-select textarea,.sp-no-select [contenteditable]{-webkit-user-select:auto;-moz-user-select:auto;-ms-user-select:auto;user-select:auto}';
   document.head.appendChild(style);
@@ -119,7 +117,7 @@
     console.log('%c', devtools);
 
     var threshold = 160;
-    _devtoolsInterval = setInterval(function() {
+    var interval = setInterval(function() {
       if (window.outerWidth - window.innerWidth > threshold ||
           window.outerHeight - window.innerHeight > threshold) {
         if (!_devtoolsOpen) { _devtoolsOpen = true; showDevToolsWarning(); }
@@ -171,7 +169,7 @@
       var s = JSON.parse(localStorage.getItem('eduverse_session'));
       if (s && s.user) session = s.user.name || s.user.email || s.user.id;
     } catch(e) {}
-    wm.textContent = 'EduVerse ' + (session ? '| ' + session + ' ' : '') + '| ' + new Date().toLocaleDateString();
+    wm.textContent = 'EDUVERSE ' + (session ? '| ' + session + ' ' : '') + '| ' + new Date().toLocaleDateString();
     document.body.appendChild(wm);
   }
 

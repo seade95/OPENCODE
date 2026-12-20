@@ -1,4 +1,4 @@
-// EduVerse - Enhanced Features Module
+// EDUVERSE - Enhanced Features Module
 // Features: Print, Bulk Import, Term Switch, Notifications, Sort/Paginate,
 // Library, Lessons, Behavior, HR, Forum, File Repo, Analytics, Payments, i18n, ID Cards
 
@@ -6,7 +6,7 @@
 function printSection(elementId, title) {
   let content = document.getElementById(elementId);
   if (!content) { toast('Content not found', 'error'); return; }
-  var schoolName = (typeof data !== 'undefined' && data && data.schoolName) ? data.schoolName : 'EduVerse';
+  var schoolName = (typeof data !== 'undefined' && data && data.schoolName) ? data.schoolName : 'EDUVERSE';
   var printFrame = document.createElement('iframe');
   printFrame.style.cssText = 'position:absolute;width:0;height:0;border:0;';
   document.body.appendChild(printFrame);
@@ -387,7 +387,6 @@ function saveTerm() {
 }
 
 function _checkAutoTermTransition() {
-  try { if (localStorage.getItem('demoMode') === 'true') return; } catch(e) {}
   if (typeof data === 'undefined' || !data.academicTerms) return;
   var activeTerm = data.academicTerms.find(function(t) { return t.isActive; });
   if (!activeTerm) return;
@@ -1756,7 +1755,7 @@ function showPaymentPage() {
           <div class="name">Card</div>
         </div>
         <div class="method-btn" onclick="selectPaymentMethod(this, 'transfer')">
-          <div class="icon"><i class="fas fa-bank"></i></div>
+          <div class="icon"><i class="fas fa-university"></i></div>
           <div class="name">Transfer</div>
         </div>
         <div class="method-btn" onclick="selectPaymentMethod(this, 'ussd')">
@@ -1881,7 +1880,7 @@ function switchLanguage(code) {
   initLanguageSelector('stuLangSelector');
   initLanguageSelector('parentLangSelector');
   // Re-render current portal first (generates content with data-i18n attributes)
-  if (typeof currentAdmin !== 'undefined' && currentAdmin && typeof renderActivePanel === 'function') renderActivePanel();
+  if (typeof currentAdmin !== 'undefined' && currentAdmin && typeof renderAll === 'function') renderAll();
   else if (typeof currentTeacher !== 'undefined' && currentTeacher && typeof renderTeacherPortal === 'function') renderTeacherPortal();
   else if (typeof currentStudent !== 'undefined' && currentStudent && typeof renderStudentPortal === 'function') renderStudentPortal();
   else if (typeof currentParent !== 'undefined' && currentParent && typeof renderParentPortal === 'function') renderParentPortal();
@@ -1973,12 +1972,12 @@ function applyTranslations() {
 
   // 9. Update document title
   if (t.siteTitle) {
-    document.title = t.siteTitle + ' - Institute of Technology & Management';
+    document.title = t.siteTitle + ' - SCHOOL MANAGEMENT PLATFORM';
     document.querySelectorAll('.footer-top-bar .logo').forEach(function(el) {
-      var siteTitle = (typeof data !== 'undefined' && data && data.schoolName) ? data.schoolName : 'EduVerse';
+      var siteTitle = (typeof data !== 'undefined' && data && data.schoolName) ? data.schoolName : 'EDUVERSE';
       var logoUrl = '';
       try { if (data && data.schoolProfile && data.schoolProfile.logoUrl) logoUrl = data.schoolProfile.logoUrl; } catch(e) {}
-      if (el.textContent.trim().startsWith(siteTitle) || el.textContent.trim().startsWith('EduVerse')) {
+      if (el.textContent.trim().startsWith(siteTitle) || el.textContent.trim().startsWith('EDUVERSE')) {
         if (logoUrl) {
           el.innerHTML = '<img class="school-logo-img" src="' + htmlEscape(logoUrl) + '" alt="' + htmlEscape(siteTitle) + '" style="height:36px;border-radius:4px;"> ' + htmlEscape(t.siteTitle);
         } else {
@@ -1995,8 +1994,8 @@ function renderIDCards(containerId, filterType) {
   if (!container) return;
   let cards = data.idCards || [];
   if (filterType) cards = cards.filter(c => c.type === filterType || (c.type === undefined && filterType === 'student')); // fallback for old-schema student cards
-  var schoolName = (typeof data !== 'undefined' && data && data.schoolName) ? data.schoolName : 'EduVerse';
-  var schoolMotto = (typeof data !== 'undefined' && data && data.schoolMotto) ? data.schoolMotto : 'EduVerse';
+  var schoolName = (typeof data !== 'undefined' && data && data.schoolName) ? data.schoolName : 'EDUVERSE';
+  var schoolMotto = (typeof data !== 'undefined' && data && data.schoolMotto) ? data.schoolMotto : 'EDUVERSE';
   container.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
       <span style="font-size:14px;color:var(--text-light);">${cards.length} cards issued</span>
@@ -2151,18 +2150,18 @@ function printIDCard(id) {
   const person = card.type === 'teacher' ? getTeacher(card.personId) : getStudent(card.personId || card.studentId);
   const name = person?.name || 'Unknown';
   const idNum = person?.id || card.personId;
-  var schoolName = (data && data.schoolName) ? data.schoolName : 'EduVerse';
-  var schoolMotto = (data && data.schoolMotto) ? data.schoolMotto : 'EduVerse';
+  var schoolName = (data && data.schoolName) ? data.schoolName : 'EDUVERSE';
+  var schoolMotto = (data && data.schoolMotto) ? data.schoolMotto : 'EDUVERSE';
   const photoHtml = card.photoUrl
     ? `<img src="${card.photoUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
     : `${name.charAt(0).toUpperCase()}`;
   const printWin = window.open('', '_blank', 'width=400,height=600');
   printWin.document.write(`
     <!DOCTYPE html><html><head><title>ID Card</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
       body { display:flex;justify-content:center;align-items:center;min-height:100vh;background:#333;font-family:Arial,sans-serif; }
-      .id-card { width:340px;max-width:100%;background:white;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.3); }
+      .id-card { width:340px;background:white;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.3); }
       .id-card-header { background:linear-gradient(135deg,#1a3a5c,#2a5a8c);padding:24px;text-align:center;color:white; }
       .id-card-header .school-name { font-weight:700;font-size:16px; }
       .id-card-header .school-motto { font-size:11px;opacity:0.8; }

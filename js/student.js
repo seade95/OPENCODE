@@ -1,4 +1,4 @@
-// EduVerse - Student Portal Module
+// EDUVERSE - Student Portal Module
 // Results, CAT, Assignments, Fees, Activities, Attendance viewing
 
 function renderStudentPortal() {

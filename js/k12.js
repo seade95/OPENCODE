@@ -1,4 +1,4 @@
-// EduVerse - K-12 Tiered Academic Schema Module
+// EDUVERSE - K-12 Tiered Academic Schema Module
 // Comprehensive Nigerian K-12 system: Creche to SSS 3, national exams, GPA tracking
 
 // ===== 1. K-12 CONFIGURATION =====
@@ -115,11 +115,11 @@ const K12_CONFIG = {
   nationalExams: {
     ncee: { name: 'NCEE (National Common Entrance)', level: 'primary', takenBy: 'Basic 6', subjects: ['Mathematics & General Science', 'English & Social Studies', 'Quantitative & Verbal Reasoning'], maxScore: 200 },
     bece: { name: 'BECE (Basic Education Certificate Examination)', level: 'jss', takenBy: 'JSS 3', subjects: ['English Language', 'Mathematics', 'Basic Science & Technology', 'National Values Education', 'Pre-Vocational Studies', 'Cultural & Creative Arts', 'History', 'Nigerian Languages'], maxScore: 100 },
-    wassce: { name: 'WASSCE (West African Senior School Certificate)', level: 'sss', takenBy: 'SSS 3', subjects: ['English Language', 'Mathematics', 'Biology', 'Chemistry', 'Physics', 'Agricultural Science', 'Economics', 'Government', 'Literature-in-English', 'Christian Religious Studies', 'Islamic Studies', 'Civic Education', 'Further Mathematics'], maxScore: 100 },
-    neco: { name: 'NECO SSCE (National Examinations Council)', level: 'sss', takenBy: 'SSS 3', subjects: ['English Language', 'Mathematics', 'Biology', 'Chemistry', 'Physics', 'Agricultural Science', 'Economics', 'Government', 'Literature-in-English', 'Christian Religious Studies', 'Islamic Studies', 'Civic Education', 'Further Mathematics'], maxScore: 100 },
+    wassce: { name: 'WASSCE (West African Senior School Certificate)', level: 'sss', takenBy: 'SSS 3', subjects: [], maxScore: 100 },
+    neco: { name: 'NECO SSCE (National Examinations Council)', level: 'sss', takenBy: 'SSS 3', subjects: [], maxScore: 100 },
     utme: { name: 'UTME (Unified Tertiary Matriculation Examination - JAMB)', level: 'sss', takenBy: 'SSS 3', subjects: ['Use of English', 'Subject 1', 'Subject 2', 'Subject 3'], maxScore: 400 },
-    igcse: { name: 'Cambridge IGCSE', level: 'sss', takenBy: 'SSS 1-3', subjects: ['English Language', 'Mathematics', 'Combined Science', 'Business Studies', 'Information & Communication Technology', 'Literature-in-English', 'Geography', 'History', 'French', 'Spanish'], maxScore: 100 },
-    alevel: { name: 'Cambridge A-Levels', level: 'sss', takenBy: 'SSS 3', subjects: ['Mathematics', 'Further Mathematics', 'Physics', 'Chemistry', 'Biology', 'Economics', 'Accounting', 'Business Studies', 'Literature-in-English', 'History', 'Geography', 'Computer Science'], maxScore: 100 },
+    igcse: { name: 'Cambridge IGCSE', level: 'sss', takenBy: 'SSS 1-3', subjects: [], maxScore: 100 },
+    alevel: { name: 'Cambridge A-Levels', level: 'sss', takenBy: 'SSS 3', subjects: [], maxScore: 100 },
   },
 };
 
@@ -192,14 +192,21 @@ function k12CalculateDescriptiveStats(studentId, term) {
 function renderSchoolSetup() {
   var tier = data.schoolTier || 'full_k12';
   var tiers = [
-    { value: 'eccde', icon: 'fa-baby', color: '#38a169', label: 'Nursery Only', desc: 'Creche through Reception. Play-based assessment with developmental milestones tracking.', classes: 'Creche, Nursery 1 & 2, Reception' },
-    { value: 'primary', icon: 'fa-book-reader', color: '#3182ce', label: 'Basic/Primary Only', desc: 'Basic 1 through Basic 6. Continuous Assessment + Exam grading with NCEE preparation.', classes: 'Basic 1 – Basic 6 (6 classes)' },
-    { value: 'secondary', icon: 'fa-user-graduate', color: '#d69e2e', label: 'Secondary Only', desc: 'JSS 1 through SSS 3. BECE at JSS 3 + WASSCE/NECO at SSS 3 track with stream options.', classes: 'JSS 1–3, SSS 1–3 (6 classes)' },
-    { value: 'full_k12', icon: 'fa-graduation-cap', color: '#805ad5', label: 'Full K-12', desc: 'Complete Nigerian curriculum. Creche to SSS 3 with all national examinations.', classes: 'Creche – SSS 3 (15+ classes)' },
+    { value: 'eccde', icon: 'fa-baby', color: '#38a169', label: 'Nursery Only', desc: 'Creche through Reception. Play-based assessment.', classes: 'Creche, Nursery 1 & 2, Reception' },
+    { value: 'primary', icon: 'fa-book-reader', color: '#3182ce', label: 'Basic/Primary Only', desc: 'Basic 1 through Basic 6. CA + Exam grading.', classes: 'Basic 1 – Basic 6 (6 classes)' },
+    { value: 'secondary', icon: 'fa-user-graduate', color: '#d69e2e', label: 'Secondary Only', desc: 'JSS 1 through SSS 3. BECE + WASSCE track.', classes: 'JSS 1–3, SSS 1–3 (6 classes)' },
+    { value: 'full_k12', icon: 'fa-graduation-cap', color: '#805ad5', label: 'Full K-12', desc: 'Complete Nigerian curriculum. Creche to SSS 3.', classes: 'Creche – SSS 3 (15+ classes)' },
+    { value: 'tertiary', icon: 'fa-university', color: '#e53e3e', label: 'Tertiary / Higher Ed', desc: 'University, polytechnic, or college. Semester-based GPA system.', classes: '100 Level – 500 Level (5 levels)' },
   ];
 
   // Build graduation options based on tier
   function getGradOptions() {
+    if (tier === 'tertiary') {
+      return ['100 Level', '200 Level', '300 Level', '400 Level', '500 Level'].map(function(l) {
+        var sel = data.schoolProfile && data.schoolProfile.graduationClass === l;
+        return '<option value="' + l + '"' + (sel ? ' selected' : '') + '>' + l + ' — Graduates at ' + l + '</option>';
+      }).join('');
+    }
     if (tier === 'eccde') {
       return '<option value="Reception" ' + ((data.schoolProfile && data.schoolProfile.graduationClass === 'Reception') ? 'selected' : '') + '>Reception — Graduates at Reception</option>';
     }
@@ -276,7 +283,7 @@ function selectSchoolTier(value) {
   // Update UI without saving
   renderSchoolSetup();
   toast('Selected: ' + (function() {
-    var map = { eccde: 'Nursery Only', primary: 'Basic/Primary Only', secondary: 'Secondary Only', full_k12: 'Full K-12' };
+    var map = { eccde: 'Nursery Only', primary: 'Basic/Primary Only', secondary: 'Secondary Only', full_k12: 'Full K-12', tertiary: 'Tertiary / Higher Ed' };
     return map[value] || value;
   })());
 }
@@ -289,6 +296,9 @@ function saveSchoolSetup() {
 
   // Update graduation threshold options
   if (!data.schoolProfile) data.schoolProfile = {};
+  if (tier === 'tertiary' && (!data.schoolProfile.graduationClass || data.schoolProfile.graduationClass.indexOf('Level') < 0)) {
+    data.schoolProfile.graduationClass = '500 Level';
+  }
   if (tier === 'eccde') data.schoolProfile.graduationClass = 'Reception';
   if (tier === 'secondary' && (!data.schoolProfile.graduationClass || data.schoolProfile.graduationClass.indexOf('SSS') < 0)) {
     data.schoolProfile.graduationClass = 'SSS 3';
@@ -296,7 +306,7 @@ function saveSchoolSetup() {
 
   saveData();
   toast('Institution type set to "' + (function() {
-    var map = { eccde: 'Nursery Only', primary: 'Basic/Primary Only', secondary: 'Secondary Only', full_k12: 'Full K-12' };
+    var map = { eccde: 'Nursery Only', primary: 'Basic/Primary Only', secondary: 'Secondary Only', full_k12: 'Full K-12', tertiary: 'Tertiary / Higher Ed' };
     return map[tier] || tier;
   })() + '". ' + classes.length + ' class(es) provisioned.');
   logActivity('Changed institution type to ' + tier);
@@ -311,6 +321,7 @@ function saveGraduationLevel() {
 }
 
 function getClassesForTier(tier) {
+  if (tier === 'tertiary') return ['100 Level', '200 Level', '300 Level', '400 Level', '500 Level'];
   var c = K12_CONFIG.tiers;
   switch (tier) {
     case 'eccde': return [...c.eccde.classes];
@@ -378,6 +389,31 @@ function renderTierOverview() {
   if (!container) return;
   var tier = data.schoolTier || 'full_k12';
   var t = K12_CONFIG.tiers;
+
+  if (tier === 'tertiary') {
+    container.innerHTML =
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;">' +
+      '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;">' +
+      '<div style="font-size:28px;color:#e53e3e;margin-bottom:8px;"><i class="fas fa-university"></i></div>' +
+      '<h4 style="font-weight:600;font-size:14px;">Undergraduate</h4>' +
+      '<p style="font-size:12px;color:var(--text-light);">5 levels (100–500)</p>' +
+      '<p style="font-size:12px;color:var(--text-light);">Semester-based GPA system</p>' +
+      '</div>' +
+      '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;">' +
+      '<div style="font-size:28px;color:#3182ce;margin-bottom:8px;"><i class="fas fa-calculator"></i></div>' +
+      '<h4 style="font-weight:600;font-size:14px;">GPA Calculation</h4>' +
+      '<p style="font-size:12px;color:var(--text-light);">5.0 scale, per-semester</p>' +
+      '<p style="font-size:12px;color:var(--text-light);">CGPA cumulative tracking</p>' +
+      '</div>' +
+      '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:16px;">' +
+      '<div style="font-size:28px;color:#38a169;margin-bottom:8px;"><i class="fas fa-users"></i></div>' +
+      '<h4 style="font-weight:600;font-size:14px;">Departments</h4>' +
+      '<p style="font-size:12px;color:var(--text-light);">Configure faculties & departments</p>' +
+      '<p style="font-size:12px;color:var(--text-light);">Program-based enrollment</p>' +
+      '</div>' +
+      '</div>';
+    return;
+  }
 
   container.innerHTML =
     '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;">' +
@@ -565,7 +601,7 @@ function renderExamModules() {
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;">
       ${Object.entries(K12_CONFIG.nationalExams).map(([key, exam]) => `
         <div class="card" style="padding:20px;cursor:pointer;transition:var(--transition);" onclick="showExamPanel('${key}')" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='#e2e8f0'">
-          <div style="font-size:28px;margin-bottom:8px;"><i class="fas ${key === 'ncee' ? 'fa-door-open' : key === 'bece' ? 'fa-certificate' : key === 'wassce' ? 'fa-scroll' : key === 'neco' ? 'fa-file-alt' : key === 'utme' ? 'fa-laptop' : key === 'igcse' ? 'fa-globe' : key === 'alevel' ? 'fa-scroll' : 'fa-school'}"></i></div>
+          <div style="font-size:28px;margin-bottom:8px;"><i class="fas ${key === 'ncee' ? 'fa-door-open' : key === 'bece' ? 'fa-certificate' : key === 'wassce' ? 'fa-scroll' : key === 'neco' ? 'fa-file-alt' : key === 'utme' ? 'fa-laptop' : key === 'igcse' ? 'fa-globe' : 'fa-university'}"></i></div>
           <h4 style="font-weight:600;font-size:14px;margin-bottom:4px;">${exam.name}</h4>
           <p style="font-size:12px;color:var(--text-light);">Taken by ${exam.takenBy} · Max ${exam.maxScore} pts</p>
         </div>
@@ -674,11 +710,7 @@ function showEditExamRegModal(examType, studentId) {
   `);
 }
 
-// ===== 7. UTME CBT MOCK INTERFACE (JAMB) =====
-function getUTMESubjects() {
-  return ['Use of English', 'Subject 1', 'Subject 2', 'Subject 3'];
-}
-
+// ===== 7. UTME CBT MOCK INTERFACE =====
 function renderUTMEMock() {
   const container = document.getElementById('admin-utmemock');
   if (!container) return;
@@ -686,8 +718,8 @@ function renderUTMEMock() {
   const regs = (data.examRegistrations || []).filter(r => r.examType === 'utme');
   container.innerHTML = `
     <div style="margin-bottom:24px;">
-      <h2 style="font-size:22px;font-weight:700;color:var(--primary);"><i class="fas fa-laptop-code"></i> UTME CBT Mock Interface (JAMB)</h2>
-      <p style="color:var(--text-light);">JAMB-style computer-based test mock scores and predictive tracking (max 400).</p>
+      <h2 style="font-size:22px;font-weight:700;color:var(--primary);"><i class="fas fa-laptop-code"></i> UTME CBT Mock Interface</h2>
+      <p style="color:var(--text-light);">JAMB-style computer-based test mock scores and predictive tracking (max 400)</p>
     </div>
     <div class="card" style="padding:20px;">
       ${sss3.length
@@ -698,114 +730,39 @@ function renderUTMEMock() {
             const total = Object.values(subjects).reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
             return `<tr><td><strong>${s.name}</strong></td>
               <td>${reg?.regNumber || '-'}</td>
-              <td><input type="number" class="ev-utme-input" data-sid="${s.id}" data-subj="Use of English" value="${subjects['Use of English'] || ''}" min="0" max="100" placeholder="0"></td>
-              <td><input type="number" class="ev-utme-input" data-sid="${s.id}" data-subj="Subject 1" value="${subjects['Subject 1'] || ''}" min="0" max="100" placeholder="0"></td>
-              <td><input type="number" class="ev-utme-input" data-sid="${s.id}" data-subj="Subject 2" value="${subjects['Subject 2'] || ''}" min="0" max="100" placeholder="0"></td>
-              <td><input type="number" class="ev-utme-input" data-sid="${s.id}" data-subj="Subject 3" value="${subjects['Subject 3'] || ''}" min="0" max="100" placeholder="0"></td>
+              <td><input type="number" class="utme-input" data-sid="${s.id}" data-subj="English" value="${subjects.English || ''}" min="0" max="100" style="width:65px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px;"></td>
+              <td><input type="number" class="utme-input" data-sid="${s.id}" data-subj="Subject1" value="${subjects.Subject1 || ''}" min="0" max="100" style="width:65px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px;"></td>
+              <td><input type="number" class="utme-input" data-sid="${s.id}" data-subj="Subject2" value="${subjects.Subject2 || ''}" min="0" max="100" style="width:65px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px;"></td>
+              <td><input type="number" class="utme-input" data-sid="${s.id}" data-subj="Subject3" value="${subjects.Subject3 || ''}" min="0" max="100" style="width:65px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:4px;"></td>
               <td><strong id="utme-total-${s.id}">${total || '-'}</strong></td>
               <td><button class="btn btn-sm btn-primary" onclick="saveUTMEScores('${s.id}')"><i class="fas fa-save"></i></button></td>
             </tr>`;
           }).join('')}
         </tbody></table>`
-        : '<p class="empty-state">No SSS 3 students found</p>'}
+        : '<p class="empty-state">No SSS 3 students found</p>'
+      }
       <button class="btn btn-primary" style="margin-top:12px;" onclick="saveAllUTMEScores()"><i class="fas fa-save"></i> Save All UTME Scores</button>
     </div>`;
 }
 
 function saveUTMEScores(studentId) {
-  const inputs = document.querySelectorAll(`.ev-utme-input[data-sid="${studentId}"]`);
+  const inputs = document.querySelectorAll(`.utme-input[data-sid="${studentId}"]`);
   const scores = {};
-  let hasError = false;
-  let errorMsg = '';
-
-  // Validate each subject input: must be a number between 0 and 100
-  inputs.forEach(inp => {
-    const value = inp.value;
-    const num = parseInt(value, 10);
-
-    if (isNaN(num) || num < 0 || num > 100) {
-      hasError = true;
-      errorMsg = `Please enter a valid score between 0 and 100 for "${inp.dataset.subj}"`;
-      inp.classList.add('invalid');
-      inp.style.borderColor = '#ef4444';
-      inp.style.boxShadow = '0 0 0 2px rgba(239, 68, 68, 0.1)';
-    } else {
-      // Valid score — reset any previous invalid styling
-      inp.classList.remove('invalid');
-      inp.style.borderColor = '';
-      inp.style.boxShadow = '';
-      scores[inp.dataset.subj] = num;
-    }
-  });
-
-  // If any validation error, focus first invalid input and show feedback
-  if (hasError) {
-    // Find first invalid input and focus it
-    const firstInvalid = inputs.find(inp => {
-      const v = parseInt(inp.value, 10);
-      return isNaN(v) || v < 0 || v > 100;
-    });
-    if (firstInvalid) firstInvalid.focus();
-
-    toast(errorMsg, 'error');
-    return;
-  }
-
-  // Compute total from valid scores
+  inputs.forEach(inp => scores[inp.dataset.subj] = parseInt(inp.value, 10) || 0);
   const total = Object.values(scores).reduce((a, b) => a + b, 0);
-
-  // Cap total at 400 (the UTME max) — forgiving approach
-  const finalTotal = total > 400 ? 400 : total;
-
   if (!data.examRegistrations) data.examRegistrations = [];
   let reg = data.examRegistrations.find(r => r.examType === 'utme' && r.studentId === studentId);
-  if (reg) { reg.subjectScores = scores; reg.score = finalTotal; }
-  else data.examRegistrations.push({ examType: 'utme', studentId, regNumber: '', subjectScores: scores, score: finalTotal });
-
+  if (reg) { reg.subjectScores = scores; reg.score = total; }
+  else data.examRegistrations.push({ examType: 'utme', studentId, regNumber: '', subjectScores: scores, score: total });
   saveData();
-  var _ut = document.getElementById(`utme-total-${studentId}`); if (_ut) _ut.textContent = finalTotal;
-
-  toast(`UTME scores saved for ${getStudent(studentId)?.name} — Total: ${finalTotal}/400`, 'success');
+  var _ut = document.getElementById(`utme-total-${studentId}`); if (_ut) _ut.textContent = total;
+  toast(`UTME scores saved for ${getStudent(studentId)?.name}`);
 }
 
 function saveAllUTMEScores() {
   const sss3 = data.students.filter(s => s.class === 'SSS 3');
   sss3.forEach(s => saveUTMEScores(s.id));
   toast('All UTME scores saved');
-}
-
-// Student portal: open the UTME mock for a student (main user of this exam)
-function startUTMEMock(studentId) {
-  const exam = K12_CONFIG.nationalExams.utme;
-  const s = getStudent(studentId);
-  const subjects = getUTMESubjects();
-  const reg = (data.examRegistrations || []).find(r => r.examType === 'utme' && r.studentId === studentId);
-  const scores = reg?.subjectScores || {};
-  let body = '<div style="display:grid;gap:12px;">';
-  body += `<p style="margin:0;font-size:13px;color:var(--text-light);">UTME (JAMB) mock interface — max score ${exam.maxScore}. Use of English plus three subjects.</p>`;
-  subjects.forEach(function(subj) {
-    body += `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--bg-subtle);border-radius:8px;">
-      <span style="font-size:13px;font-weight:600;">${subj}</span>
-      <input type="number" class="ev-utme-input" data-sid="${studentId}" data-subj="${subj}" value="${scores[subj] || ''}" min="0" max="100" placeholder="0">
-    </div>`;
-  });
-  body += '</div>';
-  openModal(`<h3 style="font-size:18px;font-weight:700;color:var(--primary);"><i class="fas fa-laptop-code"></i> UTME Mock — ${s?.name || studentId}</h3>` + body + `<div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveUTMEScores('${studentId}')"><i class="fas fa-save"></i> Submit Scores</button></div>`);
-
-  // Initialize input validation event listeners — reset invalid styling when user types
-  const utmeInputs = document.querySelectorAll(`.ev-utme-input[data-sid="${studentId}"]`);
-  utmeInputs.forEach(inp => {
-    inp.addEventListener('input', function() {
-      if (this.classList.contains('invalid')) {
-        const num = parseInt(this.value, 10);
-        if (!isNaN(num) && num >= 0 && num <= 100) {
-          this.classList.remove('invalid');
-          this.style.borderColor = '';
-          this.style.boxShadow = '';
-        }
-      }
-    });
-  });
 }
 
 // ===== 8. STUDENT PORTAL INTEGRATION =====
@@ -840,27 +797,16 @@ function renderStudentExamRegistrations() {
   const container = document.getElementById('stuExamRegs');
   if (!container) return;
   const regs = (data.examRegistrations || []).filter(r => r.studentId === s.id);
-  if (!regs.length) {
-    // JAMB UTME mock is open to SSS 3 students as the main users of this exam
-    if (s.class === 'SSS 3') {
-      container.innerHTML = `<div class="card" style="padding:16px;margin-bottom:16px;">
-        <h4 style="font-weight:600;font-size:15px;margin-bottom:8px;"><i class="fas fa-laptop-code"></i> JAMB UTME Mock</h4>
-        <p style="font-size:13px;color:var(--text-light);margin-bottom:12px;">UTME (Unified Tertiary Matriculation Examination - JAMB) mock interface &mdash; max score ${K12_CONFIG.nationalExams.utme.maxScore}. Use of English plus three subjects.</p>
-        <button class="btn btn-primary btn-sm" onclick="startUTMEMock('${s.id}')"><i class="fas fa-laptop-code"></i> Take UTME Mock</button>
-      </div>`;
-    } else { container.innerHTML = ''; }
-    return;
-  }
+  if (!regs.length) { container.innerHTML = ''; return; }
   container.innerHTML = `<div class="card" style="padding:16px;margin-bottom:16px;">
     <h4 style="font-weight:600;font-size:15px;margin-bottom:12px;"><i class="fas fa-scroll"></i> External Exam Registrations</h4>
     <div style="display:grid;gap:8px;">
       ${regs.map(r => {
         const exam = K12_CONFIG.nationalExams[r.examType];
         const grade = r.score != null ? k12GetGradeForExam(r.examType, r.score) : '-';
-        return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--bg-subtle);border-radius:6px;font-size:13px;flex-wrap:wrap;">
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f7fafc;border-radius:6px;font-size:13px;">
           <span><strong>${exam?.name || r.examType}</strong> ${r.regNumber ? '· ' + r.regNumber : ''}</span>
           <span>Score: ${r.score != null ? r.score + '/' + (exam?.maxScore || '') : 'Not taken'} · Grade: ${grade}</span>
-          ${r.examType === 'utme' ? `<button class="btn btn-primary btn-sm" onclick="startUTMEMock('${r.studentId}')" style="margin-left:8px;"><i class="fas fa-laptop-code"></i> Take UTME Mock</button>` : ''}
         </div>`;
       }).join('')}
     </div>
@@ -961,8 +907,8 @@ function printStudentReportCard() {
 function k12GenerateReportCardHTML(studentId, term) {
   const student = getStudent(studentId);
   if (!student) return '<p class="empty-state">Student not found</p>';
-  var schoolName = (data && data.schoolName) ? data.schoolName : 'EduVerse';
-  var schoolMotto = (data && data.schoolMotto) ? data.schoolMotto : 'EduVerse';
+  var schoolName = (data && data.schoolName) ? data.schoolName : 'EDUVERSE';
+  var schoolMotto = (data && data.schoolMotto) ? data.schoolMotto : 'EDUVERSE';
   var schoolLogoUrl = '';
   try { if (data && data.schoolProfile && data.schoolProfile.logoUrl) schoolLogoUrl = data.schoolProfile.logoUrl; } catch(e) {}
   const tier = getClassTier(student.class);
