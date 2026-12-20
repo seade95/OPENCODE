@@ -1,4 +1,4 @@
-# EduVerse - Netlify Redirects
+# EDUVERSE - Netlify Redirects
 # Serves index.html for all SPA routes
 
 /superadmin    /superadmin.html   200

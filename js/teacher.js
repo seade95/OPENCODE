@@ -1,4 +1,4 @@
-// EduVerse - Teacher Portal Module
+// EDUVERSE - Teacher Portal Module
 // Dashboard, assignments, class roster management
 
 function renderTeacherPortal() {

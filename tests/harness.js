@@ -9,7 +9,7 @@ function createElement(tag) {
   return {
     tagName: tag.toUpperCase(),
     style: {},
-    classList: { add: () => {}, remove: () => {}, contains: () => false, toggle: () => {} },
+    classList: { add: () => {}, remove: () => {}, contains: () => false },
     addEventListener: mockAddEventListener,
     appendChild: () => {},
     setAttribute: () => {},
@@ -32,7 +32,7 @@ global.document = {
   createElement,
   createElementNS: () => createElement('div'),
   createTextNode: () => ({}),
-  body: { appendChild: () => {}, addEventListener: mockAddEventListener, style: {}, classList: { add: () => {}, remove: () => {}, contains: () => false, toggle: () => {} } },
+  body: { appendChild: () => {}, addEventListener: mockAddEventListener, style: {} },
   documentElement: { style: {} },
   head: { appendChild: () => {}, querySelector: () => null },
   addEventListener: mockAddEventListener,
@@ -101,13 +101,7 @@ const EXPORT_KEY = '__ediverse';
 function loadProjectFiles() {
   const baseDir = path.join(__dirname, '..', 'js');
   const files = ['data.js', 'ui.js', 'admin.js', 'teacher.js', 'student.js',
-    'features/timetable.js', 'features/hostel.js', 'features/calendar.js', 'features/website.js',
-    'features/cbt.js', 'features/scoregrid.js', 'features/aitools.js', 'features/misc-features.js',
-    'features/gateway-features.js',
-    'features2.js', 'k12.js', 'admission.js', 'system.js', 'multitenant.js', 'eduverse.js',
-    'namespace.js', 'superadmin.js', 'alumni.js', 'schoolprofile.js', 'report-builder.js',
-    'payment-gateway.js', 'exam-simulation.js', 'activity-games.js', 'subscription.js',
-    'feature-upgrades.js', 'handwriting-ocr.js', 'teacher-upload.js', 'screen-protection.js', 'app.js'];
+    'features.js', 'features2.js', 'k12.js', 'admission.js', 'system.js', 'multitenant.js', 'eduverse.js', 'app.js'];
 
   const combined = files.map(f => fs.readFileSync(path.join(baseDir, f), 'utf8')).join('\n');
 
@@ -124,30 +118,17 @@ function loadProjectFiles() {
       K12_CONFIG,
       getTenants, saveTenants, createTenant, getSuperAdmin, saveSuperAdmin,
       createSuperAdmin, verifySuperAdmin, getTenantDataKey, genTenantId,
-      sanitizeTenantsForCloud, buildPublicSchoolDoc, PUBLIC_SCHOOL_KEYS,
       getDataKey, __saveCurrentData,
       eduverseUser, eduverseSignup, eduverseLogin, eduverseLogout,
       getMySchools, getMembershipForSchool, createSchoolPage,
       addFeedEntry, migrateLegacyUsers,
-      getPlatformConfig, savePlatformConfig, getDefaultPlatformConfig, formatAmount,
-      getSchoolProfile, spUpdate,
-      REPORT_SOURCES, computeReportData,
-      getGatewayConfig, getGatewayProvider, isGatewayActive, generatePaymentRef,
-      getDefaultSimQuestions,
-      renderWhatsAppGateway, waNormalizePhone, waBuildLink, waGetPhoneFromContact,
-      gateResolvePerson, vbAccountNumber, vbEnsureAccounts,
-      renderGateScanner, renderVirtualBank,
-      deleteTimetableRoom, renderTimetableAdmin, detectTimetableConflicts,
-      ACTIVITY_GAMES, GAME_CONTENT,
-      _isPremium: window._isPremium, _isFree: window._isFree,
-      EduVerse: window.EduVerse,
     };
   `;
 
   try {
     // Clean up previous definitions that might conflict
     try { delete global.window.__data; } catch(e) {}
-    new Function(combined + exportCode + '\ndata = loadData();')();
+    new Function(combined + exportCode)();
   } catch (e) {
     console.error('Error loading combined JS:', e.message);
   }

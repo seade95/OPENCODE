@@ -48,14 +48,7 @@ function copySchoolLink() {
   input.select();
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(input.value).then(function() {
-        showToast('School link copied!');
-      }).catch(function() {
-        try {
-          document.execCommand('copy');
-          showToast('School link copied!');
-        } catch (e) { showToast('Press Ctrl+C to copy'); }
-      });
+      navigator.clipboard.writeText(input.value).then(function() { showToast('School link copied!'); });
     } else {
       document.execCommand('copy');
       showToast('School link copied!');
@@ -111,7 +104,7 @@ function renderSchoolProfile() {
     + '<div class="form-row"><label>Curriculum</label><input type="text" value="' + esc(prof.curriculumLabel || '') + '" placeholder="e.g. Nigerian Curriculum" oninput="spUpdate(\'curriculumLabel\',this.value)"></div>'
     + '<div class="form-row"><label>Operating Hours</label><input type="text" value="' + esc(prof.operatingHours || '') + '" placeholder="e.g. Mon-Fri 8am-3pm" oninput="spUpdate(\'operatingHours\',this.value)"></div>'
     + '<div class="form-row"><label>Term Names (comma separated)</label><input type="text" value="' + esc((prof.termNames || ['Term 1','Term 2','Term 3']).join(', ')) + '" oninput="spUpdate(\'termNames\',this.value.split(\', \').map(function(s){return s.trim()}))"></div>'
-    + '<div class="form-row"><label>Watermark Text (ID cards, certificates)</label><input type="text" value="' + esc(prof.watermarkText || '') + '" placeholder="e.g. EduVerse" oninput="spUpdate(\'watermarkText\',this.value)"></div>'
+    + '<div class="form-row"><label>Watermark Text (ID cards, certificates)</label><input type="text" value="' + esc(prof.watermarkText || '') + '" placeholder="e.g. EDUVERSE" oninput="spUpdate(\'watermarkText\',this.value)"></div>'
     + '</div></div>'
 
     // Branding & Appearance
@@ -264,7 +257,6 @@ function renderSchoolProfile() {
 }
 
 function esc(s) {
-  if (typeof htmlEscape === 'function') return htmlEscape(s);
   if (!s) return '';
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 }
@@ -452,7 +444,7 @@ function renderThemeEditor() {
   var prof = getSchoolProfile();
   var t = prof.theme || {};
   var colors = [
-    { key: 'primaryColor', label: 'Primary Color', def: '#1a3a5c' },
+    { key: 'primaryColor', label: 'Primary Color', def: '#2563eb' },
     { key: 'accentColor', label: 'Accent Color', def: '#fbbf24' },
     { key: 'successColor', label: 'Success Color', def: '#38a169' },
     { key: 'infoColor', label: 'Info Color', def: '#3182ce' }
@@ -560,29 +552,27 @@ function removeCustomDomain(index) {
 function renderLandingPageSections() {
   var prof = getSchoolProfile();
 
-  // One-time migration: replace old branding strings in profile data (MUST run before renders)
+  renderHeroSlides();
+  renderSocialLinks();
+  applyTheme();
+
+  // One-time migration: replace old branding strings in profile data
   var needsSave = false;
   function migrateBranding(obj) {
-    if (typeof obj === 'string' && obj.includes('OMOLOLA')) { needsSave = true; return obj.replace(/OMOLOLA\s*INTERNATIONAL\s*SCHOOLS?/gi, 'EduVerse Institute of Technology & Management').replace(/OMOLOLA/gi, 'EduVerse'); }
-    if (typeof obj === 'string' && obj.includes('Demo International School')) { needsSave = true; return obj.replace(/Demo International School/g, 'EduVerse'); }
+    if (typeof obj === 'string' && obj.includes('OMOLOLA')) { needsSave = true; return obj.replace(/OMOLOLA\s*INTERNATIONAL\s*SCHOOLS?/gi, 'EDUVERSE - SCHOOL MANAGEMENT PLATFORM').replace(/OMOLOLA/gi, 'EDUVERSE'); }
     if (Array.isArray(obj)) { for (var i = 0; i < obj.length; i++) obj[i] = migrateBranding(obj[i]); return obj; }
     if (obj && typeof obj === 'object') { for (var k in obj) obj[k] = migrateBranding(obj[k]); return obj; }
     return obj;
   }
   // Clean schoolProfile, schoolName, and schoolMotto
   prof = migrateBranding(prof);
-  if (data.schoolName && typeof data.schoolName === 'string' && (data.schoolName.includes('OMOLOLA') || data.schoolName.includes('Demo International School'))) {
+  if (data.schoolName && typeof data.schoolName === 'string' && data.schoolName.includes('OMOLOLA')) {
     data.schoolName = migrateBranding(data.schoolName); needsSave = true;
   }
-  if (data.schoolMotto && typeof data.schoolMotto === 'string' && (data.schoolMotto.includes('OMOLOLA') || data.schoolMotto.includes('Demo International School'))) {
+  if (data.schoolMotto && typeof data.schoolMotto === 'string' && data.schoolMotto.includes('OMOLOLA')) {
     data.schoolMotto = migrateBranding(data.schoolMotto); needsSave = true;
   }
   if (needsSave) { data.schoolProfile = prof; saveData(); }
-
-  // Now render with migrated data
-  renderHeroSlides();
-  renderSocialLinks();
-  applyTheme();
 
   // Use tenant name as fallback for school name
   var schoolName = prof.schoolName || '';
@@ -596,7 +586,7 @@ function renderLandingPageSections() {
       }
     } catch(e) {}
   }
-  if (!schoolName) schoolName = 'EduVerse';
+  if (!schoolName) schoolName = 'EDUVERSE';
 
   // Nav school name
   var navName = document.getElementById('navSchoolName');
@@ -604,30 +594,20 @@ function renderLandingPageSections() {
 
   // School logo — update all .school-logo-img elements
   var logoUrl = getSchoolLogoUrl();
-  var hasActiveTenant = false;
-  try { hasActiveTenant = !!localStorage.getItem('activeTenant'); } catch(e) {}
-  if (hasActiveTenant) {
-    document.querySelectorAll('.school-logo-img').forEach(function(img) {
-      if (logoUrl) {
-        img.src = logoUrl;
-        img.style.display = '';
-      } else {
-        img.style.display = 'none';
-      }
-    });
-  }
+  document.querySelectorAll('.school-logo-img').forEach(function(img) {
+    if (logoUrl) {
+      img.src = logoUrl;
+      img.style.display = '';
+    } else {
+      img.style.display = 'none';
+    }
+  });
 
-  // Always hide super admin cog from public view
-  var sac = document.getElementById('superAdminCog');
-  if (sac) sac.style.display = 'none';
-
-  // On school profiles: also hide platform join buttons
-  if (hasActiveTenant) {
-    ['navJoinBtn', 'heroJoinBtn'].forEach(function(id) {
-      var b = document.getElementById(id);
-      if (b) b.style.display = 'none';
-    });
-  }
+  // Hide EDUVERSE platform & super admin buttons on school profiles
+  ['navJoinBtn', 'heroJoinBtn', 'superAdminCog'].forEach(function(id) {
+    var b = document.getElementById(id);
+    if (b) b.style.display = 'none';
+  });
 
   // Update auth-gated elements on landing page
   if (typeof updateAuthGating === 'function') updateAuthGating();
@@ -735,16 +715,13 @@ function renderLandingPageSections() {
   var tGrid = document.getElementById('testimonialsGrid');
   if (tGrid && prof.testimonials) {
     if (prof.testimonials.length) {
-      var tColors = ['#1a3a5c','#7c3aed','#059669','#d97706','#dc2626','#0891b2'];
-      tGrid.innerHTML = prof.testimonials.map(function(t, ti) {
-        var initial = (t.name || '?')[0].toUpperCase();
-        var ci = ti % tColors.length;
-        return '<div class="testimonial-card" style="--avatar-bg:' + tColors[ci] + '">'
-          + '<div class="stars" style="display:flex;gap:2px;font-size:14px;color:#f59e0b;">'
-          + '<i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>'
-          + '<p class="quote">"' + esc(t.text) + '"</p>'
-          + '<div class="author"><div class="avatar" style="background:linear-gradient(135deg,' + tColors[ci] + ',' + tColors[ci] + 'cc);">' + initial + '</div>'
-          + '<div><div class="name">' + esc(t.name) + '</div><div class="role">' + esc(t.role || '') + '</div></div></div></div>';
+      tGrid.innerHTML = prof.testimonials.map(function(t) {
+        var avatar = '<i class="fas fa-user"></i>';
+        if (t.role && t.role.toLowerCase().includes('student')) avatar = '<i class="fas fa-user-graduate"></i>';
+        else if (t.role && t.role.toLowerCase().includes('teacher')) avatar = '<i class="fas fa-chalkboard-teacher"></i>';
+        else if (t.role && t.role.toLowerCase().includes('parent')) avatar = '<i class="fas fa-user-tie"></i>';
+        return '<div class="testimonial-card"><div class="avatar">' + avatar + '</div><div class="name">' + esc(t.name) + '</div>'
+          + '<div class="role">' + esc(t.role || '') + '</div><div class="text">' + esc(t.text) + '</div></div>';
       }).join('');
     } else {
       tGrid.innerHTML = '<p class="empty-state" style="text-align:center;padding:40px;">No testimonials yet.</p>';
@@ -753,7 +730,7 @@ function renderLandingPageSections() {
 
   // Footer about & contact
   var footerAbout = document.getElementById('footerAboutText');
-  if (footerAbout) footerAbout.textContent = prof.aboutText || 'EduVerse Institute of Technology & Management is committed to providing quality education that nurtures academic excellence, character development, and lifelong learning skills in every student.';
+  if (footerAbout) footerAbout.textContent = prof.aboutText || 'EDUVERSE - SCHOOL MANAGEMENT PLATFORM is committed to providing quality education that nurtures academic excellence, character development, and lifelong learning skills in every student.';
   var footerContact = document.getElementById('footerContact');
   if (footerContact) {
     footerContact.innerHTML = '<strong><i class="fa fa-map-marker"></i></strong> ' + esc(prof.contactAddress || '') + '<br>'
@@ -764,8 +741,8 @@ function renderLandingPageSections() {
   // Section titles
   if (schoolName) {
     document.querySelectorAll('.section-title p').forEach(function(p) {
-      if (p.textContent.includes('EduVerse')) {
-        p.textContent = p.textContent.replace(/EduVerse/g, schoolName);
+      if (p.textContent.includes('EDUVERSE')) {
+        p.textContent = p.textContent.replace(/EDUVERSE/g, schoolName);
       }
     });
   }
@@ -796,14 +773,14 @@ function renderHeroSlides() {
     { el: document.getElementById('heroSlide1'), title: document.getElementById('heroTitle1'), sub: document.getElementById('heroSubtitle1'), badge: document.getElementById('heroBadge1'), img: (prof.heroImages && prof.heroImages[1]) || 'images/hero/slide2.jpg' },
     { el: document.getElementById('heroSlide2'), title: document.getElementById('heroTitle2'), sub: document.getElementById('heroSubtitle2'), badge: document.getElementById('heroBadge2'), img: (prof.heroImages && prof.heroImages[2]) || 'images/hero/slide3.jpg' }
   ];
-  var names = (prof.schoolName || 'EduVerse').split(' ');
+  var names = (prof.schoolName || 'EDUVERSE').split(' ');
   slides.forEach(function(s, i) {
     if (!s.el) return;
     if (s.img) s.el.style.backgroundImage = 'linear-gradient(135deg, rgba(15,36,64,0.35), rgba(26,58,92,0.25)), url(\'' + s.img + '\')';
     if (i === 0) {
       if (s.title) s.title.innerHTML = (prof.heroTitle || 'Shape Your Future') + ' <span>' + (names[0] || 'With Us') + '</span>';
       if (s.sub) s.sub.textContent = prof.heroSubtitle || 'Empowering students with world-class education.';
-      if (s.badge) s.badge.innerHTML = '<i class="fas fa-star"></i> ' + (prof.schoolName || 'EduVerse');
+      if (s.badge) s.badge.innerHTML = '<i class="fas fa-star"></i> ' + (prof.schoolName || 'EDUVERSE');
     } else if (i === 1) {
       if (s.title) s.title.innerHTML = (names.length > 1 ? names.slice(1).join(' ') : 'Your School') + ', <span>Your Way</span>';
       if (s.sub) s.sub.textContent = 'Manage students, teachers, fees, and results — all from one unified platform.';
@@ -867,7 +844,7 @@ function renderSchoolInfo() {
   if (logoImg && prof.logoUrl) logoImg.src = prof.logoUrl;
   // School name in branding
   var nameEls = document.querySelectorAll('.school-name-display');
-  nameEls.forEach(function(el) { el.textContent = prof.schoolName || 'EduVerse'; });
+  nameEls.forEach(function(el) { el.textContent = prof.schoolName || 'EDUVERSE'; });
 }
 
 // ===== Render Branding (font, border-radius, favicon, custom CSS) =====
@@ -1029,7 +1006,7 @@ function renderFooterDetails() {
   var footerBottom = document.querySelector('.footer-bottom p');
   if (footerBottom) {
     var year = new Date().getFullYear();
-    var name = prof.schoolName || 'EduVerse Institute of Technology & Management';
+    var name = prof.schoolName || 'EDUVERSE - SCHOOL MANAGEMENT PLATFORM';
     footerBottom.innerHTML = '&copy; ' + year + ' ' + esc(name) + ' ' + (prof.foundingYear ? ' (Est. ' + prof.foundingYear + ')' : '') + '. All rights reserved.';
   }
   // Map embed
@@ -1118,7 +1095,7 @@ function renderCBTSection() {
   sec.style.display = '';
   var features = cbt.features || [];
   var exams = cbt.upcomingExams || [];
-  var schoolName = prof.schoolName || 'EduVerse';
+  var schoolName = prof.schoolName || 'EDUVERSE';
   var slug = '';
   try {
     var activeTenant = localStorage.getItem('activeTenant');
@@ -1238,265 +1215,12 @@ function subscribeNewsletter(input) {
   showToast('Subscribed successfully! Check your inbox.');
   // Notify admin via mailto
   var subj = encodeURIComponent('New Newsletter Subscriber');
-  var body = encodeURIComponent('New subscriber: ' + email + '\nTotal subscribers: ' + subs.length + '\n\nSent from EduVerse platform.');
+  var body = encodeURIComponent('New subscriber: ' + email + '\nTotal subscribers: ' + subs.length + '\n\nSent from EDUVERSE platform.');
   window.open('mailto:' + NOTIFY_EMAIL + '?subject=' + subj + '&body=' + body, '_blank');
-}
-
-// ===== School Setup Wizard (Onboarding) =====
-var SETUP_WIZARD_KEY = '_setupWizardDone';
-
-function needsSetupWizard() {
-  if (localStorage.getItem(SETUP_WIZARD_KEY)) return false;
-  var prof = getSchoolProfile();
-  return !prof.schoolName || prof.schoolName === 'EduVerse' || !prof.schoolMotto || prof.facilities.length === 0;
-}
-
-function dismissSetupWizard() {
-  localStorage.setItem(SETUP_WIZARD_KEY, 'true');
-  var m = document.getElementById('setupWizardModal');
-  if (m) m.remove();
-}
-
-function showSetupWizard() {
-  if (!needsSetupWizard()) return;
-  var existing = document.getElementById('setupWizardModal');
-  if (existing) existing.remove();
-  document.body.insertAdjacentHTML('beforeend', buildSetupWizardHTML());
-  showSetupStep(1);
-}
-
-function buildSetupWizardHTML() {
-  return '<div id="setupWizardModal" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10000;display:flex;align-items:center;justify-content:center;overflow-y:auto;">' +
-    '<div style="background:var(--card-bg,#fff);border-radius:16px;max-width:640px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:modalSlideUp 0.3s ease;">' +
-    '<div style="padding:24px 28px 0;display:flex;align-items:center;justify-content:space-between;">' +
-    '<h3 style="font-size:20px;font-weight:700;"><i class="fas fa-magic" style="color:var(--primary,#1a3a5c);"></i> Welcome! Let\'s Set Up Your School</h3>' +
-    '<button onclick="dismissSetupWizard()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-light);" title="Skip for now">&times;</button>' +
-    '</div>' +
-    // Progress bar
-    '<div style="padding:16px 28px 0;"><div id="setupWizardProgress" style="display:flex;gap:4px;"></div></div>' +
-    // Step content
-    '<div id="setupWizardContent" style="padding:28px;"></div>' +
-    // Footer buttons
-    '<div style="padding:16px 28px 24px;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--border,#e2e8f0);">' +
-    '<button id="setupWizardBackBtn" class="btn btn-outline" onclick="prevSetupStep()" style="display:none;"><i class="fas fa-arrow-left"></i> Back</button>' +
-    '<div></div>' +
-    '<div style="display:flex;gap:8px;">' +
-    '<button class="btn btn-outline" onclick="dismissSetupWizard()">Skip</button>' +
-    '<button id="setupWizardNextBtn" class="btn btn-primary" onclick="nextSetupStep()">Next <i class="fas fa-arrow-right"></i></button>' +
-    '</div></div></div></div>';
-}
-
-var _setupStep = 1;
-var _setupTotalSteps = 5;
-
-function updateWizardProgress() {
-  var bar = document.getElementById('setupWizardProgress');
-  if (!bar) return;
-  var html = '';
-  for (var i = 1; i <= _setupTotalSteps; i++) {
-    var done = i < _setupStep;
-    var active = i === _setupStep;
-    html += '<div style="flex:1;height:6px;border-radius:3px;background:' + (done ? 'var(--success,#38a169)' : active ? 'var(--primary,#1a3a5c)' : '#e2e8f0') + ';transition:0.3s;"></div>';
-  }
-  bar.innerHTML = html;
-}
-
-function showSetupStep(step) {
-  _setupStep = step;
-  updateWizardProgress();
-  var content = document.getElementById('setupWizardContent');
-  if (!content) return;
-  var prof = getSchoolProfile();
-  var backBtn = document.getElementById('setupWizardBackBtn');
-  var nextBtn = document.getElementById('setupWizardNextBtn');
-  if (backBtn) backBtn.style.display = step > 1 ? '' : 'none';
-  if (nextBtn) {
-    if (step >= _setupTotalSteps) {
-      nextBtn.innerHTML = 'Finish <i class="fas fa-check"></i>';
-      nextBtn.className = 'btn btn-success';
-    } else {
-      nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
-      nextBtn.className = 'btn btn-primary';
-    }
-  }
-  var steps = [
-    { title: 'School Information', icon: 'fa-school', html: setupStep1HTML(prof) },
-    { title: 'Institution Type', icon: 'fa-layer-group', html: setupStep2HTML() },
-    { title: 'Branding & Theme', icon: 'fa-palette', html: setupStep3HTML(prof) },
-    { title: 'Portal Features', icon: 'fa-toggle-on', html: setupStep4HTML(prof) },
-    { title: 'Congratulations!', icon: 'fa-check-circle', html: setupStep5HTML(prof) },
-  ];
-  var s = steps[step - 1];
-  content.innerHTML = '<h4 style="font-size:16px;font-weight:600;margin-bottom:16px;"><i class="fas ' + s.icon + '" style="color:var(--primary,#1a3a5c);margin-right:8px;"></i>Step ' + step + ': ' + s.title + '</h4>' + s.html;
-}
-
-function setupStep1HTML(prof) {
-  return '<p style="color:var(--text-light);margin-bottom:16px;">Tell us about your school. This information will appear on your school\'s public landing page and portals.</p>' +
-    '<div style="display:flex;flex-direction:column;gap:12px;">' +
-    '<label style="font-weight:500;font-size:13px;">School Name <span style="color:var(--danger);">*</span></label>' +
-    '<input id="wizSchoolName" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;" placeholder="e.g., EduVerse" value="' + esc(prof.schoolName || '') + '">' +
-    '<label style="font-weight:500;font-size:13px;">School Motto</label>' +
-    '<input id="wizSchoolMotto" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;" placeholder="e.g., Excellence, Character, Service" value="' + esc(prof.schoolMotto || '') + '">' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
-    '<div><label style="font-weight:500;font-size:13px;">Phone</label><input id="wizPhone" style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;" placeholder="+234..." value="' + esc(prof.contactPhone || '') + '"></div>' +
-    '<div><label style="font-weight:500;font-size:13px;">Email</label><input id="wizEmail" style="width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;" placeholder="school@example.com" value="' + esc(prof.contactEmail || '') + '"></div>' +
-    '</div>' +
-    '<label style="font-weight:500;font-size:13px;">Address</label>' +
-    '<input id="wizAddress" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;" placeholder="School address" value="' + esc(prof.contactAddress || '') + '">' +
-    '<label style="font-weight:500;font-size:13px;">School Type</label>' +
-    '<select id="wizSchoolType" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;">' +
-    '<option value="day" ' + (prof.schoolType === 'day' ? 'selected' : '') + '>Day School</option>' +
-    '<option value="boarding" ' + (prof.schoolType === 'boarding' ? 'selected' : '') + '>Boarding School</option>' +
-    '<option value="mixed" ' + (prof.schoolType === 'mixed' ? 'selected' : '') + '>Day & Boarding</option>' +
-    '</select></div>';
-}
-
-function setupStep2HTML() {
-  var tier = data.schoolTier || 'full_k12';
-  var tiers = [
-    { value: 'eccde', label: 'Nursery Only', desc: 'Creche through Reception', icon: 'fa-baby' },
-    { value: 'primary', label: 'Basic/Primary Only', desc: 'Basic 1 through Basic 6', icon: 'fa-book-reader' },
-    { value: 'secondary', label: 'Secondary Only', desc: 'JSS 1 through SSS 3', icon: 'fa-user-graduate' },
-    { value: 'full_k12', label: 'Full K-12', desc: 'Complete Nigerian curriculum', icon: 'fa-graduation-cap' },
-  ];
-  var html = '<p style="color:var(--text-light);margin-bottom:16px;">Select your institution type. This will auto-configure classes, subjects, and grading for your school.</p>' +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;">';
-  tiers.forEach(function(t) {
-    var active = t.value === tier;
-    html += '<div class="card wiz-tier-card" style="padding:16px;cursor:pointer;text-align:center;border:2px solid ' + (active ? 'var(--primary,#1a3a5c)' : '#e2e8f0') + ';background:' + (active ? 'var(--primary-light, #ebf4ff)' : 'var(--card-bg,#fff)') + ';" onclick="document.querySelectorAll(\'.wiz-tier-card\').forEach(function(c){c.style.borderColor=\'#e2e8f0\';c.style.background=\'var(--card-bg,#fff)\'});this.style.borderColor=\'var(--primary,#1a3a5c)\';this.style.background=\'var(--primary-light,#ebf4ff)\';document.getElementById(\'wizTier\').value=\'' + t.value + '\';">' +
-    '<div style="font-size:28px;color:' + (active ? 'var(--primary,#1a3a5c)' : 'var(--text-light)') + ';margin-bottom:8px;"><i class="fas ' + t.icon + '"></i></div>' +
-    '<h4 style="font-weight:600;font-size:13px;color:' + (active ? 'var(--primary,#1a3a5c)' : 'var(--text)') + ';">' + t.label + '</h4>' +
-    '<p style="font-size:11px;color:var(--text-light);margin-top:4px;">' + t.desc + '</p>' +
-    (active ? '<div style="margin-top:6px;"><span class="badge" style="background:var(--primary,#1a3a5c);color:#fff;font-size:10px;">Selected</span></div>' : '') +
-    '</div>';
-  });
-  html += '</div><input type="hidden" id="wizTier" value="' + tier + '">';
-  return html;
-}
-
-function setupStep3HTML(prof) {
-  return '<p style="color:var(--text-light);margin-bottom:16px;">Customize your school\'s look and feel. These settings will be applied across all portals and the public landing page.</p>' +
-    '<div style="display:flex;flex-direction:column;gap:12px;">' +
-    '<label style="font-weight:500;font-size:13px;">School Logo URL</label>' +
-    '<input id="wizLogo" style="padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:14px;" placeholder="Paste image URL or upload" value="' + esc(prof.logoUrl || '') + '">' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">' +
-    '<div><label style="font-weight:500;font-size:13px;">Primary Color</label><input type="color" id="wizPrimaryColor" value="' + (prof.theme && prof.theme.primaryColor || '#1a3a5c') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;"></div>' +
-    '<div><label style="font-weight:500;font-size:13px;">Accent Color</label><input type="color" id="wizAccentColor" value="' + (prof.theme && prof.theme.accentColor || '#fbbf24') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;"></div>' +
-    '<div><label style="font-weight:500;font-size:13px;">Secondary Color</label><input type="color" id="wizSecondaryColor" value="' + (prof.schoolSecondaryColor || '#7c3aed') + '" style="width:100%;height:40px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;"></div>' +
-    '</div></div>';
-}
-
-function setupStep4HTML(prof) {
-  var features = prof.enableFeatures || {
-    library: true, transport: true, health: true, activities: true,
-    alumni: true, hostel: true, chat: true, gallery: true, examSimulation: true
-  };
-  var items = [
-    { key: 'library', label: 'Library Module', desc: 'Book catalog, borrowing, and e-resources' },
-    { key: 'transport', label: 'Transport', desc: 'Bus routes, tracking, and fee management' },
-    { key: 'health', label: 'Health Services', desc: 'Clinic records, checkups, and medical history' },
-    { key: 'activities', label: 'Activities & Clubs', desc: 'Extracurricular clubs and activity tracking' },
-    { key: 'alumni', label: 'Alumni Network', desc: 'Alumni directory, reunions, and donations' },
-    { key: 'hostel', label: 'Hostel Management', desc: 'Boarding, room allocation, and hostel fees' },
-    { key: 'chat', label: 'Chat & Messaging', desc: 'In-app messaging between staff, students, parents' },
-    { key: 'gallery', label: 'Photo Gallery', desc: 'School photo albums and media sharing' },
-    { key: 'examSimulation', label: 'CBT Exam Simulation', desc: 'Computer-based testing and practice exams' },
-  ];
-  var html = '<p style="color:var(--text-light);margin-bottom:16px;">Choose which features to enable on your school\'s portals. You can change these anytime in Settings.</p>' +
-    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">';
-  items.forEach(function(item) {
-    var checked = features[item.key] !== false;
-    html += '<label style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;cursor:pointer;font-size:13px;">' +
-      '<input type="checkbox" class="wiz-feature-check" data-key="' + item.key + '" ' + (checked ? 'checked' : '') + ' style="width:16px;height:16px;">' +
-      '<div><div style="font-weight:500;">' + item.label + '</div><div style="font-size:11px;color:var(--text-light);">' + item.desc + '</div></div></label>';
-  });
-  html += '</div>';
-  return html;
-}
-
-function setupStep5HTML() {
-  return '<div style="text-align:center;padding:20px 0;">' +
-    '<div style="font-size:64px;color:var(--success,#38a169);margin-bottom:16px;"><i class="fas fa-check-circle"></i></div>' +
-    '<h3 style="font-size:22px;font-weight:700;margin-bottom:8px;">All Set!</h3>' +
-    '<p style="color:var(--text-light);max-width:400px;margin:0 auto 16px;">Your school is now configured. You can always revisit these settings from the School Setup and Settings panels.</p>' +
-    '<div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">' +
-    '<a href="admin.html" class="btn btn-primary" style="text-decoration:none;"><i class="fas fa-tachometer-alt"></i> Go to Dashboard</a>' +
-    '<button class="btn btn-outline" onclick="dismissSetupWizard()"><i class="fas fa-plus-circle"></i> Continue Configuring</button>' +
-    '</div></div>';
-}
-
-function nextSetupStep() {
-  if (_setupStep < _setupTotalSteps) {
-    saveWizardStep(_setupStep);
-    showSetupStep(_setupStep + 1);
-  } else {
-    saveWizardStep(_setupStep);
-    localStorage.setItem(SETUP_WIZARD_KEY, 'true');
-    var m = document.getElementById('setupWizardModal');
-    if (m) {
-      showToast('School setup complete! 🎉');
-      setTimeout(function() { m.remove(); }, 800);
-    }
-  }
-}
-
-function prevSetupStep() {
-  if (_setupStep > 1) {
-    showSetupStep(_setupStep - 1);
-  } else {
-    // On the first step: close the wizard and return to the previous page
-    var m = document.getElementById('setupWizardModal');
-    if (m) m.remove();
-    if (window.history.length > 1) {
-      window.history.back();
-    }
-  }
-}
-
-function saveWizardStep(step) {
-  var prof = getSchoolProfile();
-  var needsSave = false;
-  if (step === 1) {
-    var name = document.getElementById('wizSchoolName');
-    if (name && name.value.trim()) { prof.schoolName = name.value.trim(); needsSave = true; }
-    var motto = document.getElementById('wizSchoolMotto');
-    if (motto && motto.value.trim()) { prof.schoolMotto = motto.value.trim(); needsSave = true; }
-    var phone = document.getElementById('wizPhone');
-    if (phone && phone.value.trim()) { prof.contactPhone = phone.value.trim(); needsSave = true; }
-    var email = document.getElementById('wizEmail');
-    if (email && email.value.trim()) { prof.contactEmail = email.value.trim(); needsSave = true; }
-    var addr = document.getElementById('wizAddress');
-    if (addr && addr.value.trim()) { prof.contactAddress = addr.value.trim(); needsSave = true; }
-    var type = document.getElementById('wizSchoolType');
-    if (type) { prof.schoolType = type.value; needsSave = true; }
-  }
-  if (step === 2) {
-    var tier = document.getElementById('wizTier');
-    if (tier && tier.value) { data.schoolTier = tier.value; needsSave = true; }
-  }
-  if (step === 3) {
-    var logo = document.getElementById('wizLogo');
-    if (logo && logo.value.trim()) { prof.logoUrl = logo.value.trim(); needsSave = true; }
-    var pc = document.getElementById('wizPrimaryColor');
-    if (pc) { if (!prof.theme) prof.theme = {}; prof.theme.primaryColor = pc.value; needsSave = true; }
-    var ac = document.getElementById('wizAccentColor');
-    if (ac) { if (!prof.theme) prof.theme = {}; prof.theme.accentColor = ac.value; needsSave = true; }
-    var sc = document.getElementById('wizSecondaryColor');
-    if (sc) { prof.schoolSecondaryColor = sc.value; needsSave = true; }
-  }
-  if (step === 4) {
-    if (!prof.enableFeatures) prof.enableFeatures = {};
-    document.querySelectorAll('.wiz-feature-check').forEach(function(cb) {
-      prof.enableFeatures[cb.getAttribute('data-key')] = cb.checked;
-    });
-    needsSave = true;
-  }
-  if (needsSave) saveData();
 }
 
 // Show toast notification
 function showToast(msg) {
-  if (typeof toast === 'function') { toast(msg); return; }
   var t = document.createElement('div');
   t.style.cssText = 'position:fixed;bottom:20px;right:20px;background:var(--success,#2e7d32);color:white;padding:14px 24px;border-radius:8px;z-index:9999;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.2);animation:fadeIn 0.3s ease;';
   t.textContent = msg;

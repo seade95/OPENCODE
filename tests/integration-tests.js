@@ -54,7 +54,7 @@ function seedFresh() {
     currentTerm: 'Term 2 2026', currentLanguage: 'en', schoolTier: 'full_k12',
     activityLog: [],
     translations: {
-      en: { siteTitle: 'EduVerse', dashboard: 'Dashboard', login: 'Login', logout: 'Logout', students: 'Students' },
+      en: { siteTitle: 'EDUVERSE', dashboard: 'Dashboard', login: 'Login', logout: 'Logout', students: 'Students' },
       fr: {}, yo: {}, ha: {}, ig: {},
     },
   };
@@ -355,9 +355,7 @@ testGroup('National Exams', () => {
   assertEq(exams.wassce.name, 'WASSCE (West African Senior School Certificate)', 'WASSCE name');
   assertEq(exams.utme.name, 'UTME (Unified Tertiary Matriculation Examination - JAMB)', 'UTME name');
   assertEq(exams.utme.maxScore, 400, 'UTME max 400');
-  assert(exams.alevel !== undefined, 'A-Level exam defined');
-  assert(exams.igcse !== undefined, 'IGCSE exam defined');
-  assert(exams.wassce.maxScore > 0, 'WASSCE maxScore > 0');
+  assertEq(exams.utme.subjects.length, 4, 'UTME 4 subjects');
 });
 
 // ===== SESSION MANAGEMENT (system.js) =====
@@ -463,4 +461,4 @@ testGroup('Multi-Tenant System', () => {
 // ===== SUMMARY =====
 console.log('\n=========================');
 console.log(`Integration Tests: ${passed} passed, ${failed} failed`);
-process.exit(failed > 0 ? 1 : 0);
+if (failed > 0) process.exit(1);

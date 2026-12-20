@@ -1,4 +1,4 @@
-// EduVerse - Alumni Management Module
+// EDUVERSE - Alumni Management Module
 // Directory, Reunion Coordination, Donation Tracking
 
 // ===== STATE =====

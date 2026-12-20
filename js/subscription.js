@@ -1,11 +1,10 @@
-// EduVerse - Premium Subscription Module
+// EDUVERSE - Premium Subscription Module
 // Admin manages subscription plans; all portals show status banner
 
 (function() {
 
 // ===== DEFAULTS =====
 function ensureDefaults() {
-  if (!data) return;
   if (!data.subscriptionPlans) {
     data.subscriptionPlans = [
       { id: 'sp_monthly', name: 'Monthly', interval: 'monthly', amount: 5000, currency: 'NGN', description: 'Billed every month — full access', active: true },
@@ -19,7 +18,6 @@ function ensureDefaults() {
 
 // ===== SUBSCRIPTION BANNER =====
 function renderSubscriptionBanner() {
-  if (!data) return;
   var sub = data.subscription || {};
   var els = document.querySelectorAll('.sub-banner');
   var html = '';
@@ -45,7 +43,7 @@ function renderSubscriptionBanner() {
 // ===== ADMIN SETTINGS PANEL =====
 function renderSubscriptionSettings() {
   var container = document.getElementById('adminSubscription');
-  if (!container || !data) return;
+  if (!container) return;
   ensureDefaults();
   var sub = data.subscription;
   var plans = data.subscriptionPlans || [];
@@ -88,8 +86,8 @@ function renderSubscriptionSettings() {
     plans.filter(function(p) { return p.active; }).map(function(p) {
       var isCurrent = sub.plan === p.id;
       var selected = sub.plan === p.id || (sub.plan === 'free' && p.id === 'sp_monthly');
-      return '<div class="card" style="padding:20px;border:2px solid ' + (isCurrent ? '#48bb78' : selected ? '#1a3a5c' : '#e2e8f0') + ';cursor:pointer;" onclick="subSelectPlan(\'' + p.id + '\')" id="subCard_' + p.id + '">' +
-        '<div style="font-size:24px;color:' + (isCurrent ? '#48bb78' : '#1a3a5c') + ';margin-bottom:8px;"><i class="fas ' + (p.interval === 'yearly' ? 'fa-calendar-alt' : 'fa-calendar') + '"></i></div>' +
+      return '<div class="card" style="padding:20px;border:2px solid ' + (isCurrent ? '#48bb78' : selected ? '#2563eb' : '#e2e8f0') + ';cursor:pointer;" onclick="subSelectPlan(\'' + p.id + '\')" id="subCard_' + p.id + '">' +
+        '<div style="font-size:24px;color:' + (isCurrent ? '#48bb78' : '#2563eb') + ';margin-bottom:8px;"><i class="fas ' + (p.interval === 'yearly' ? 'fa-calendar-alt' : 'fa-calendar') + '"></i></div>' +
         '<h3 style="font-weight:700;font-size:18px;margin-bottom:4px;">' + p.name + '</h3>' +
         '<p style="font-size:24px;font-weight:800;color:var(--primary);margin-bottom:4px;">' + (p.currency || 'NGN') + ' ' + Number(p.amount).toLocaleString() + '</p>' +
         '<p style="font-size:13px;color:var(--text-light);margin-bottom:8px;">' + (p.interval === 'yearly' ? 'per year' : 'per month') + '</p>' +
@@ -131,12 +129,11 @@ function subSelectPlan(id) {
   _selectedPlanId = id;
   document.querySelectorAll('#subPlanCards .card').forEach(function(el) { el.style.borderColor = '#e2e8f0'; });
   var card = document.getElementById('subCard_' + id);
-  if (card) card.style.borderColor = '#1a3a5c';
+  if (card) card.style.borderColor = '#2563eb';
 }
 
 // ===== PROCESS PAYMENT =====
 function subProcessPayment() {
-  if (!data) return;
   var sub = data.subscription;
   var plans = data.subscriptionPlans || [];
   var plan = null;
@@ -220,7 +217,6 @@ function subToggleAutoRenew(forceVal) {
 // ===== CHECK APPROACHING EXPIRY =====
 var _subRenewNotified = {};
 function _checkAutoRenew() {
-  if (!data) return;
   var sub = data.subscription;
   if (!sub || sub.plan === 'free' || !sub.endDate) return;
   var now = new Date();
@@ -254,7 +250,6 @@ function _checkAutoRenew() {
 
 // ===== REFRESH STATUS =====
 function subRefreshStatus() {
-  if (!data) return;
   ensureDefaults();
   // Recalculate expiry
   if (data.subscription.endDate && new Date(data.subscription.endDate) < new Date() && data.subscription.plan !== 'free') {
@@ -347,7 +342,6 @@ function subDeletePlan(id) {
 
 // ===== EXPIRY CHECK =====
 function subCheckExpiry() {
-  if (!data) return;
   ensureDefaults();
   var sub = data.subscription;
   if (!sub || sub.plan === 'free' || !sub.endDate) return;
@@ -359,10 +353,6 @@ function subCheckExpiry() {
 }
 
 // ===== PREMIUM FEATURE GATING =====
-
-// Master switch: all panels/features unlocked by default (2026.09).
-// Set to true to re-enable the paywall for the lists below.
-var _PANEL_GATING = false;
 
 // Admin panels that require premium
 var _PREMIUM_ADMIN = ['hostel','gradebook','promotion','library','hr','payments','analytics','reportbuilder','predictive','aitools','idcards','transcript','reportcards','paymentgateway','simquestions','simattempts','activitygames','alumni','handwritingocr','teacherexams'];
@@ -413,7 +403,7 @@ function showUpgradeModal() {
 function _guardAdminSidebar() {
   document.querySelectorAll('.admin-sidebar-item[data-panel]').forEach(function(item) {
     var panel = item.dataset.panel;
-    if (_PANEL_GATING && _PREMIUM_ADMIN.indexOf(panel) >= 0 && !item.querySelector('.fa-lock')) {
+    if (_PREMIUM_ADMIN.indexOf(panel) >= 0 && !item.querySelector('.fa-lock')) {
       var lock = document.createElement('i');
       lock.className = 'fas fa-lock';
       lock.style.cssText = 'font-size:11px;color:#a0aec0;margin-left:auto;opacity:0.6;';
@@ -433,7 +423,7 @@ function _guardAdminSidebar() {
 function _guardTeacherSidebar() {
   document.querySelectorAll('.admin-sidebar-item[data-teacher-panel]').forEach(function(item) {
     var panel = item.dataset.teacherPanel;
-    if (_PANEL_GATING && _PREMIUM_TEACHER.indexOf(panel) >= 0 && !item.querySelector('.fa-lock')) {
+    if (_PREMIUM_TEACHER.indexOf(panel) >= 0 && !item.querySelector('.fa-lock')) {
       var lock = document.createElement('i');
       lock.className = 'fas fa-lock';
       lock.style.cssText = 'font-size:11px;color:#a0aec0;margin-left:auto;opacity:0.6;';
@@ -453,7 +443,7 @@ function _guardTeacherSidebar() {
 function _guardStudentTabs() {
   document.querySelectorAll('.student-tab').forEach(function(tab) {
     var tabName = tab.dataset.tab;
-    if (_PANEL_GATING && _PREMIUM_STUDENT.indexOf(tabName) >= 0 && !tab.dataset.spGuarded) {
+    if (_PREMIUM_STUDENT.indexOf(tabName) >= 0 && !tab.dataset.spGuarded) {
       tab.dataset.spGuarded = '1';
       tab.addEventListener('click', function(e) {
         if (_isFree()) {
@@ -471,7 +461,7 @@ function _guardStudentTabs() {
 var _origSwitchAdmin = window.switchAdminPanel;
 if (typeof _origSwitchAdmin === 'function') {
   window.switchAdminPanel = function(panel) {
-    if (_PANEL_GATING && _PREMIUM_ADMIN.indexOf(panel) >= 0 && _isFree()) {
+    if (_PREMIUM_ADMIN.indexOf(panel) >= 0 && _isFree()) {
       // Find and highlight the sidebar item
       var si = document.querySelector('.admin-sidebar-item[data-panel="' + panel + '"]');
       if (si) {
@@ -489,7 +479,7 @@ if (typeof _origSwitchAdmin === 'function') {
 var _origSwitchTeacher = window.switchTeacherPanel;
 if (typeof _origSwitchTeacher === 'function') {
   window.switchTeacherPanel = function(panel) {
-    if (_PANEL_GATING && _PREMIUM_TEACHER.indexOf(panel) >= 0 && _isFree()) {
+    if (_PREMIUM_TEACHER.indexOf(panel) >= 0 && _isFree()) {
       var si = document.querySelector('.admin-sidebar-item[data-teacher-panel="' + panel + '"]');
       if (si) {
         document.querySelectorAll('.admin-sidebar-item[data-teacher-panel]').forEach(function(i) { i.classList.remove('active'); });
@@ -506,11 +496,10 @@ if (typeof _origSwitchTeacher === 'function') {
 var _origRenderBanner = renderSubscriptionBanner;
 renderSubscriptionBanner = function() {
   _origRenderBanner();
-  if (!data) return;
   var els = document.querySelectorAll('.sub-banner');
   var sub = data.subscription || {};
   if (sub.plan === 'free') {
-    var cta = '<button class="btn btn-sm" style="background:#1a3a5c;color:white;border:none;padding:6px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:12px;" onclick="showUpgradeModal()"><i class="fas fa-crown"></i> Upgrade</button>';
+    var cta = '<button class="btn btn-sm" style="background:#2563eb;color:white;border:none;padding:6px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:12px;" onclick="showUpgradeModal()"><i class="fas fa-crown"></i> Upgrade</button>';
     for (var i = 0; i < els.length; i++) {
       var inner = els[i].querySelector('.sub-banner-inner');
       if (inner) inner.innerHTML += '<span>' + cta + '</span>';
@@ -526,7 +515,6 @@ renderSubscriptionBanner = function() {
 
 // ===== INIT GUARDS =====
 function _initFeatureGating() {
-  if (!data) return;
   ensureDefaults();
   _guardAdminSidebar();
   _guardTeacherSidebar();
@@ -569,6 +557,6 @@ window.showUpgradeModal = showUpgradeModal;
 
 // Run expiry check on load
 setTimeout(subCheckExpiry, 500);
-window._subExpiryInterval = setInterval(subCheckExpiry, 60000);
+setInterval(subCheckExpiry, 60000); // Check every minute
 
 })();

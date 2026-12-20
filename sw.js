@@ -1,4 +1,4 @@
-﻿const CACHE = 'eduverse-v16';
+const CACHE = 'eduverse-v3';
 const OFFLINE_URL = '/offline.html';
 
 const SHELL = [
@@ -12,17 +12,13 @@ const SHELL = [
   '/manifest.json',
   '/icons/icon.svg',
   '/icons/icon-512.svg',
-  '/images/favicon.svg',
   '/css/style.css',
-  '/js/auth.js',
-  '/js/namespace.js',
   '/js/data.js',
   '/js/ui.js',
-  '/js/events.js',
-  '/js/app.js',
   '/js/admin.js',
   '/js/teacher.js',
   '/js/student.js',
+  '/js/features.js',
   '/js/features2.js',
   '/js/k12.js',
   '/js/admission.js',
@@ -38,28 +34,23 @@ const SHELL = [
   '/js/handwriting-ocr.js',
   '/js/teacher-upload.js',
   '/js/subscription.js',
+  '/js/offline-sync.js',
   '/js/screen-protection.js',
-  '/js/firebase-config.js',
-  '/js/firestore-adapter.js',
   '/js/superadmin.js',
   '/js/data-sync.js',
   '/js/subdomain-middleware.js',
   '/js/path-router.js',
   '/js/feature-upgrades.js',
-  '/js/features/timetable.js',
-  '/js/features/hostel.js',
-  '/js/features/calendar.js',
-  '/js/features/website.js',
-  '/js/features/cbt.js',
-  '/js/features/scoregrid.js',
-  '/js/features/aitools.js',
-  '/js/features/misc-features.js',
-  '/js/features/gateway-features.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-regular-400.woff2',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap'
+  '/js/app.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-regular-400.woff2',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap',
+  'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',
+  'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',
+  'https://js.paystack.co/v1/inline.js',
+  'https://checkout.flutterwave.com/v3.js'
 ];
 
 self.addEventListener('install', e => {
@@ -85,20 +76,14 @@ self.addEventListener('fetch', e => {
   // Skip non-GET
   if (request.method !== 'GET') return;
 
-  // Media / streaming - network-first
+  // Media / streaming — network-first
   if (url.pathname.match(/\.(mp3|mp4|ogg|wav)$/) || url.hostname.includes('youtube')) {
     e.respondWith(networkFirst(request));
     return;
   }
 
-  // Navigations and code assets: network-first so deploys are picked up immediately,
-  // with cache fallback for offline use.
-  if (request.mode === 'navigate' || url.pathname.match(/\.(html|js|css|json|webmanifest)$/)) {
-    e.respondWith(networkFirst(request));
-    return;
-  }
-
-  // Images/fonts/other static assets - cache-first with background refresh
+  // All navigation and static assets — cache-first with background refresh
+  // This gives instant loads after the first visit
   e.respondWith(cacheFirstWithRefresh(request));
 });
 
@@ -120,7 +105,7 @@ async function cacheFirstWithRefresh(request) {
     return cached;
   }
 
-  // Nothing cached â€” wait for network (or offline fallback)
+  // Nothing cached — wait for network (or offline fallback)
   return fetchPromise;
 }
 
